@@ -9,6 +9,12 @@
         <div class="container mx-auto px-4 relative z-10">
             <h1 class="text-4xl font-extrabold sm:text-5xl mb-6">{{ t('contacts.hero.title') }}</h1>
             <p class="text-xl text-slate-300 max-w-2xl mx-auto">{{ t('contacts.hero.subtitle') }}</p>
+            {{-- Підтримка Garage24 у Telegram: бот → група операторів (сервіс support-desk, стіл garage24) --}}
+            <a href="https://t.me/garage24saasBot" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-400 text-white font-semibold">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
+                {{ t('contacts.hero.telegram') }}
+            </a>
         </div>
     </section>
 

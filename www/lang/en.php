@@ -41,7 +41,7 @@ return [
 
     'contacts' => [
         'meta' => ['title' => 'Contacts', 'description' => 'Contact us for a consultation or technical support. We are always in touch.'],
-        'hero' => ['title' => 'Contact us', 'subtitle' => 'Write to us using the form below — we will get back to you shortly.'],
+        'hero' => ['title' => 'Contact us', 'subtitle' => 'Write to us using the form below — we will get back to you shortly.', 'telegram' => 'Message us on Telegram'],
         'clients' => [
             'title' => 'Already a Garage24 client?',
             'text' => 'This form is for general questions. If you already use Garage24, include the name of your fleet in the message.',
