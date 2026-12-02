@@ -4,8 +4,8 @@
 
 return [
     'meta' => [
-        'site_title' => 'Garage24 - CRM for vehicle fleets',
-        'site_description' => 'Automate driver payouts, fuel control and day-to-day work with drivers. Connect now and take your fleet to the next level.',
+        'site_title' => 'Garage24 — taxi fleet management software',
+        'site_description' => 'Taxi fleet management software: driver schedules, payouts from Uklon trips, vehicle, maintenance and fuel tracking. Free start, pay only for active cars.',
     ],
 
     'nav' => [
@@ -16,7 +16,7 @@ return [
         'docs' => 'Documentation',
         'driver' => 'For drivers',
         'contacts' => 'Contacts',
-        'login' => 'Open garage',
+        'login' => 'Log in',
         'login_mobile' => 'Log in to the cabinet',
         'menu' => 'Menu',
     ],
@@ -183,13 +183,13 @@ return [
     // Home page (views/landing.blade.php)
     'landing' => [
         'meta' => [
-            'title' => 'CRM for vehicle fleets',
-            'description' => 'Automate driver payouts, fuel control and day-to-day work with drivers. Connect now and take your fleet to the next level.',
+            'title' => 'Taxi fleet management software: drivers, cars, payouts',
+            'description' => 'Taxi fleet management software: driver schedules, payouts from Uklon trips, vehicle, maintenance and fuel tracking. Free start, pay only for active cars.',
         ],
         'hero' => [
-            'title_1' => 'The operating system for',
-            'title_2' => 'a modern taxi fleet',
-            'subtitle' => 'Replace Excel, notebooks and chaotic chats with a single digital ecosystem. Automate schedules, finances and repairs in one window',
+            'title_1' => 'Taxi fleet management software',
+            'title_2' => 'without Excel and chaos',
+            'subtitle' => 'Replace Excel, notebooks and chaotic chats with one system. Fleet records, driver schedules, payouts and repairs in one window.',
         ],
         'benefits' => [
             'pay_as_you_go' => [
@@ -244,7 +244,7 @@ return [
         ],
         'modules' => [
             'title' => 'Order instead of chaos',
-            'subtitle' => 'Everything for the fleet\'s daily work in one system.',
+            'subtitle' => 'Taxi fleet management in one system: everything for the fleet\'s daily work.',
             'items' => [
                 'schedule' => [
                     'title' => 'Schedule and assignments',
@@ -322,8 +322,8 @@ return [
         ],
         'uklon' => [
             'badge' => 'Uklon integration',
-            'title' => 'Sync with the Uklon Fleet API',
-            'text' => 'Forget about copying data by hand. Garage24 connects to your partner account and pulls in all the data automatically.',
+            'title' => 'Uklon integration for your fleet',
+            'text' => 'Garage24 connects to your Uklon partner account via the Uklon Fleet API and pulls in the data automatically. No copying by hand.',
             'trips' => [
                 'title' => 'Trips and cash import',
                 'text' => 'All orders, bonuses and tips go straight into the financial report.',
@@ -388,6 +388,10 @@ return [
         'faq' => [
             'title' => 'Frequently asked questions',
             'items' => [
+                [
+                    'q' => 'What does Garage24 taxi fleet software do?',
+                    'a' => 'It keeps records of cars and drivers, shift schedules, driver payouts from Uklon trips and cash, deposits, expenses, maintenance and mileage. Drivers work from the app or a Telegram bot, and the owner sees the profit of every car.',
+                ],
                 [
                     'q' => 'Can I move my data over from my old Excel spreadsheet?',
                     'a' => 'Yes! Our import module lets you load drivers and cars in a few minutes. The system will suggest how to match the columns. You can also sync drivers and cars with the Uklon database.',

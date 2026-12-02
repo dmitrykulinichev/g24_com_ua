@@ -6,7 +6,7 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="flex items-center justify-between h-20">
             <a href="{{ lurl('/driver') }}" class="flex items-center gap-3">
-                <img src="/assets/img/logo.jpg" alt="Garage24" class="h-10 w-auto rounded-lg shadow-sm">
+                <img src="/assets/img/logo-80.webp" width="45" height="40" alt="Garage24" class="h-10 w-auto rounded-lg shadow-sm">
                 <span class="font-bold text-xl tracking-tight text-slate-800">Garage24</span>
                 <span class="hidden sm:inline text-sm text-slate-500 border-l border-slate-200 pl-3">{{ t('driver.index.title') }}</span>
             </a>

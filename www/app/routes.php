@@ -28,9 +28,9 @@ $app->get('/driver', 'App\Controllers\DriverGuideController@index');
 $app->get('/driver/{slug}', 'App\Controllers\DriverGuideController@show');
 $app->get('/api/driver/search', 'App\Controllers\SearchController@searchDriver');
 
-// Документація v2 → старий шлях (редірект на /docs)
-$app->get('/docs2', function() { response()->redirect('/docs'); });
-$app->get('/docs2/{slug}', function($slug) { response()->redirect('/docs/' . $slug); });
+// Документація v2 → старий шлях (постійне 301 на /docs — пошуковики переносять адресу)
+$app->get('/docs2', function() { response()->redirect('/docs', 301); });
+$app->get('/docs2/{slug}', function($slug) { response()->redirect('/docs/' . $slug, 301); });
 
 // Блог
 $app->get('/blog', 'App\Controllers\BlogController@index');

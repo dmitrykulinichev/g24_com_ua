@@ -32,7 +32,7 @@
             <!-- Логотип -->
             <a href="{{ lurl('/') }}" class="flex items-center gap-3 group relative z-[1000]">
                 <div class="relative overflow-hidden rounded-lg shadow-sm group-hover:shadow-md transition-all duration-300">
-                    <img src="/assets/img/logo.jpg" alt="Garage24 Logo" class="h-10 w-auto transform group-hover:scale-105 transition-transform duration-500">
+                    <img src="/assets/img/logo-80.webp" width="45" height="40" alt="Garage24 Logo" class="h-10 w-auto transform group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <span
                     class="font-bold text-xl tracking-tight transition-colors duration-300"

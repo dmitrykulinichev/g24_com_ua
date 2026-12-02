@@ -250,6 +250,13 @@ HTML;
 
     public function index()
     {
+        // «/docs/» — та сама сторінка, що «/docs»: одна адреса для пошуковиків (Google вважав дублем)
+        $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '';
+        if (strlen($path) > 1 && str_ends_with($path, '/')) {
+            header('Location: ' . lurl('/docs'), true, 301); // мова зберігається: /en/docs/ → /en/docs
+            return;
+        }
+
         $menu = $this->getMenu();
         echo $this->blade->make('docs2.index', [
             'menu'    => $menu,
@@ -267,13 +274,39 @@ HTML;
     }
 
     /**
-     * Стара адреса сторінки, що переїхала в інший розділ: /docs/driver-records → /driver/records (301).
-     * null — такої старої адреси немає.
+     * Старі адреси документації з першої версії (Google їх пам'ятає й показував 404): розділ → нова сторінка.
+     * Ключ — старий slug (без «.md»), значення — slug сторінки docs v2.
+     */
+    private const LEGACY = [
+        'intro' => null, 'installation' => null, // загальні вступні — на зміст документації
+        'fleet' => 'vehicles', 'vehicles-list' => 'vehicles', 'vehicles-documents' => 'documents',
+        'vehicles-reports' => 'reports', 'finance' => 'transactions', 'uklon' => 'uklon-settings',
+        'telegram' => 'telegram-settings', 'marketing' => 'landing-settings',
+    ];
+
+    /**
+     * Стара адреса сторінки, що переїхала (301): /docs/driver-records → /driver/records; старі адреси першої версії
+     * (`LEGACY`); «…/password.md» → сторінка без «.md»; коротка назва вкладки «password» → «profile--password».
+     * Порожній рядок — на зміст документації. null — такої старої адреси немає.
      */
     protected function movedTo(string $slug): ?string
     {
         if (preg_match('/^driver-([a-z0-9-]+)$/', $slug, $m) && DocsStore::driver()->pageLocales($m[1]) !== null) {
             return DocsStore::driver()->pagePath($m[1]);
+        }
+
+        $name = preg_replace('/\.md$/', '', $slug);
+        if (array_key_exists($name, self::LEGACY)) {
+            return self::LEGACY[$name] === null ? '/docs' : $this->store->pagePath(self::LEGACY[$name]);
+        }
+        $slugs = $this->store->slugs();
+        if ($name !== $slug && in_array($name, $slugs, true)) {
+            return $this->store->pagePath($name);
+        }
+        // Вкладки мають slug «розділ--вкладка»; старі посилання вели на саму вкладку
+        $tabs = array_values(array_filter($slugs, fn ($s) => str_ends_with($s, '--' . $name)));
+        if (count($tabs) === 1) {
+            return $this->store->pagePath($tabs[0]);
         }
 
         return null;

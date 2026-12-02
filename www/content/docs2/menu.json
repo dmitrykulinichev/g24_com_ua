@@ -1498,7 +1498,7 @@
         "slug": "driver-earnings-new",
         "image": "page_driver_earnings_main.png",
         "description": "Заробіток водіїв: фінансовий звіт по персоналу, де ви можете аналізувати доходи, витрати, ефективність та підсумкові виплати водіям.",
-        "docFile": "_data/finance/driver-earnings-new.md",
+        "docFile": "_data/finance/driver-earnings.md",
         "modals": [
           {
             "slug": "driver-earnings-calc-info",

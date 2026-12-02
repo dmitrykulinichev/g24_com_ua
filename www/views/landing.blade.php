@@ -33,9 +33,20 @@
 <script type="application/ld+json">{!! json_encode($appSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 @endpush
 
+@push('styles')
+    {{-- Фон першого екрана — найбільший елемент сторінки (LCP): WebP замість PNG 2.2 МБ, на телефоні — менший;
+         preload — щоб браузер не чекав CSS, перш ніж почати вантажити. --}}
+    <link rel="preload" as="image" href="/assets/img/hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/img/hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
+    <style>
+        .hero-bg { background-image: url('/assets/img/hero-bg-mobile.webp'); }
+        @media (min-width: 768px) { .hero-bg { background-image: url('/assets/img/hero-bg.webp'); } }
+    </style>
+@endpush
+
 @section('content')
     <!-- Hero Section -->
-    <section class="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-20 bg-cover bg-center" style="background-image: url('/assets/img/openart-image_hmp_kyur_1767826263185_raw.png');">
+    <section class="hero-bg relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-20 bg-cover bg-center">
         <!-- Темний оверлей -->
         <div class="absolute inset-0 bg-slate-900/80"></div>
         <!-- Градієнт для глибини -->
@@ -58,21 +69,21 @@
                     <div class="flex items-start gap-3 p-4 rounded-lg bg-white/10 border border-white/20 backdrop-blur-md text-white">
                         <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-blue-300">@include('partials.icon', ['name' => 'handshake', 'class' => 'w-5 h-5'])</div>
                         <div>
-                            <h3 class="font-bold text-white text-sm">{{ t('landing.benefits.pay_as_you_go.title') }}</h3>
+                            <h2 class="font-bold text-white text-sm">{{ t('landing.benefits.pay_as_you_go.title') }}</h2>
                             <p class="text-slate-300 text-xs mt-1">{{ t('landing.benefits.pay_as_you_go.text') }}</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 p-4 rounded-lg bg-white/10 border border-white/20 backdrop-blur-md text-white">
                         <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-blue-300">@include('partials.icon', ['name' => 'lock-open', 'class' => 'w-5 h-5'])</div>
                         <div>
-                            <h3 class="font-bold text-white text-sm">{{ t('landing.benefits.all_included.title') }}</h3>
+                            <h2 class="font-bold text-white text-sm">{{ t('landing.benefits.all_included.title') }}</h2>
                             <p class="text-slate-300 text-xs mt-1">{{ t('landing.benefits.all_included.text') }}</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 p-4 rounded-lg bg-white/10 border border-white/20 backdrop-blur-md text-white">
                         <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-blue-300">@include('partials.icon', ['name' => 'trending-up', 'class' => 'w-5 h-5'])</div>
                         <div>
-                            <h3 class="font-bold text-white text-sm">{{ t('landing.benefits.active_only.title') }}</h3>
+                            <h2 class="font-bold text-white text-sm">{{ t('landing.benefits.active_only.title') }}</h2>
                             <p class="text-slate-300 text-xs mt-1">{{ t('landing.benefits.active_only.text') }}</p>
                         </div>
                     </div>
@@ -172,21 +183,21 @@
                         <div class="flex gap-4">
                             <div class="flex-shrink-0 w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-green-400">✓</div>
                             <div>
-                                <h4 class="font-bold text-lg">{{ t('landing.uklon.trips.title') }}</h4>
+                                <h3 class="font-bold text-lg">{{ t('landing.uklon.trips.title') }}</h3>
                                 <p class="text-slate-400 text-sm">{{ t('landing.uklon.trips.text') }}</p>
                             </div>
                         </div>
                         <div class="flex gap-4">
                             <div class="flex-shrink-0 w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-green-400">✓</div>
                             <div>
-                                <h4 class="font-bold text-lg">{{ t('landing.uklon.sync.title') }}</h4>
+                                <h3 class="font-bold text-lg">{{ t('landing.uklon.sync.title') }}</h3>
                                 <p class="text-slate-400 text-sm">{{ t('landing.uklon.sync.text') }}</p>
                             </div>
                         </div>
                         <div class="flex gap-4">
                             <div class="flex-shrink-0 w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-green-400">✓</div>
                             <div>
-                                <h4 class="font-bold text-lg">{{ t('landing.uklon.statuses.title') }}</h4>
+                                <h3 class="font-bold text-lg">{{ t('landing.uklon.statuses.title') }}</h3>
                                 <p class="text-slate-400 text-sm">{{ t('landing.uklon.statuses.text') }}</p>
                             </div>
                         </div>
@@ -327,7 +338,7 @@
             <a href="{{ lurl('/pricing') }}" class="inline-block bg-white text-blue-600 font-bold text-lg px-10 py-4 rounded-lg shadow-xl hover:bg-blue-50 transition duration-300">
                 {{ t('landing.cta.start') }}
             </a>
-            <p class="mt-6 text-sm text-blue-200">
+            <p class="mt-6 text-sm text-blue-100">
                 {{ t('landing.cta.note') }}
             </p>
         </div>

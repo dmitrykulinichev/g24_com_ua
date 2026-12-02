@@ -3,9 +3,8 @@
     $recaptchaEnabled = filter_var($_ENV['RECAPTCHA_ENABLED'] ?? true, FILTER_VALIDATE_BOOLEAN);
 @endphp
 
-@if($recaptchaEnabled)
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-@endif
+{{-- Скрипт reCAPTCHA (v3) вантажиться лише коли форму відкрили (loadRecaptchaV3): на сторінки без форми — ані байта
+     від Google (швидкість, PageSpeed). Раніше — ще й v2 без ключа на кожній сторінці. --}}
 
 <!-- Логіка Alpine.js винесена в скрипт -->
 <script>
@@ -69,9 +68,6 @@
                     this.applyConfig(window.landingConfig);
                 } else {
                     this.fetchConfig();
-                    if (this.recaptchaEnabled && this.siteKey && this.siteKey !== 'YOUR_V3_SITE_KEY') {
-                        this.loadRecaptchaV3(this.siteKey);
-                    }
                 }
 
                 // Відновлення таймера
@@ -92,10 +88,12 @@
                     }
                 });
 
-                // Відстеження закриття модалки (клік на хрестик або фон)
+                // Відстеження закриття модалки (клік на хрестик або фон); відкрили — підвантажити reCAPTCHA
                 this.$watch('showModal', (value) => {
                     if (value === false) {
                         this.sendAbandonedData();
+                    } else if (this.recaptchaEnabled && this.siteKey && this.siteKey !== 'YOUR_V3_SITE_KEY') {
+                        this.loadRecaptchaV3(this.siteKey);
                     }
                 });
 
@@ -294,13 +292,9 @@
             applyConfig(data) {
                 if (data.plans) this.plans = data.plans;
 
-                if (this.recaptchaEnabled) {
-                    if (data.recaptcha_site_key) {
-                        this.siteKey = data.recaptcha_site_key;
-                        this.loadRecaptchaV3(this.siteKey);
-                    } else if (this.siteKey && this.siteKey !== 'YOUR_V3_SITE_KEY') {
-                        this.loadRecaptchaV3(this.siteKey);
-                    }
+                // Ключ — запам'ятати; скрипт reCAPTCHA вантажиться, коли форму відкрили (showModal)
+                if (this.recaptchaEnabled && data.recaptcha_site_key) {
+                    this.siteKey = data.recaptcha_site_key;
                 }
 
                 // Склад полів — з кабінету; підписи й підказки — мовою сторінки зі словника лендінгу
@@ -329,6 +323,13 @@
             async getRecaptchaToken(action = 'register_park') {
                 if (!this.recaptchaEnabled) return '';
                 if (!this.siteKey || this.siteKey === 'YOUR_V3_SITE_KEY') return '';
+
+                // Скрипт міг ще не завантажитись (форму щойно відкрили) — підвантажити й дочекатися (до 10 с)
+                this.loadRecaptchaV3(this.siteKey);
+                for (let i = 0; i < 50 && !(typeof grecaptcha !== 'undefined' && grecaptcha.ready); i++) {
+                    await new Promise((r) => setTimeout(r, 200));
+                }
+                if (typeof grecaptcha === 'undefined') return '';
 
                 return new Promise((resolve) => {
                     grecaptcha.ready(() => {

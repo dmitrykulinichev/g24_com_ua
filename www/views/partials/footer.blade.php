@@ -2,13 +2,13 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div class="col-span-1 md:col-span-2">
-                <h4 class="text-white font-bold text-lg mb-4">Garage24</h4>
+                <h2 class="text-white font-bold text-lg mb-4">Garage24</h2>
                 <p class="text-sm leading-relaxed max-w-xs">
                     {{ t('footer.tagline') }}
                 </p>
             </div>
             <div>
-                <h4 class="text-white font-bold text-lg mb-4">{{ t('footer.product') }}</h4>
+                <h2 class="text-white font-bold text-lg mb-4">{{ t('footer.product') }}</h2>
                 <ul class="space-y-2 text-sm">
                     <li><a href="{{ lurl('/features') }}" class="hover:text-white transition-colors">{{ t('nav.features') }}</a></li>
                     <li><a href="{{ lurl('/target') }}" class="hover:text-white transition-colors">{{ t('footer.target') }}</a></li>
@@ -18,7 +18,7 @@
                 </ul>
             </div>
             <div>
-                <h4 class="text-white font-bold text-lg mb-4">{{ t('footer.info') }}</h4>
+                <h2 class="text-white font-bold text-lg mb-4">{{ t('footer.info') }}</h2>
                 <ul class="space-y-2 text-sm">
                     <li><a href="{{ lurl('/contacts') }}" class="hover:text-white transition-colors">{{ t('footer.contact') }}</a></li>
                     <li><a href="{{ lurl('/privacy') }}" class="hover:text-white transition-colors">{{ t('footer.privacy') }}</a></li>
@@ -27,7 +27,7 @@
                 </ul>
             </div>
         </div>
-        <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-500">
+        <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-400">
             <p>
                 &copy; {{ date('Y') }} Garage24. {{ t('footer.rights') }}
             </p>

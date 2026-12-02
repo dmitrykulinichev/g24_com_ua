@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+# Службові запити форм і пошуку — не сторінки
+Disallow: /api/
 
 Sitemap: https://g24.com.ua/sitemap.xml
 Sitemap: https://driver.g24.com.ua/sitemap-driver.xml
