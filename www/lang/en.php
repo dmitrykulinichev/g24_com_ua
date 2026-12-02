@@ -418,12 +418,12 @@ return [
     // Features (views/features.blade.php)
     'features' => [
         'meta' => [
-            'title' => 'System features',
-            'description' => 'A detailed look at what Garage24 does: from vehicle records to financial analytics and integrations.',
+            'title' => 'Fleet management system for taxi fleets',
+            'description' => 'Garage24 fleet management features for taxi fleets: vehicle and driver records, shift schedules, payouts, maintenance, mileage, reports and Uklon integration.',
         ],
         'hero' => [
-            'title' => 'System features',
-            'subtitle' => 'Garage24 is a complete solution that covers every need of a modern fleet.',
+            'title' => 'Fleet management system',
+            'subtitle' => 'Fleet and taxi fleet records in one program: cars, drivers, schedules, finances, maintenance and Uklon integration.',
         ],
         'sections' => [
             'dashboard' => [

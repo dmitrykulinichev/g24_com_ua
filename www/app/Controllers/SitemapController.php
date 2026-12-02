@@ -110,7 +110,7 @@ class SitemapController
         // 1. Статичні сторінки (дати вказані вручну: змінили тексти сторінки, у т.ч. lang/*.php — оновити дату, Google бере її з мапи)
         $staticPages = [
             ['loc' => '/',          'lastmod' => '2026-12-02', 'changefreq' => 'weekly',  'priority' => '1.0'],
-            ['loc' => '/features',  'lastmod' => '2025-10-01', 'changefreq' => 'monthly', 'priority' => '0.9'],
+            ['loc' => '/features',  'lastmod' => '2026-12-02', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['loc' => '/target',    'lastmod' => '2025-10-01', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['loc' => '/pricing',   'lastmod' => '2025-10-01', 'changefreq' => 'weekly',  'priority' => '0.9'],
             ['loc' => '/contacts',  'lastmod' => '2025-10-01', 'changefreq' => 'yearly',  'priority' => '0.7'],
