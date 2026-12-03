@@ -26,6 +26,11 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
+    <!-- Іконка сайту: вкладка браузера, видача Google (кратна 48 px), iOS, Android -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     @if (count($alternateUrls) > 1)
         @foreach ($alternateUrls as $altLocale => $altUrl)
     <link rel="alternate" hreflang="{{ \App\I18n\Locale::config()->meta($altLocale, 'hreflang') }}" href="{{ $altUrl }}">
@@ -74,9 +79,18 @@
         };
     </script>
 
-    <!-- Основні стилі (зкомпільовані Tailwind) -->
-    @php $cssVersion = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/css/style.css') ?: '1'; @endphp
+    <!-- Основні стилі (зкомпільовані Tailwind) — вбудовані в сторінку: без окремого запиту, що блокує показ (PageSpeed,
+         П4). ~10 КБ у gzip; кешу статики на хостингу однаково немає. Файлу не прочитали — звичайне посилання. -->
+    @php
+        $cssFile = $_SERVER['DOCUMENT_ROOT'] . '/assets/css/style.css';
+        $cssInline = @file_get_contents($cssFile);
+        $cssVersion = @filemtime($cssFile) ?: '1';
+    @endphp
+    @if ($cssInline !== false && $cssInline !== '')
+    <style>{!! $cssInline !!}</style>
+    @else
     <link rel="stylesheet" href="/assets/css/style.css?v={{ $cssVersion }}">
+    @endif
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +100,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
     <!-- Підключення Alpine.js та плагінів -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.13.3/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
 
     <!-- Передача конфігурації з бекенду -->
