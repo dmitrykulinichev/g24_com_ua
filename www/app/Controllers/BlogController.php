@@ -70,6 +70,8 @@ class BlogController
         // escapeMarkup=true: контент статей редагується через адмінку СААС — сирий HTML у markdown
         // екранується, щоб автор не міг вставити <script>, який виконається у відвідувачів сайту.
         $htmlContent = MarkdownService::render($data['content'], true);
+        // Картинки тексту: розміри, пріоритет першої, webp якщо є (app/Blog/BlogImages)
+        $htmlContent = \App\Blog\BlogImages::enhance($htmlContent);
 
         // Навігація — серед статей тієї ж мови
         $posts = $this->getList($locale);
