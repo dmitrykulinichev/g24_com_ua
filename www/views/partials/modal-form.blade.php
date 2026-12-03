@@ -615,20 +615,24 @@
 
             <template x-for="field in activeFields" :key="field.name">
                 <div class="form-group" x-show="field.type !== 'hidden'">
-                    <label>
+                    <label :for="'order-' + field.name">
                         <span x-text="field.label"></span>
                         <span x-show="field.required" class="text-red-500">*</span>
                     </label>
 
                     <template x-if="['text', 'email', 'tel'].includes(field.type)">
                         <input :type="field.type"
+                               :id="'order-' + field.name"
+                               :name="field.name"
                                x-model="formData[field.name]"
                                :placeholder="field.placeholder"
                                :class="{'border-red-500': fieldErrors[field.name]}">
                     </template>
 
                     <template x-if="field.type === 'textarea'">
-                        <textarea x-model="formData[field.name]"
+                        <textarea :id="'order-' + field.name"
+                                  :name="field.name"
+                                  x-model="formData[field.name]"
                                   rows="3"
                                   :placeholder="field.placeholder"
                                   class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
@@ -641,7 +645,7 @@
 
             <div class="form-group checkbox-group">
                 <label class="checkbox-label">
-                    <input type="checkbox" x-model="formData.agreement" required>
+                    <input type="checkbox" name="agreement" x-model="formData.agreement" required>
                     <span>
                         {!! t('order_form.consent', [
                             'privacy' => '<a href="' . e(lurl('/privacy')) . '" target="_blank">' . e(t('order_form.consent_privacy')) . '</a>',

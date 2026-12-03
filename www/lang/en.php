@@ -5,7 +5,7 @@
 return [
     'meta' => [
         'site_title' => 'Garage24 — taxi fleet management software',
-        'site_description' => 'Taxi fleet management software: driver schedules, payouts from Uklon trips, vehicle, maintenance and fuel tracking. Free start, pay only for active cars.',
+        'site_description' => 'Taxi fleet management software: driver schedules, payouts from Uklon trips, vehicle, maintenance and fuel tracking. Free start, pay as you go: a monthly fee and only active cars.',
     ],
 
     'nav' => [
@@ -174,7 +174,7 @@ return [
             'title' => '404 - Page not found',
             'description' => 'The page you are looking for does not exist.',
             'heading' => 'Page not found',
-            'text' => 'Looks like you got lost in the garage. The page you are looking for has been moved or deleted.',
+            'text' => 'Looks like you got lost. The page you are looking for has been moved or deleted.',
             'home' => 'Back to home',
             'contact' => 'Contact us',
         ],
@@ -184,7 +184,7 @@ return [
     'landing' => [
         'meta' => [
             'title' => 'Taxi fleet management software: drivers, cars, payouts',
-            'description' => 'Taxi fleet management software: driver schedules, payouts from Uklon trips, vehicle, maintenance and fuel tracking. Free start, pay only for active cars.',
+            'description' => 'Taxi fleet management software: driver schedules, payouts from Uklon trips, vehicle, maintenance and fuel tracking. Free start, pay as you go: a monthly fee and only active cars.',
         ],
         'hero' => [
             'title_1' => 'Taxi fleet management software',
@@ -527,12 +527,12 @@ return [
     // Who it's for (views/target.blade.php)
     'target' => [
         'meta' => [
-            'title' => 'Who Garage24 is for',
-            'description' => 'A solution for fleet owners, partners and investors. See how we solve your problems.',
+            'title' => 'Software for small taxi fleets and fleet owners',
+            'description' => 'Who Garage24 is for: small taxi fleets, co-owners and investors. Taxi fleet records, drivers and money in one program, without Excel or phone calls.',
         ],
         'hero' => [
-            'title' => 'Who is Garage24 for?',
-            'subtitle' => 'We built the system around the specifics of different fleet management models.',
+            'title' => 'Software for small taxi fleets: who Garage24 is for',
+            'subtitle' => 'Taxi fleet records for different ways of running a fleet: an owner who does everything, co-owners, an investor with a manager, a growing fleet.',
         ],
         'segments' => [
             'partners' => [
@@ -542,7 +542,7 @@ return [
                 'solution' => 'One database. Both partners see every transaction, every repair and the real balance. Full transparency.',
             ],
             'operator' => [
-                'title' => 'The owner who "lives in the garage"',
+                'title' => 'The owner who does everything',
                 'text' => 'You find drivers, oversee repairs and pay salaries yourself. Your phone rings every 5 minutes.',
                 'pain' => 'You are the bottleneck of the business. If you get sick or go on holiday, everything stops.',
                 'solution' => 'A mobile office. Drivers log everything in the app instead of calling you; staff work from their phones. You manage processes instead of putting out fires.',
@@ -591,12 +591,12 @@ return [
     // Pricing (views/pricing.blade.php)
     'pricing' => [
         'meta' => [
-            'title' => 'Pricing',
-            'description' => 'An honest price with no hidden fees. Pay for actual use. Try it for free.',
+            'title' => 'Taxi fleet software pricing',
+            'description' => 'How much Garage24 taxi fleet software costs: a monthly fee plus payment only for active cars, invoiced at the end of the month, free start.',
         ],
         'hero' => [
             'title_1' => 'Use it first —',
-            'badge' => 'A new approach to fleet accounting',
+            'badge' => 'Taxi fleet software pricing',
             'title_2' => 'pay later',
             'subtitle' => 'We’ve dropped prepayments and complicated plans. Sign up, bring order to your fleet, and we’ll invoice you only at the end of the month.',
         ],

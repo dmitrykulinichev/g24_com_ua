@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
-# Службові запити форм і пошуку — не сторінки
+# Service endpoints for forms and search are not pages.
+# /api/config is read by the order form on every page: Googlebot needs it to render pages without errors.
+Allow: /api/config
 Disallow: /api/
 
 Sitemap: https://g24.com.ua/sitemap.xml

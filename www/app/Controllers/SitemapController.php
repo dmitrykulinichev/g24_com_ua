@@ -111,8 +111,8 @@ class SitemapController
         $staticPages = [
             ['loc' => '/',          'lastmod' => '2026-12-02', 'changefreq' => 'weekly',  'priority' => '1.0'],
             ['loc' => '/features',  'lastmod' => '2026-12-02', 'changefreq' => 'monthly', 'priority' => '0.9'],
-            ['loc' => '/target',    'lastmod' => '2025-10-01', 'changefreq' => 'monthly', 'priority' => '0.9'],
-            ['loc' => '/pricing',   'lastmod' => '2025-10-01', 'changefreq' => 'weekly',  'priority' => '0.9'],
+            ['loc' => '/target',    'lastmod' => '2026-12-03', 'changefreq' => 'monthly', 'priority' => '0.9'],
+            ['loc' => '/pricing',   'lastmod' => '2026-12-03', 'changefreq' => 'weekly',  'priority' => '0.9'],
             ['loc' => '/contacts',  'lastmod' => '2025-10-01', 'changefreq' => 'yearly',  'priority' => '0.7'],
             ['loc' => '/blog',      'lastmod' => date('Y-m-d'), 'changefreq' => 'daily',  'priority' => '0.8'],
             ['loc' => '/docs',      'lastmod' => '2025-10-01', 'changefreq' => 'monthly', 'priority' => '0.8'],

@@ -34,7 +34,7 @@
                         <div class="flex items-center justify-center gap-4 mb-8">
                             <span class="text-sm font-medium" :class="!yearly ? 'text-slate-900' : 'text-slate-500'">{{ t('pricing.formula.monthly') }}</span>
                             <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
-                                <input type="checkbox" name="toggle" id="toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300" :class="yearly ? 'right-0 border-primary' : 'left-0 border-slate-300'" @click="yearly = !yearly"/>
+                                <input type="checkbox" name="toggle" id="toggle" aria-label="{{ t('pricing.formula.yearly') }}" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300" :class="yearly ? 'right-0 border-primary' : 'left-0 border-slate-300'" @click="yearly = !yearly"/>
                                 <label for="toggle" class="toggle-label block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-300" :class="yearly ? 'bg-primary' : 'bg-slate-300'"></label>
                             </div>
                             <span class="text-sm font-medium" :class="yearly ? 'text-slate-900' : 'text-slate-500'">
@@ -47,13 +47,13 @@
                     <div class="flex flex-col md:flex-row items-center justify-center gap-8 mb-12 relative">
                         <!-- Base Price -->
                         <div class="flex-1 text-center p-6 bg-slate-50 rounded-2xl border border-slate-100 w-full transition-all duration-300" :class="yearly ? 'ring-2 ring-primary/20' : ''">
-                            <div class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">{{ t('pricing.formula.base') }}</div>
+                            <div class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">{{ t('pricing.formula.base') }}</div>
                             <div class="text-5xl font-extrabold text-slate-900 mb-2">
                                 <span x-text="yearly ? '{{ $model['yearly']['base'] }}' : '{{ $model['monthly']['base'] }}'"></span>
-                                <span class="text-2xl font-medium text-slate-400">{{ t('pricing.currency') }}</span>
+                                <span class="text-2xl font-medium text-slate-500">{{ t('pricing.currency') }}</span>
                             </div>
                             <div class="text-slate-600 font-medium">{{ t('pricing.formula.base_text') }}</div>
-                            <div class="text-xs text-slate-400 mt-2" x-show="!yearly">{{ t('pricing.formula.base_note_monthly') }}</div>
+                            <div class="text-xs text-slate-500 mt-2" x-show="!yearly">{{ t('pricing.formula.base_note_monthly') }}</div>
                             <div class="text-xs text-primary font-bold mt-2" x-show="yearly" style="display: none;">{{ t('pricing.formula.base_note_yearly') }}</div>
                         </div>
 
@@ -76,7 +76,7 @@
                             </div>
 
                             <div class="text-slate-600 font-medium">{{ t('pricing.formula.per_car') }}</div>
-                            <div class="text-xs text-slate-400 mt-2">{{ t('pricing.formula.per_month') }}</div>
+                            <div class="text-xs text-slate-500 mt-2">{{ t('pricing.formula.per_month') }}</div>
                         </div>
                     </div>
 
