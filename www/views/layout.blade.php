@@ -25,6 +25,10 @@
 
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDesc }}">
+    {{-- Закрита від пошуку сторінка: суперпарк → «SEO: закриті від пошуку» (app/Seo/NoindexList) або $meta['noindex'] --}}
+    @if (!empty($meta['noindex']) || \App\Seo\NoindexList::has($_SERVER['REQUEST_URI'] ?? '/'))
+    <meta name="robots" content="noindex, follow">
+    @endif
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <!-- Іконка сайту: вкладка браузера, видача Google (кратна 48 px), iOS, Android -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">

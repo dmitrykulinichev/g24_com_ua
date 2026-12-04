@@ -187,6 +187,9 @@ class SitemapController
             }
         }
 
+        // Закриті від пошуку адреси (суперпарк → «SEO: закриті від пошуку», app/Seo/NoindexList) — не в карті сайту
+        $urls = array_values(array_filter($urls, fn ($url) => !\App\Seo\NoindexList::has($url['loc'])));
+
         // САЙТ ВОДІЯ (app/DriverSite): мапи окремі — посібник лише в мапі driver.g24.com.ua і його адресами
         $urls = array_values(array_filter(
             $urls,

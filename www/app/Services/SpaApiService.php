@@ -63,6 +63,12 @@ class SpaApiService
         return $this->get('/api/v1/public/landing/blog');
     }
 
+    /** Адреси, закриті від пошуку (суперпарк → «SEO: закриті від пошуку») */
+    public function getSeoNoindex()
+    {
+        return $this->get('/api/v1/public/landing/seo-noindex');
+    }
+
     // --- Базові методи ---
 
     protected function get(string $endpoint, array $params = [])

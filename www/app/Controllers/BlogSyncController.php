@@ -65,6 +65,8 @@ class BlogSyncController
 
     private function runSync(): void
     {
+        $this->syncNoindex();
+
         try {
             $api = new SpaApiService();
             $response = $api->getBlogFeed();
@@ -135,5 +137,22 @@ class BlogSyncController
             $summary .= "\nПомилок запису статей: {$report['write_errors']}";
         }
         $this->telegram->sendMessage($summary);
+    }
+
+    /**
+     * Список адрес, закритих від пошуку (app/Seo/NoindexList), — окремо від блогу: збій тут не зупиняє статті й навпаки.
+     * Не 200 або не список — лишаємо попередній файл (краще старий список, ніж випадково відкрити все).
+     */
+    private function syncNoindex(): void
+    {
+        try {
+            $response = (new SpaApiService())->getSeoNoindex();
+        } catch (\Exception $e) {
+            return;
+        }
+        $paths = $response['body']['data'] ?? null;
+        if (($response['status'] ?? 0) === 200 && is_array($paths)) {
+            \App\Seo\NoindexList::save($paths);
+        }
     }
 }
