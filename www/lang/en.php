@@ -87,7 +87,9 @@ return [
 
     'blog' => [
         'index' => [
-            'title' => 'Product blog',
+            'title' => 'Taxi fleet management blog',
+            'meta_title' => 'Taxi fleet management blog: drivers, cars, Uklon',
+            'meta_description' => 'How to run a taxi fleet: driver payouts, shift schedules, maintenance, mileage and Uklon integration. Garage24 news and tips.',
             'subtitle' => 'News, updates and practical tips on using Garage24.',
             'read_more' => 'Read more',
             'pagination' => 'Blog pages',

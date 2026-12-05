@@ -36,6 +36,12 @@ App\I18n\Locale::set($localeResolution['locale'], $localeResolution['path']);
 $_SERVER['REQUEST_URI'] = $localeResolution['uri'];
 
 // Ініціалізація Leaf
+// HEAD = GET без тіла (HTTP): маршрути оголошені лише як GET, тож без цього HEAD будь-якої сторінки давав 404
+// (перевірялки посилань, прев'ю соцмереж). Тіло відповіді на HEAD вебсервер однаково відкидає.
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD') {
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+}
+
 $app = new Leaf\App;
 
 // Налаштування Blade

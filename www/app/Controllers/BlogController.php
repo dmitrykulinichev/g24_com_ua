@@ -38,6 +38,7 @@ class BlogController
         $pagedPosts = array_slice($posts, ($page - 1) * $perPage, $perPage);
 
         echo $this->blade->make('blog.index', [
+            'meta' => ['title' => t('blog.index.meta_title'), 'description' => t('blog.index.meta_description')],
             'posts' => $pagedPosts,
             'currentPage' => $page,
             'totalPages' => $totalPages,
@@ -51,6 +52,11 @@ class BlogController
         $data = $path ? MarkdownService::parseFile($path) : null;
 
         if (!$data) {
+            // Стара адреса з датою (/blog/2026-02-23-vehicle-transfer) → нинішня (/blog/vehicle-transfer), якщо стаття є
+            if (preg_match('/^\d{4}-\d{2}-\d{2}-(.+)$/', $slug, $m) && BlogStore::file($m[1], $locale)) {
+                header('Location: ' . lurl('/blog/' . $m[1]), true, 301);
+                return;
+            }
             http_response_code(404);
             echo $this->blade->make('errors.404')->render();
             return;
