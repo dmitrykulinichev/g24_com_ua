@@ -96,12 +96,12 @@
     <link rel="stylesheet" href="/assets/css/style.css?v={{ $cssVersion }}">
     @endif
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    {{-- Шрифт — не блокує відмальовування (PageSpeed): спершу системний, Inter підміняє, щойно завантажиться (display=swap) --}}
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    {{-- Шрифт Inter — з власного сервера (assets/fonts), не з Google Fonts: без зайвого ланцюжка запитів до чужого
+         домену (PageSpeed) і без збоїв завантаження в Googlebot. @font-face вбудовано в сторінку; display=swap — спершу
+         системний шрифт, Inter підміняє, щойно завантажиться. Наперед вантажимо файл основної абетки сторінки. --}}
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="/assets/fonts/inter-{{ locale() === 'en' ? 'latin' : 'cyrillic' }}.woff2">
+    <style>{!! @file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/assets/fonts/inter.css') ?: '' !!}</style>
 
     <!-- Підключення Alpine.js та плагінів -->
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.13.3/dist/cdn.min.js"></script>
