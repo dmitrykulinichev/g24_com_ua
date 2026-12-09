@@ -75,7 +75,17 @@
         "slug": "service-visit",
         "description": "Відмітити, що ви на СТО, і виїхати: «+» → «СТО» чи «сто» в групі Telegram; авто лишається за вами.",
         "docFile": "_data/service-visit.md",
-        "screen": "app-service-visit-start"
+        "screen": "app-service-visit-start",
+        "i18n": {
+          "en": {
+            "title": "Service station visit",
+            "description": "Mark that you are at the service station and leave: «+» → «Service» or «сто» in the Telegram group; the car stays with you."
+          },
+          "ru": {
+            "title": "Заезд на СТО",
+            "description": "Отметить, что вы на СТО, и выехать: «+» → «СТО» или «сто» в группе Telegram; авто остаётся за вами."
+          }
+        }
       },
       {
         "title": "Графік, авто й довідка",

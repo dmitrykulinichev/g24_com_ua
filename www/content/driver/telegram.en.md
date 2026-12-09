@@ -26,6 +26,7 @@ numbers, separated by spaces. The bot understands Ukrainian and Russian words, s
 | Cash trip | `5683 cash 500` |
 | Refuelling: fuel, litres, amount | `5683 бензин 40 2200` |
 | Report a fault | `5683` and a description of the problem |
+| Arrived at / left the service station | `сто` / `сто кінець` ([details](/en/driver/service-visit)) |
 | Your schedule | `schedule` |
 | Your vehicle's insurance | `insurance` |
 
