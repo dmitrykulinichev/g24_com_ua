@@ -31,9 +31,9 @@ fleet will see that it was closed automatically.
 
 ## In Telegram
 
-In the fleet group write `сто` when you arrive and `сто кінець` when you leave. The bot replies with the time you
-arrived. If you have not taken a car yet, add its number: `5683 сто`. These work too: «на сто», «заїхав на сто»,
-«виїхав з сто».
+In the fleet group write `сто` when you arrive and `сто виїхав` when you leave. The bot replies with the time you
+arrived. If you have not taken a car yet, add its number: `5683 сто`. These work too: «сто заїхав», «на сто»,
+«сто кінець», «виїхав з сто».
 
 ## Something is wrong
 
