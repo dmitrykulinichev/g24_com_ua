@@ -339,6 +339,25 @@ return [
                 'text' => 'See in real time who is online and who is resting.',
             ],
         ],
+        'gps' => [
+            'badge' => 'GPS trackers · Traccar',
+            'title' => 'Every fleet vehicle on the map',
+            'text' => 'Garage24 works with Traccar, an open GPS tracking server that supports hundreds of tracker models. Your vehicles with their plates are on the map right in the dashboard, next to drivers and shifts.',
+            'own' => [
+                'title' => 'Your own Traccar server',
+                'text' => 'Already have Traccar? Enter the server address and token in the dashboard, and in a few minutes the trackers are linked to the vehicles.',
+            ],
+            'ours' => [
+                'title' => 'Our server, turnkey',
+                'text' => 'No server of your own? We connect your trackers to our Traccar server: set them up, check the installation, and the fleet sees everything in the dashboard.',
+            ],
+            'points' => [
+                'Map: who is online, speed, ignition, last position',
+                'Tracker, IMEI and SIM number linked to the vehicle',
+                'A car in an underground car park without GPS stays on the map',
+            ],
+            'image_alt' => 'Fleet GPS tracker map in the Garage24 dashboard',
+        ],
         'ecosystem' => [
             'title' => 'The Garage24 ecosystem',
             'subtitle' => 'Everyone works where it suits them.',

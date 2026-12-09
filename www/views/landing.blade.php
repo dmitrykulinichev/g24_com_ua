@@ -303,6 +303,41 @@
         </div>
     </section>
 
+    <!-- Інтеграція GPS-трекерів (Traccar): свій сервер або наш -->
+    <section class="py-20 bg-slate-50 overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="inline-block bg-green-100 text-green-800 font-bold px-3 py-1 rounded-full text-sm mb-6">
+                        {{ t('landing.gps.badge') }}
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl mb-6">{{ t('landing.gps.title') }}</h2>
+                    <p class="text-slate-600 text-lg mb-8">{{ t('landing.gps.text') }}</p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        @foreach (['own', 'ours'] as $gpsOption)
+                            <div class="rounded-xl border border-slate-200 p-5 bg-white">
+                                <h3 class="font-bold text-lg text-slate-900 mb-2">{{ t("landing.gps.$gpsOption.title") }}</h3>
+                                <p class="text-slate-600 text-sm">{{ t("landing.gps.$gpsOption.text") }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <ul class="space-y-2 text-slate-700">
+                        @foreach (t_list('landing.gps.points') as $gpsPoint)
+                            <li class="flex items-start gap-2"><span class="text-green-500 mt-1">@include('partials.icon', ['name' => 'check', 'class' => 'w-4 h-4'])</span>{{ $gpsPoint }}</li>
+                        @endforeach
+                    </ul>
+
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="absolute -inset-4 bg-green-400/20 rounded-full blur-3xl"></div>
+                    <img src="/assets/img/landing/gps-map.webp" alt="{{ t('landing.gps.image_alt') }}" width="1400" height="980" loading="lazy" class="relative w-full h-auto rounded-xl shadow-2xl border border-slate-200">
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- FAQ Section -->
     <section class="py-20 bg-white border-t border-slate-100">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
