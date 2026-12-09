@@ -71,6 +71,13 @@
         }
       },
       {
+        "title": "Заїзд на СТО",
+        "slug": "service-visit",
+        "description": "Відмітити, що ви на СТО, і виїхати: «+» → «СТО» чи «сто» в групі Telegram; авто лишається за вами.",
+        "docFile": "_data/service-visit.md",
+        "screen": "app-service-visit-start"
+      },
+      {
         "title": "Графік, авто й довідка",
         "slug": "schedule-and-info",
         "description": "Графік змін, документи вашого авто, що робити при ДТП і контакти парку.",

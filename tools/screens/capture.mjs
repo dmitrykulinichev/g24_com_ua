@@ -60,7 +60,10 @@ function captureApp(shot, locale) {
     const demo = (cmd, extra = []) => execFileSync(ADB, ['shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'command', cmd, ...extra]);
     execFileSync(ADB, ['shell', 'settings', 'put', 'global', 'sysui_demo_allowed', '1']);
     demo('enter');
-    demo('clock', ['-e', 'hhmm', '1200']);
+    // 12:00 за замовчуванням; CAPTURE_CLOCK=now — справжній час, коли в кадрі час із даних (напр. «На СТО з 00:10»)
+    const now = new Date()
+    const hhmm = process.env.CAPTURE_CLOCK === 'now' ? String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0') : '1200'
+    demo('clock', ['-e', 'hhmm', hhmm]);
     demo('battery', ['-e', 'level', '100', '-e', 'plugged', 'false']);
     demo('network', ['-e', 'wifi', 'show', '-e', 'level', '4', '-e', 'mobile', 'hide']);
     demo('notifications', ['-e', 'visible', 'false']);

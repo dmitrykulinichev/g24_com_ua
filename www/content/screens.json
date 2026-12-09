@@ -417,11 +417,12 @@
         "shots": [
           "quickadd-menu"
         ],
-        "scenario": "Меню «+» (сітка 2×3, 2.0.32) на «Головній» з авто; Andrii Tkachenko на Passat KA1001AA, парк «Київ»"
+        "scenario": "Меню «+» (сітка 3+3+1, з «СТО») на «Головній» з авто; Andrii Tkachenko на Passat KA1001AA, парк «Київ»"
       },
       "pages": [
         "/driver/records",
-        "/driver/condition-report"
+        "/driver/condition-report",
+        "/driver/service-visit"
       ]
     },
     "app-add-manual-trip": {
@@ -722,6 +723,42 @@
       },
       "pages": [
         "/driver/condition-report"
+      ]
+    },
+    "app-service-visit-start": {
+      "source": {
+        "kind": "app",
+        "shots": [
+          "service-visit-start"
+        ],
+        "scenario": "«+» → СТО: шторка «Заїзд на СТО» — коментар і «Я на СТО»; Andrii Tkachenko на Passat KA1001AA, парк «Київ»"
+      },
+      "pages": [
+        "/driver/service-visit"
+      ]
+    },
+    "app-service-visit-home": {
+      "source": {
+        "kind": "app",
+        "shots": [
+          "service-visit-home"
+        ],
+        "scenario": "Головна з плашкою «На СТО з …» після «Я на СТО»; Andrii Tkachenko на Passat KA1001AA, парк «Київ»"
+      },
+      "pages": [
+        "/driver/service-visit"
+      ]
+    },
+    "app-service-visit-open": {
+      "source": {
+        "kind": "app",
+        "shots": [
+          "service-visit-open"
+        ],
+        "scenario": "«+» → СТО, заїзд триває: «Заїхали», «Триває», «Виїхав з СТО»; Andrii Tkachenko на Passat KA1001AA, парк «Київ»"
+      },
+      "pages": [
+        "/driver/service-visit"
       ]
     }
   },
