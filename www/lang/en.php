@@ -34,9 +34,12 @@ return [
     ],
 
     'cookies' => [
-        'text' => 'We use cookies to make the site work better. By continuing to browse, you agree to our',
+        'text' => 'We use Google Analytics cookies to see which pages are useful and to improve the site. There are no ads on the site. Analytics is turned on only if you allow it. Details are in our',
         'privacy_link' => 'privacy policy',
-        'accept' => 'Got it',
+        'accept' => 'Allow',
+        'decline' => 'Decline',
+        'title' => 'Cookie consent',
+        'settings' => 'Cookie settings',
     ],
 
     'contacts' => [

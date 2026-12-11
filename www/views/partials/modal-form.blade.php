@@ -411,13 +411,16 @@
                             this.successMessage = data.message || i18n.status.lead_accepted;
                         }
 
-                        // DataLayer Event
-                        window.dataLayer = window.dataLayer || [];
-                        window.dataLayer.push({
-                            'event': 'lead_generated',
-                            'lead_type': this.activeFormKey === 'register_park' ? 'registration' : 'consultation',
-                            'plan': this.formData.plan || null
-                        });
+                        // Analytics (partials/analytics): нова реєстрація парку — sign_up, заявка на консультацію — generate_lead.
+                        // 409 — такий email уже зареєстровано: не нова заявка.
+                        if (response.ok && window.g24Track) {
+                            const plan = this.formData.plan || undefined;
+                            if (this.activeFormKey === 'register_park') {
+                                window.g24Track('sign_up', { method: 'landing_form', plan });
+                            } else {
+                                window.g24Track('generate_lead', { lead_type: this.activeFormKey, plan });
+                            }
+                        }
 
                         if (this.activeFormKey === 'register_park') {
                             this.registeredEmail = this.formData.owner_email;

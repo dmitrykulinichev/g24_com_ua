@@ -178,12 +178,8 @@
                                 this.success = true;
                                 this.initFormData();
 
-                                // DataLayer Event
-                                window.dataLayer = window.dataLayer || [];
-                                window.dataLayer.push({
-                                    'event': 'lead_generated',
-                                    'lead_type': 'contact_form'
-                                });
+                                // Analytics (partials/analytics)
+                                if (window.g24Track) window.g24Track('generate_lead', { lead_type: 'contact_form' });
                             } else {
                                 if (response.status === 422 && data.errors) {
                                     const apiErrors = data.errors;

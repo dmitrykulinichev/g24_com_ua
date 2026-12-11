@@ -11,7 +11,8 @@
  *
  * Сирі кадри лежать у src/<мова>/ (у git): перескласти скрін з іншою рамкою — без перезнімання.
  * Скрін застосунку в реєстрі: source.kind = "app", source.shots = ["кадр", …] — 1 кадр = один телефон, 3 = три поруч.
- * Скрін кабінету: source.kind = "cabinet", url, park_id (активний парк), viewport [ширина, висота] у 2x.
+ * Скрін кабінету: source.kind = "cabinet", url, park_id (активний парк), viewport [ширина, висота] у 2x;
+ * hide — CSS-селектори службових елементів, яких у кадрі бути не повинно.
  * Мова — та сама, що обирає перемикач кабінету (localStorage i18nextLng); вхід — профіль Chrome CHROME_PROFILE.
  * Знімати всі мови за один захід — однакові дані в кадрі.
  */
@@ -165,6 +166,10 @@ async function captureCabinet(ids, onlyLocale, show = false) {
                     window.scrollTo(0, 0);
                     document.querySelectorAll('*').forEach((el) => { if (el.scrollTop > 0) el.scrollTop = 0; });
                 });
+                // Службові елементи, яких у кадрі бути не повинно (напр. перемикач варіантів Головної) — source.hide, CSS-селектори
+                if (source.hide?.length) {
+                    await page.addStyleTag({ content: `${source.hide.join(', ')} { display: none !important; }` });
+                }
                 await new Promise((r) => setTimeout(r, 300));
                 if (await page.$('input[type="password"]')) throw new Error(`${id} ${locale}: замість сторінки — форма входу`);
                 await page.evaluate((texts) => {
