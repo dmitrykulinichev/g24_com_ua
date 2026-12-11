@@ -42,6 +42,9 @@ $app->get('/api/blog/search', 'App\Controllers\SearchController@searchBlog');
 // і для ручного тестування — просто відкрити його дає звіт синхронізації.
 $app->get('/api/blog/sync/{token}', 'App\Controllers\BlogSyncController@sync');
 
+// Після заливки по FTP — скинути OPcache і скомпільовані шаблони (секрет у шляху, CACHE_CLEAR_KEY)
+$app->get('/api/clear/{token}', 'App\Controllers\CacheClearController@clear');
+
 // Sitemap
 $app->get('/sitemap.xml', 'App\Controllers\SitemapController@index');
 $app->get('/sitemap-driver.xml', 'App\Controllers\SitemapController@driver');  // САЙТ ВОДІЯ (app/DriverSite)

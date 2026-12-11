@@ -1,9 +1,5 @@
 {{--
-    Google Analytics 4 (gtag.js) зі згодою на cookie (Consent Mode v2).
-    - Вибір відвідувача — localStorage 'cookie_consent' = granted | denied (банер partials/cookie-consent). Його
-      застосовуємо тут, ДО config: хто вже погодився, з першого запиту рахується повністю; хто ні або ще не вирішив —
-      аналітика без cookie (Google лише моделює такі візити).
-    - Реклами на сайті немає: ad_* завжди denied, згода — лише на аналітику.
+    Google Analytics 4 (gtag.js). Банер partials/cookie-consent лише попереджає про cookie.
     - Події продукту — лише через window.g24Track(назва, параметри): gtag('event', …). dataLayer.push({event: …}) — формат
       Google Tag Manager, gtag.js його не надсилає.
 --}}
@@ -15,21 +11,6 @@
 <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-
-    (function () {
-        var choice = null;
-        try {
-            choice = localStorage.getItem('cookie_consent');
-            // Старий банер мав лише «Зрозуміло» — це була згода
-            if (!choice && localStorage.getItem('cookie_accepted') === 'true') choice = 'granted';
-        } catch (e) {}
-        gtag('consent', 'default', {
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied',
-            'analytics_storage': choice === 'granted' ? 'granted' : 'denied'
-        });
-    })();
 
     window.g24Track = function (name, params) {
         gtag('event', name, params || {});

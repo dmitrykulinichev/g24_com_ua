@@ -22,7 +22,6 @@
                 <ul class="space-y-2 text-sm">
                     <li><a href="{{ lurl('/contacts') }}" class="hover:text-white transition-colors">{{ t('footer.contact') }}</a></li>
                     <li><a href="{{ lurl('/privacy') }}" class="hover:text-white transition-colors">{{ t('footer.privacy') }}</a></li>
-                    <li><button type="button" @click="$dispatch('open-cookie-consent')" class="hover:text-white transition-colors">{{ t('cookies.settings') }}</button></li>
                     <li><a href="{{ lurl('/terms') }}" class="hover:text-white transition-colors">{{ t('footer.terms') }}</a></li>
                     <li><a href="{{ lurl('/offer') }}" class="hover:text-white transition-colors">{{ t('footer.offer') }}</a></li>
                 </ul>

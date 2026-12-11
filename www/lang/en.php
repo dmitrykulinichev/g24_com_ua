@@ -34,12 +34,10 @@ return [
     ],
 
     'cookies' => [
-        'text' => 'We use Google Analytics cookies to see which pages are useful and to improve the site. There are no ads on the site. Analytics is turned on only if you allow it. Details are in our',
+        'text' => 'We use Google Analytics cookies to see which pages are useful and to improve the site. There are no ads on the site. Details are in our',
         'privacy_link' => 'privacy policy',
-        'accept' => 'Allow',
-        'decline' => 'Decline',
-        'title' => 'Cookie consent',
-        'settings' => 'Cookie settings',
+        'accept' => 'Got it',
+        'title' => 'About cookies',
     ],
 
     'contacts' => [

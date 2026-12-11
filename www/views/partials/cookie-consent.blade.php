@@ -1,24 +1,19 @@
 {{--
-    Згода на cookie аналітики: «Дозволити» / «Відхилити». Вибір — localStorage 'cookie_consent' (granted | denied),
-    його ж читає partials/analytics до першого запиту. Змінити — посилання «Налаштування cookie» у футері
-    (подія open-cookie-consent). Реклами немає — згода лише на аналітику (analytics_storage).
+    Попередження про cookie аналітики (Google Analytics працює завжди, partials/analytics) — одна кнопка «Зрозуміло»,
+    показується, доки відвідувач її не натиснув (localStorage 'cookie_notice_seen').
 --}}
 <div x-data="{
     showCookie: false,
-    choose(choice) {
-        try { localStorage.setItem('cookie_consent', choice); localStorage.removeItem('cookie_accepted'); } catch (e) {}
+    ok() {
+        try { localStorage.setItem('cookie_notice_seen', '1'); } catch (e) {}
         this.showCookie = false;
-        if (typeof gtag === 'function') {
-            gtag('consent', 'update', { 'analytics_storage': choice });
-        }
     },
     init() {
-        let choice = null;
-        try { choice = localStorage.getItem('cookie_consent') || (localStorage.getItem('cookie_accepted') === 'true' ? 'granted' : null); } catch (e) {}
-        if (!choice) setTimeout(() => { this.showCookie = true; }, 1000);
+        let seen = false;
+        try { seen = !!(localStorage.getItem('cookie_notice_seen') || localStorage.getItem('cookie_consent') || localStorage.getItem('cookie_accepted')); } catch (e) {}
+        if (!seen) setTimeout(() => { this.showCookie = true; }, 1000);
     }
 }"
-@open-cookie-consent.window="showCookie = true"
 x-show="showCookie"
 x-transition:enter="transition ease-out duration-300"
 x-transition:enter-start="opacity-0 translate-y-full"
@@ -35,8 +30,7 @@ class="cookie-banner">
             <p>🍪 {{ t('cookies.text') }} <a href="{{ lurl('/privacy') }}" target="_blank">{{ t('cookies.privacy_link') }}</a>.</p>
         </div>
         <div class="cookie-actions">
-            <button @click="choose('denied')" class="btn-secondary-cookie btn-sm">{{ t('cookies.decline') }}</button>
-            <button @click="choose('granted')" class="btn-primary btn-sm">{{ t('cookies.accept') }}</button>
+            <button @click="ok()" class="btn-primary btn-sm">{{ t('cookies.accept') }}</button>
         </div>
     </div>
 
@@ -81,17 +75,6 @@ class="cookie-banner">
         flex-shrink: 0;
     }
 
-    .btn-secondary-cookie {
-        border: 1px solid #d1d5db;
-        border-radius: 0.5rem;
-        background: #fff;
-        color: #374151;
-        font-weight: 600;
-    }
-
-    .btn-secondary-cookie:hover {
-        background: #f9fafb;
-    }
 
     .btn-sm {
         padding: 0.5rem 1.5rem;
