@@ -12,9 +12,16 @@
             </button>
 
             <div class="lg:flex lg:flex-col lg:flex-1 lg:min-h-0" :class="{ 'hidden': !docsMenuOpen }">
+                {{-- Сайт водія (driver.g24.com.ua) — пошук у його шапці (driver-site/header), інакше — тут, над меню --}}
+                @if(\App\DriverSite\DriverSite::active())
+                    @push('header-search')
+                        @include('partials.docs2-search', ['searchUrl' => $section['search'], 'pageBase' => lurl($section['base'])])
+                    @endpush
+                @else
                 <div class="sidebar-search">
                     @include('partials.docs2-search', ['searchUrl' => $section['search'], 'pageBase' => lurl($section['base'])])
                 </div>
+                @endif
 
                 <div class="sidebar-nav">
                 <nav aria-label="{{ $section['nav'] }}">

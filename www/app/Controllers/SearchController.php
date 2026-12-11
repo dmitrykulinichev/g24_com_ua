@@ -36,9 +36,7 @@ class SearchController
 
             $data      = MarkdownService::parseFile($filePath);
             if (!$data) continue;
-            $plainText = strip_tags($data['content']);
-            $plainText = preg_replace('/[#*`_\[\]!]/', '', $plainText);
-            $plainText = preg_replace('/\((?:screenshots|screen:)[^)]+\)/', '', $plainText);
+            $plainText = self::plain($data['content']);
             $plainTextLower = mb_strtolower($plainText);
             $titleLower     = mb_strtolower($data['meta']['title'] ?? '');
 
@@ -69,6 +67,16 @@ class SearchController
     }
 
     // Пошук по блогу
+    /** Текст Markdown для пошуку й підказки: картинки прибрано, посилання — лише їхній текст, без розмітки. */
+    private static function plain(string $markdown): string
+    {
+        $text = strip_tags($markdown);
+        $text = preg_replace('/!\[[^\]]*\]\([^)]*\)/u', '', $text);          // ![](screen:…), ![alt](file.webp)
+        $text = preg_replace('/\[([^\]]*)\]\([^)]*\)/u', '$1', $text);        // [текст](/driver/shift) → текст
+
+        return preg_replace('/[#*`_\[\]!]/', '', $text);
+    }
+
     public function searchBlog()
     {
         // Шукаємо серед статей мови сторінки (немає статей цією мовою — українських)
@@ -95,8 +103,7 @@ class SearchController
             $slug = preg_replace('/^\d{4}-\d{2}-\d{2}-/', '', basename($file, '.md'));
             
             // Чистимо контент
-            $plainText = strip_tags($data['content']);
-            $plainText = preg_replace('/[#*`_\[\]]/', '', $plainText);
+            $plainText = self::plain($data['content']);
             $plainTextLower = mb_strtolower($plainText);
             $titleLower = mb_strtolower($data['meta']['title']);
 
