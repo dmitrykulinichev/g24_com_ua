@@ -26,12 +26,15 @@ numbers, separated by spaces. The bot understands Ukrainian and Russian words, s
 | Cash trip | `5683 cash 500` |
 | Refuelling: fuel, litres, amount | `5683 бензин 40 2200` |
 | Report a fault | `5683` and a description of the problem |
-| Arrived at / left the service station | `сто` / `сто виїхав` ([details](/en/driver/service-visit)) |
+| Arrived at / left the service station | `сто` / `сто виїхав`, with a time too: `сто 1000` ([details](/en/driver/service-visit)) |
 | Your schedule | `schedule` |
 | Your vehicle's insurance | `insurance` |
 
 Write numbers without spaces or dots: mileage `76081`, not `76 081`. Mileage on taking and returning the vehicle
 is optional, but better to include it.
+
+A service station visit can also be written in your own words, without the car number: «заїхав на сто»,
+«виїхав з сто 12.15», «сто газ». Just keep «сто» as a separate word and the message short.
 
 Instead of "cash" you can write «рука» or «замовлення». After the cash amount you can add kilometres and a
 comment: `5683 cash 500 12 airport`. Fuel: «бензин» (petrol), «дизель» or «ДТ» (diesel), «газ» or «ГБО» (LPG).
