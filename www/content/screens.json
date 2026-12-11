@@ -760,6 +760,19 @@
       "pages": [
         "/driver/service-visit"
       ]
+    },
+    "app-service-visit-plan": {
+      "source": {
+        "kind": "app",
+        "shots": [
+          "service-visit-plan-home",
+          "service-visit-plan-sheet"
+        ],
+        "scenario": "План СТО від персоналу: плашка «СТО сьогодні о … · Київ-Сервіс» на Головній і шторка «+» → СТО з карткою плану; Andrii Tkachenko на Passat KA1001AA, парк «Київ» (flows/driver-service-visit-plan.py)"
+      },
+      "pages": [
+        "/driver/service-visit"
+      ]
     }
   },
   "cabinet_blur_text": [

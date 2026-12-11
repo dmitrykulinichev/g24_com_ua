@@ -33,7 +33,7 @@ fleet will see that it was closed automatically.
 
 In the fleet group write `сто` when you arrive and `сто виїхав` when you leave. The bot replies with the time you
 arrived. If you have not taken a car yet, add its number: `5683 сто`. These work too: «сто заїхав», «на сто»,
-«сто кінець», «виїхав з сто».
+«сто кінець», «виїхав з сто». You can add the time and what is being done: `заїхав на сто 1000 газ`, `виїхав з сто 1215`. The bot records that time if it is within the last 12 hours.
 
 ## Something is wrong
 
