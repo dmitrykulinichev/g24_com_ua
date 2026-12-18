@@ -78,6 +78,18 @@ final class DocsStore
         return array_values(array_filter(Locale::config()->supported(), fn ($l) => is_file($this->file($docFile, $l))));
     }
 
+    /** Файл сторінки цією мовою (немає перекладу — основною); null — такої сторінки немає. Для дат карти сайту (App\Seo\ContentDates). */
+    public function pageFile(string $slug, string $locale): ?string
+    {
+        $docFile = $this->docFileOf($slug);
+        if ($docFile === null) {
+            return null;
+        }
+        $file = $this->file($docFile, $locale);
+
+        return is_file($file) ? $file : (is_file($f = $this->file($docFile, Locale::config()->default())) ? $f : null);
+    }
+
     /** Для `LocalizedUrl::registerContent`: мови адреси розділу чи його сторінки; null — не цей розділ. */
     public function localesOfPath(string $path): ?array
     {

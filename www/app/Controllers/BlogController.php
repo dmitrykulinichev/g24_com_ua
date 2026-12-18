@@ -90,12 +90,25 @@ class BlogController
             }
         }
 
+        // Перелінковка під статтею: документація на цю тему й «Читайте також» (App\Seo\RelatedLinks)
+        $related = [
+            ['title' => t('blog.post.docs'), 'links' => array_map(
+                fn ($d) => ['href' => lurl($d['path']), 'title' => $d['title']],
+                \App\Seo\RelatedLinks::docsForPost($slug)
+            )],
+            ['title' => t('blog.post.related'), 'links' => array_map(
+                fn ($p) => ['href' => lurl('/blog/' . $p['slug']), 'title' => $p['title']],
+                \App\Seo\RelatedLinks::relatedPosts($slug, $locale, array_filter([$newer['slug'] ?? null, $older['slug'] ?? null]))
+            )],
+        ];
+
         echo $this->blade->make('blog.post', [
             'slug' => $slug,
             'content' => $htmlContent,
             'meta' => $data['meta'],
             'newer' => $newer,
-            'older' => $older
+            'older' => $older,
+            'related' => $related,
         ])->render();
     }
 }

@@ -191,6 +191,48 @@
         </div>
     </section>
 
+    <!-- Додаткові інтеграції: поза тарифом (власник 13.12.2026) -->
+    <section id="addons" class="py-20 bg-slate-50 border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-4">{{ t('pricing.addons.badge') }}</span>
+                <h2 class="text-3xl font-bold text-slate-900 mb-3">{{ t('pricing.addons.title') }}</h2>
+                <p class="text-slate-600">{{ t('pricing.addons.subtitle') }}</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                @foreach(t_list('pricing.addons.items') as $addon)
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-primary flex items-center justify-center mb-4">
+                        @if($addon['icon'] === 'globe')
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+                        @elseif($addon['icon'] === 'gps')
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.7 16.7L13.4 21a2 2 0 01-2.8 0l-4.3-4.3a8 8 0 1111.4 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        @else
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13M5 13h14M5 13v4a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-4M7.5 15.5h.01M16.5 15.5h.01M10 4h4"/></svg>
+                        @endif
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $addon['title'] }}</h3>
+                    <p class="text-slate-600 text-sm flex-1">{{ $addon['text'] }}</p>
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <div class="text-xs text-slate-500">{{ $addon['tag'] }}</div>
+                        <div class="text-lg font-bold text-slate-900 mb-4">{{ $addon['price'] }}</div>
+                        <button @click="$dispatch('open-order-modal', { type: 'enterprise' })" class="w-full px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 transition">{{ t('pricing.addons.cta') }}</button>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            <!-- Бонус за річну підписку і на інтеграції (власник 13.12.2026) -->
+            <div class="mt-8 rounded-2xl bg-slate-900 text-white p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <span class="text-yellow-400 font-bold text-lg flex-shrink-0">%</span>
+                    <p class="text-sm md:text-base text-slate-200">{{ t('pricing.addons.yearly_bonus') }}</p>
+                </div>
+                <button @click="$dispatch('open-order-modal', { type: 'yearly' })" class="flex-shrink-0 bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-bold py-2.5 px-5 rounded-lg transition text-sm whitespace-nowrap">{{ t('pricing.addons.yearly_cta') }}</button>
+            </div>
+            <p class="text-center text-sm text-slate-500 mt-8">{{ t('pricing.addons.ai') }}</p>
+        </div>
+    </section>
+
     <!-- FAQ Section -->
     <section class="py-20 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
@@ -199,56 +241,17 @@
             </div>
 
             <div class="space-y-4" x-data="{ active: null }">
+                @foreach(t_list('pricing.faq.items') as $i => $item)
                 <div class="border border-slate-200 rounded-lg overflow-hidden">
-                    <button @click="active = (active === 1 ? null : 1)" class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center font-semibold text-slate-900 transition">
-                        <span>{{ t('pricing.faq.items.0.q') }}</span>
-                        <span x-text="active === 1 ? '−' : '+'" class="text-xl text-slate-400"></span>
+                    <button @click="active = (active === {{ $i + 1 }} ? null : {{ $i + 1 }})" class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center font-semibold text-slate-900 transition">
+                        <span>{{ $item['q'] }}</span>
+                        <span x-text="active === {{ $i + 1 }} ? '−' : '+'" class="text-xl text-slate-400"></span>
                     </button>
-                    <div x-show="active === 1" class="px-6 py-4 text-slate-600 border-t border-slate-200 bg-white text-sm">
-                        {{ t('pricing.faq.items.0.a') }}
+                    <div x-show="active === {{ $i + 1 }}" class="px-6 py-4 text-slate-600 border-t border-slate-200 bg-white text-sm">
+                        {!! $item['a'] !!}
                     </div>
                 </div>
-
-                <div class="border border-slate-200 rounded-lg overflow-hidden">
-                    <button @click="active = (active === 2 ? null : 2)" class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center font-semibold text-slate-900 transition">
-                        <span>{{ t('pricing.faq.items.1.q') }}</span>
-                        <span x-text="active === 2 ? '−' : '+'" class="text-xl text-slate-400"></span>
-                    </button>
-                    <div x-show="active === 2" class="px-6 py-4 text-slate-600 border-t border-slate-200 bg-white text-sm">
-                        {!! t('pricing.faq.items.1.a') !!}
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-lg overflow-hidden">
-                    <button @click="active = (active === 3 ? null : 3)" class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center font-semibold text-slate-900 transition">
-                        <span>{{ t('pricing.faq.items.2.q') }}</span>
-                        <span x-text="active === 3 ? '−' : '+'" class="text-xl text-slate-400"></span>
-                    </button>
-                    <div x-show="active === 3" class="px-6 py-4 text-slate-600 border-t border-slate-200 bg-white text-sm">
-                        {{ t('pricing.faq.items.2.a') }}
-                    </div>
-                </div>
-
-                <!-- Нове питання про автосписання -->
-                <div class="border border-slate-200 rounded-lg overflow-hidden">
-                    <button @click="active = (active === 4 ? null : 4)" class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center font-semibold text-slate-900 transition">
-                        <span>{{ t('pricing.faq.items.3.q') }}</span>
-                        <span x-text="active === 4 ? '−' : '+'" class="text-xl text-slate-400"></span>
-                    </button>
-                    <div x-show="active === 4" class="px-6 py-4 text-slate-600 border-t border-slate-200 bg-white text-sm">
-                        {{ t('pricing.faq.items.3.a') }}
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-lg overflow-hidden">
-                    <button @click="active = (active === 5 ? null : 5)" class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center font-semibold text-slate-900 transition">
-                        <span>{{ t('pricing.faq.items.4.q') }}</span>
-                        <span x-text="active === 5 ? '−' : '+'" class="text-xl text-slate-400"></span>
-                    </button>
-                    <div x-show="active === 5" class="px-6 py-4 text-slate-600 border-t border-slate-200 bg-white text-sm">
-                        {{ t('pricing.faq.items.4.a') }}
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>

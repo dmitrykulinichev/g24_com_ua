@@ -1,0 +1,476 @@
+{
+  "_about": "Перелінковка блогу й документації (App\\Seo\\RelatedLinks). clusters — групи статей із семантичного ядра (workspace/tasks/2026-12-02-landing-semantic-core/seo-plan.md): main — головні статті групи під її пошукову фразу, на них посилаються решта статей групи; posts — інші статті групи. docs — адреса сторінки документації → статті на ту саму тему (зворотні посилання «стаття → документація» — з цього ж списку).",
+  "clusters": [
+    {
+      "name": "Uklon",
+      "main": [
+        "uklon-integration"
+      ],
+      "posts": [
+        "uklon-archive",
+        "uklon-find-and-invite"
+      ]
+    },
+    {
+      "name": "Гроші й виплати",
+      "main": [
+        "finance-schemes",
+        "driver-payouts",
+        "driver-deposits-balances"
+      ],
+      "posts": [
+        "driver-deposits",
+        "staff-payments",
+        "earnings-quick-add"
+      ]
+    },
+    {
+      "name": "Графік",
+      "main": [
+        "schedule-update"
+      ],
+      "posts": [
+        "driver-schedule",
+        "driver-home-schedule"
+      ]
+    },
+    {
+      "name": "Ремонт і ТО",
+      "main": [
+        "staff-vehicle-maintenance",
+        "maintenance-control"
+      ],
+      "posts": [
+        "driver-issues",
+        "maintenance-provider",
+        "staff-maintenance-photos",
+        "driver-service-visit",
+        "service-visit-plan",
+        "vehicle-unavailability"
+      ]
+    },
+    {
+      "name": "Пробіг і витрати",
+      "main": [
+        "mileage-expenses"
+      ],
+      "posts": [
+        "driver-fuel",
+        "driver-expense-approval",
+        "mileage-history"
+      ]
+    },
+    {
+      "name": "Поїздки",
+      "main": [
+        "hand-trips-without-paper"
+      ],
+      "posts": [
+        "driver-app-manual-trips",
+        "manual-trip-telegram",
+        "trips-list-and-stability"
+      ]
+    },
+    {
+      "name": "Економіка й статистика",
+      "main": [
+        "park-economics-big-numbers",
+        "vehicle-economics-staff-costs"
+      ],
+      "posts": [
+        "park-economics-usd",
+        "park-assets-value",
+        "unit-economics",
+        "park-statistics",
+        "vehicle-usage-report",
+        "park-economics"
+      ]
+    },
+    {
+      "name": "Моніторинг і трекери",
+      "main": [
+        "fleet-map",
+        "traccar-gps-trackers"
+      ],
+      "posts": [
+        "tracker-install-check",
+        "vehicle-sos-button"
+      ]
+    },
+    {
+      "name": "Telegram",
+      "main": [
+        "bot-module"
+      ],
+      "posts": [
+        "telegram-groups-reports",
+        "telegram-bot-update",
+        "telegram-handover",
+        "manual-trip-telegram",
+        "weekly-earnings-report"
+      ]
+    },
+    {
+      "name": "Сайт парку",
+      "main": [
+        "park-own-website"
+      ],
+      "posts": [
+        "park-news-on-landing",
+        "landing-integration",
+        "landing-qr-code",
+        "sticker-qr"
+      ]
+    },
+    {
+      "name": "Застосунок водія",
+      "main": [
+        "driver-app-why-park"
+      ],
+      "posts": [
+        "driver-app-shift-overview",
+        "driver-app-2",
+        "driver-app-plus-button",
+        "driver-app-access",
+        "driver-app-phone-sign-in",
+        "driver-app-language-theme",
+        "driver-app-vehicle-photos",
+        "offline-mode",
+        "qr-scanner-reliability",
+        "mobile-app-launch",
+        "mobile-app-testing",
+        "contacts-and-info-sections"
+      ]
+    },
+    {
+      "name": "Прийом і здача авто",
+      "main": [
+        "driver-app-handover",
+        "driver-app-start-shift",
+        "condition-report"
+      ],
+      "posts": [
+        "driver-condition-reports",
+        "qr-handover",
+        "vehicle-transfer",
+        "telegram-handover"
+      ]
+    },
+    {
+      "name": "Документи",
+      "main": [
+        "driver-documents",
+        "staff-documents"
+      ],
+      "posts": [
+        "document-management-upgrade"
+      ]
+    },
+    {
+      "name": "Залучення водіїв",
+      "main": [
+        "driver-referral"
+      ],
+      "posts": [
+        "sticker-qr",
+        "landing-qr-code",
+        "uklon-find-and-invite"
+      ]
+    },
+    {
+      "name": "Заробіток і рейтинг",
+      "main": [
+        "staff-earnings-report",
+        "driver-earnings-accuracy",
+        "top-kasy-nominations"
+      ],
+      "posts": [
+        "weekly-earnings-report",
+        "weekly-top-awards",
+        "top-kasy",
+        "earnings-quick-add"
+      ]
+    },
+    {
+      "name": "SOS",
+      "main": [
+        "vehicle-sos-button",
+        "sos-anywhere"
+      ],
+      "posts": [
+        "sos-button"
+      ]
+    },
+    {
+      "name": "Авто й філії",
+      "main": [
+        "staff-vehicles-list"
+      ],
+      "posts": [
+        "vehicle-transfer-history",
+        "vehicle-disposal",
+        "vehicle-transfer",
+        "driver-copy-between-parks",
+        "multi-park-management"
+      ]
+    },
+    {
+      "name": "Доступ і акаунт",
+      "main": [
+        "permissions-system"
+      ],
+      "posts": [
+        "unified-account",
+        "account-self-service",
+        "security-audit"
+      ]
+    },
+    {
+      "name": "Кабінет",
+      "main": [
+        "home-dashboard-new"
+      ],
+      "posts": [
+        "interface-hints",
+        "smart-import",
+        "how-billing-works",
+        "changelog"
+      ]
+    }
+  ],
+  "docs": {
+    "/docs/dashboard": [
+      "interface-hints",
+      "park-statistics",
+      "smart-import"
+    ],
+    "/docs/driver-schedule": [
+      "schedule-update",
+      "driver-schedule",
+      "driver-home-schedule"
+    ],
+    "/docs/tasks": [
+      "maintenance-control",
+      "telegram-bot-update"
+    ],
+    "/docs/profile": [
+      "account-self-service",
+      "unified-account"
+    ],
+    "/docs/profile--general": [
+      "account-self-service"
+    ],
+    "/docs/profile--telegram": [
+      "telegram-bot-update",
+      "telegram-groups-reports"
+    ],
+    "/docs/profile--notifications": [
+      "weekly-earnings-report",
+      "telegram-groups-reports"
+    ],
+    "/docs/profile--access": [
+      "security-audit",
+      "account-self-service"
+    ],
+    "/docs/settings": [
+      "interface-hints",
+      "offline-mode"
+    ],
+    "/docs/drivers": [
+      "driver-documents",
+      "driver-app-access",
+      "driver-copy-between-parks",
+      "driver-referral"
+    ],
+    "/docs/assignments": [
+      "vehicle-transfer",
+      "qr-handover",
+      "driver-app-start-shift",
+      "driver-app-handover"
+    ],
+    "/docs/issue-reports": [
+      "driver-issues",
+      "maintenance-control",
+      "mileage-history"
+    ],
+    "/docs/vehicles": [
+      "staff-vehicles-list",
+      "vehicle-transfer-history",
+      "vehicle-disposal",
+      "driver-app-vehicle-photos"
+    ],
+    "/docs/vehicle-maintenance": [
+      "staff-vehicle-maintenance",
+      "maintenance-provider",
+      "staff-maintenance-photos",
+      "driver-service-visit"
+    ],
+    "/docs/vehicle-unavailabilities": [
+      "vehicle-unavailability",
+      "driver-service-visit"
+    ],
+    "/docs/documents": [
+      "staff-documents",
+      "driver-documents",
+      "document-management-upgrade"
+    ],
+    "/docs/reports": [
+      "park-statistics",
+      "vehicle-usage-report"
+    ],
+    "/docs/reports--operational": [
+      "park-statistics",
+      "vehicle-usage-report"
+    ],
+    "/docs/reports--performance": [
+      "park-statistics",
+      "top-kasy-nominations"
+    ],
+    "/docs/reports--maintenance": [
+      "maintenance-control",
+      "staff-vehicle-maintenance"
+    ],
+    "/docs/fleet-settings": [
+      "maintenance-control",
+      "condition-report",
+      "driver-condition-reports"
+    ],
+    "/docs/fleet-settings--schedules": [
+      "maintenance-control",
+      "staff-vehicle-maintenance"
+    ],
+    "/docs/transactions": [
+      "park-economics",
+      "driver-payouts",
+      "staff-payments"
+    ],
+    "/docs/manual-trips": [
+      "hand-trips-without-paper",
+      "driver-app-manual-trips",
+      "manual-trip-telegram",
+      "trips-list-and-stability"
+    ],
+    "/docs/driver-expenses": [
+      "driver-expense-approval",
+      "driver-fuel",
+      "mileage-expenses"
+    ],
+    "/docs/bonuses-penalties": [
+      "earnings-quick-add",
+      "weekly-top-awards"
+    ],
+    "/docs/driver-debt-plans": [
+      "driver-deposits",
+      "driver-deposits-balances"
+    ],
+    "/docs/driver-earnings-new": [
+      "finance-schemes",
+      "driver-earnings-accuracy",
+      "staff-earnings-report",
+      "weekly-earnings-report"
+    ],
+    "/docs/vehicle-earnings": [
+      "unit-economics",
+      "vehicle-economics-staff-costs"
+    ],
+    "/docs/park-statistics": [
+      "park-statistics",
+      "park-economics-big-numbers",
+      "park-economics-usd"
+    ],
+    "/docs/park-users": [
+      "permissions-system",
+      "multi-park-management",
+      "unified-account"
+    ],
+    "/docs/park-files": [
+      "smart-import",
+      "driver-documents"
+    ],
+    "/docs/billing": [
+      "how-billing-works"
+    ],
+    "/docs/landing-settings": [
+      "park-own-website",
+      "landing-qr-code",
+      "sticker-qr"
+    ],
+    "/docs/landing-settings--landing-general": [
+      "park-own-website",
+      "landing-qr-code"
+    ],
+    "/docs/landing-settings--landing-news": [
+      "park-news-on-landing",
+      "park-own-website"
+    ],
+    "/docs/resources": [
+      "contacts-and-info-sections",
+      "driver-app-why-park"
+    ],
+    "/docs/activity-logs": [
+      "security-audit",
+      "permissions-system"
+    ],
+    "/docs/activity-logs--logs-system": [
+      "security-audit"
+    ],
+    "/docs/activity-logs--logs-subscription": [
+      "weekly-earnings-report",
+      "telegram-groups-reports"
+    ],
+    "/docs/finance-settings": [
+      "finance-schemes",
+      "driver-deposits-balances"
+    ],
+    "/docs/orders": [
+      "fleet-map",
+      "trips-list-and-stability"
+    ],
+    "/docs/uklon-vehicles": [
+      "uklon-find-and-invite",
+      "uklon-integration"
+    ],
+    "/docs/uklon-drivers": [
+      "uklon-find-and-invite",
+      "uklon-integration"
+    ],
+    "/docs/uklon-reports": [
+      "uklon-archive",
+      "park-economics",
+      "unit-economics"
+    ],
+    "/docs/uklon-reports--dashboard": [
+      "uklon-archive",
+      "park-statistics"
+    ],
+    "/docs/uklon-reports--drivers": [
+      "uklon-archive",
+      "driver-earnings-accuracy"
+    ],
+    "/docs/uklon-reports--vehicles": [
+      "uklon-archive",
+      "unit-economics"
+    ],
+    "/docs/uklon-branding": [
+      "uklon-integration"
+    ],
+    "/docs/uklon-logs": [
+      "uklon-archive",
+      "uklon-integration"
+    ],
+    "/docs/uklon-settings": [
+      "uklon-integration",
+      "uklon-archive"
+    ],
+    "/docs/telegram-settings": [
+      "bot-module",
+      "telegram-groups-reports",
+      "telegram-handover",
+      "top-kasy-nominations"
+    ],
+    "/docs/telegram-logs": [
+      "bot-module",
+      "telegram-bot-update"
+    ]
+  }
+}

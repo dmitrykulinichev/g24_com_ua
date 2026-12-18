@@ -100,6 +100,30 @@ class SitemapController
     /**
      * [$site]: `main` — основний сайт без посібника водія; `driver` — лише посібник, адресами driver.g24.com.ua.
      */
+    private ?\App\Seo\ContentDates $contentDates = null;
+
+    /** lastmod сторінки документації: коли змінився її текст цією мовою (ключ «/docs/vehicles:en»). */
+    private function docDate(\App\Docs\DocsStore $store, string $slug, string $locale): string
+    {
+        $file = $store->pageFile($slug, $locale);
+
+        return $file === null ? date('Y-m-d')
+            : $this->contentDates->of($store->pagePath($slug) . ':' . $locale, (string) file_get_contents($file));
+    }
+
+    /** Дата найновішої статті блогу будь-якою мовою — lastmod сторінки /blog (не «сьогодні»: Google перестає вірити датам). */
+    private function latestPostDate(): string
+    {
+        $dates = [];
+        foreach (\App\I18n\Locale::config()->available() as $locale) {
+            foreach (\App\Blog\BlogStore::posts($locale) as $post) {
+                $dates[] = substr((string) $post['date'], 0, 10);
+            }
+        }
+
+        return $dates ? max($dates) : date('Y-m-d');
+    }
+
     protected function buildXml(string $site = 'main'): string
     {
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
@@ -114,7 +138,7 @@ class SitemapController
             ['loc' => '/target',    'lastmod' => '2026-12-03', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['loc' => '/pricing',   'lastmod' => '2026-12-03', 'changefreq' => 'weekly',  'priority' => '0.9'],
             ['loc' => '/contacts',  'lastmod' => '2025-10-01', 'changefreq' => 'yearly',  'priority' => '0.7'],
-            ['loc' => '/blog',      'lastmod' => date('Y-m-d'), 'changefreq' => 'daily',  'priority' => '0.8'],
+            ['loc' => '/blog',      'lastmod' => $this->latestPostDate(), 'changefreq' => 'daily',  'priority' => '0.8'],
             ['loc' => '/docs',      'lastmod' => '2025-10-01', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => '/driver',    'lastmod' => '2026-11-11', 'changefreq' => 'monthly', 'priority' => '0.8'],
         ];
@@ -166,16 +190,19 @@ class SitemapController
         foreach ([\App\Docs\DocsStore::docs(), \App\Docs\DocsStore::driver()] as $store) {
             foreach ($store->slugs() as $docSlug) {
                 if ($store->pageLocales($docSlug) !== null) {
-                    $docPages[] = $store->pagePath($docSlug);
+                    $docPages[] = [$store, $docSlug];
                 }
             }
         }
-        foreach ($docPages as $path) {
+        $this->contentDates = new \App\Seo\ContentDates();
+        foreach ($docPages as [$store, $docSlug]) {
+            $path = $store->pagePath($docSlug);
             $alternates = \App\I18n\LocalizedUrl::alternates($path);
             foreach ($alternates as $locale => $loc) {
                 $urls[] = [
                     'loc'        => $loc,
-                    'lastmod'    => date('Y-m-d'),
+                    // Справжня дата зміни тексту сторінки цією мовою, не «сьогодні» (App\Seo\ContentDates)
+                    'lastmod'    => $this->docDate($store, $docSlug, $locale),
                     'changefreq' => 'monthly',
                     'priority'   => '0.7',
                     'alternates' => count($alternates) > 1 ? $alternates : [],
@@ -186,6 +213,8 @@ class SitemapController
                 ];
             }
         }
+
+        $this->contentDates->save();
 
         // Закриті від пошуку адреси (суперпарк → «SEO: закриті від пошуку», app/Seo/NoindexList) — не в карті сайту
         $urls = array_values(array_filter($urls, fn ($url) => !\App\Seo\NoindexList::has($url['loc'])));

@@ -102,6 +102,9 @@ return [
         'post' => [
             'all' => 'All news',
             'published' => 'Published:',
+            // Перелінковка під статтею (App\Seo\RelatedLinks)
+            'related' => 'Read also',
+            'docs' => 'How it works in the dashboard',
         ],
         'search' => [
             'placeholder' => 'Search news...',
@@ -109,6 +112,8 @@ return [
     ],
 
     'docs' => [
+        // Статті блогу на тему сторінки документації (App\Seo\RelatedLinks)
+        'related_blog' => 'More in the blog',
         'meta' => [
             'title' => 'Documentation',
             'description' => 'Guides, tips and answers to common questions about Garage24, the CRM for running a vehicle fleet.',
@@ -669,6 +674,10 @@ return [
                     'a' => 'Yes. You can link a card for automatic payment. We will notify you of the amount 24 hours before the charge and send a receipt after payment.',
                 ],
                 [
+                    'q' => 'What is not included in the plan?',
+                    'a' => 'Integrations that not every fleet needs: your own fleet website on your domain, GPS tracking on our server and the Taxi Garage taxi platform. They are connected separately on request, and your fleet plan does not change. Integration with your own tracking server is included in the plan.',
+                ],
+                [
                     'q' => 'Who is Garage24 NOT for?',
                     'a' => 'Garage24 won’t suit you if you have no cars of your own (you work only as a dispatch service) or if you need a complex ERP system for a large logistics company. We focus on taxi fleets.',
                 ],
@@ -682,6 +691,8 @@ return [
             'Driver payout calculation (salary)',
             'Repair records and spare parts stock',
             'Mobile app (PWA) for the owner',
+            'Fleet page for driver recruitment with an application form',
+            'Integration with your own GPS tracking server (Traccar)',
             '24/7 technical support',
             'Daily database backups',
         ],
@@ -699,14 +710,14 @@ return [
                     'text' => 'No need to pay 5,000 UAH upfront just to try it. Start small and pay from your profit.',
                 ],
                 [
-                    'title' => 'No limits',
-                    'text' => 'We don’t restrict features. You get full access to every module, even with just 3 cars.',
+                    'title' => 'No feature limits',
+                    'text' => 'Every fleet management module is available right away, even with just 3 cars.',
                 ],
             ],
         ],
         'included' => [
-            'title' => 'Everything included',
-            'text' => 'We don’t split clients into tiers. You get the full feature set right away, including future updates.',
+            'title' => 'Everything to run the fleet',
+            'text' => 'We don’t split clients into tiers: every fleet management module is available right away, with future updates. Only integrations that not every fleet needs are connected separately.',
             'bonus' => [
                 'title' => 'Loyalty bonus',
                 'text' => 'Pay the subscription fee (base) a year in advance and get a discount.',
@@ -715,6 +726,38 @@ return [
             'extra' => [
                 'Free system updates',
                 'Personal onboarding',
+            ],
+        ],
+        'addons' => [
+            'badge' => 'Separate from the plan',
+            'title' => 'Additional integrations',
+            'subtitle' => 'Not every fleet needs them, so they are not part of the plan. Just like with cars, you pay only for what works: an active tracker, a completed order.',
+            'cta' => 'Discuss',
+            'ai' => 'We also have an AI module for fleets. We will tell you what it can do in person.',
+            'yearly_bonus' => 'Annual plan: website launch at half price and the first month of tracking free.',
+            'yearly_cta' => 'Get the annual plan',
+            'items' => [
+                [
+                    'icon' => 'globe',
+                    'title' => 'Your own fleet website',
+                    'text' => 'A separate site on your domain with your design. News, vacancies, contacts and driver applications are managed in the Garage24 dashboard, and the site updates itself within seconds.',
+                    'tag' => 'Launch and monthly support',
+                    'price' => '6,000 UAH + 300 UAH/mo',
+                ],
+                [
+                    'icon' => 'gps',
+                    'title' => 'GPS tracking on our server',
+                    'text' => 'We host your trackers on our tracking server: fleet map, GPS mileage, panic button in the car. If you already have your own server (Traccar), integration with it is included in the plan.',
+                    'tag' => 'Per active tracker',
+                    'price' => '80 UAH/mo',
+                ],
+                [
+                    'icon' => 'taxi',
+                    'title' => 'Taxi Garage taxi platform',
+                    'text' => 'Your fleet’s own taxi: passenger orders come into the Garage24 driver app. A separate project for your city and your terms.',
+                    'tag' => 'Paid by the fleet per completed order, no fees for passengers',
+                    'price' => '3%, minimum 10 UAH',
+                ],
             ],
         ],
         'partnership' => [

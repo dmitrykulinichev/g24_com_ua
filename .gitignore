@@ -8,6 +8,7 @@ www/vendor/
 www/storage/cache/
 www/storage/leads/
 www/storage/logs/
+www/storage/seo/
 
 # IDE settings
 .idea/

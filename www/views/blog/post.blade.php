@@ -19,12 +19,14 @@
 
                 <!-- Навігація блогу (через компонент) -->
                 @include('partials.navigation-buttons', [
-                    'prevLink' => $older ? "/blog/{$older['slug']}" : null,
+                    'prevLink' => $older ? lurl("/blog/{$older['slug']}") : null,
                     'prevTitle' => $older['title'] ?? null,
-                    'nextLink' => $newer ? "/blog/{$newer['slug']}" : null,
+                    'nextLink' => $newer ? lurl("/blog/{$newer['slug']}") : null,
                     'nextTitle' => $newer['title'] ?? null
                 ])
             </article>
+
+            @include('partials.related-links', ['groups' => $related ?? []])
         </div>
     </div>
 @endsection

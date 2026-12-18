@@ -407,6 +407,11 @@ HTML;
             'parentItem'    => $parentItem,
             'currentTabs'   => $parentItem['tabs'] ?? [],
             'activeTabSlug' => $slug,
+            // Статті блогу на тему сторінки (App\Seo\RelatedLinks) — лише документація парку, не посібник водія
+            'related'       => [['title' => t('docs.related_blog'), 'links' => array_map(
+                fn ($p) => ['href' => lurl('/blog/' . $p['slug']), 'title' => $p['title']],
+                \App\Seo\RelatedLinks::postsForDoc($section['base'] . '/' . $slug, \App\Blog\BlogStore::contentLocale('/blog'))
+            )]],
         ])->render();
     }
 }

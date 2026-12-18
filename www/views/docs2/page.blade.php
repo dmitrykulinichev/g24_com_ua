@@ -77,6 +77,8 @@
                 'nextLink' => $next ? lurl($section['base'] . '/' . $next['slug']) : null,
                 'nextTitle' => $next['title'] ?? null
             ])
+
+            @include('partials.related-links', ['groups' => $related ?? []])
         </article>
     </div>
 
