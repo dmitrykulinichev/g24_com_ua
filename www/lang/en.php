@@ -452,6 +452,8 @@ return [
             'title' => 'Fleet management system',
             'subtitle' => 'Fleet and taxi fleet records in one program: cars, drivers, schedules, finances, maintenance and Uklon integration.',
         ],
+        // Вступ (uk/ru): переклад англійською після погодження власником; порожній масив ховає блок, а не показує українську
+        'intro' => ['paragraphs' => []],
         'sections' => [
             'dashboard' => [
                 'title' => 'Dashboard',

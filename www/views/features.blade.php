@@ -11,6 +11,21 @@
         </div>
     </section>
 
+    {{-- Вступ: що це за система (текст для пошуку, а не лише перелік функцій); у мові без перекладу — порожній масив, блоку немає --}}
+    @php($introParagraphs = t_list('features.intro.paragraphs'))
+    @if($introParagraphs)
+        <section class="bg-white py-14 border-b border-slate-200">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h2 class="text-2xl font-bold text-slate-900 mb-5">{{ t('features.intro.title') }}</h2>
+                <div class="space-y-4 text-lg leading-relaxed text-slate-700">
+                    @foreach($introParagraphs as $paragraph)
+                        <p>{{ $paragraph }}</p>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <!-- Features List -->
     <section class="bg-slate-50 py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
