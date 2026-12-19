@@ -25,7 +25,7 @@ numbers, separated by spaces. The bot understands Ukrainian and Russian words, s
 | Send mileage | `5683 76120` |
 | Cash trip | `5683 cash 500` |
 | Refuelling: fuel, litres, amount | `5683 бензин 40 2200` |
-| Report a fault | `5683` and a description of the problem |
+| Report a fault | `5683 проблема` and a description of the problem |
 | Arrived at / left the service station | `сто` / `сто виїхав`, with a time too: `сто 1000` ([details](/en/driver/service-visit)) |
 | Your schedule | `schedule` |
 | Your vehicle's insurance | `insurance` |
@@ -35,6 +35,9 @@ is optional, but better to include it.
 
 A service station visit can also be written in your own words, without the car number: «заїхав на сто»,
 «виїхав з сто 12.15», «сто газ». Just keep «сто» as a separate word and the message short.
+
+A fault report needs the word «проблема» (problem), or «поломка», «несправність», «звернення»: without it the bot
+does not record the report. The word can also go first: `поломка 5683 brake light is off`.
 
 Instead of "cash" you can write «рука» or «замовлення». After the cash amount you can add kilometres and a
 comment: `5683 cash 500 12 airport`. Fuel: «бензин» (petrol), «дизель» or «ДТ» (diesel), «газ» or «ГБО» (LPG).
@@ -48,6 +51,10 @@ comment: `5683 cash 500 12 airport`. Fuel: «бензин» (petrol), «дизе
   taken by another driver or runs on a different fuel. Fix it and send again, or contact the administrator.
 - The bot replied in the group «Я зрозумів так…» ("I understood it as…"): it recorded the message, but you did
   not follow the format. Next time write it the way the bot suggests.
+- The bot replied in the group «🤖 Можливо, ви мали на увазі: …» ("Perhaps you meant: …") with the buttons «✅ Так»
+  (Yes) and «❌ Ні» (No): it did not understand the message and suggests how to record it. If the line is right, tap
+  «Так» and the bot records it on your behalf. If not, tap «Ні» and write again following the format. An admin or a
+  colleague can tap too. The bot replies like this only in groups where the fleet has turned this hint on.
 - No 👌 and no reply: the bot did not understand the message. It will send you a hint with the formats in a
   private chat.
 
