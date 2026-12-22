@@ -8,6 +8,11 @@
 
     <!-- SEO Meta Tags -->
     @php
+        // Сторінка помилки (404 з будь-якого контролера): noindex, без canonical, мовних пар і og:url — це не сторінка сайту
+        $isErrorPage = http_response_code() >= 400;
+        if ($isErrorPage && !isset($meta['title'])) {
+            $meta = ($meta ?? []) + ['title' => t('errors.404.title'), 'description' => t('errors.404.description')];
+        }
         $pageTitle = $meta['title'] ?? t('meta.site_title');
         if (isset($meta['title'])) {
             $pageTitle .= ' | Garage24';
@@ -26,16 +31,18 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDesc }}">
     {{-- Закрита від пошуку сторінка: суперпарк → «SEO: закриті від пошуку» (app/Seo/NoindexList) або $meta['noindex'] --}}
-    @if (!empty($meta['noindex']) || \App\Seo\NoindexList::has($_SERVER['REQUEST_URI'] ?? '/'))
+    @if ($isErrorPage || !empty($meta['noindex']) || \App\Seo\NoindexList::has($_SERVER['REQUEST_URI'] ?? '/'))
     <meta name="robots" content="noindex, follow">
     @endif
+    @unless ($isErrorPage)
     <link rel="canonical" href="{{ $canonicalUrl }}">
+    @endunless
     <!-- Іконка сайту: вкладка браузера, видача Google (кратна 48 px), iOS, Android -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    @if (count($alternateUrls) > 1)
+    @if (!$isErrorPage && count($alternateUrls) > 1)
         @foreach ($alternateUrls as $altLocale => $altUrl)
     <link rel="alternate" hreflang="{{ \App\I18n\Locale::config()->meta($altLocale, 'hreflang') }}" href="{{ $altUrl }}">
         @endforeach
@@ -50,7 +57,9 @@
     <meta property="og:locale:alternate" content="{{ \App\I18n\Locale::config()->meta($altLocale, 'og') }}">
         @endif
     @endforeach
+    @unless ($isErrorPage)
     <meta property="og:url" content="{{ $canonicalUrl }}">
+    @endunless
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $pageDesc }}">
     <meta property="og:image" content="{{ $pageImage }}">
