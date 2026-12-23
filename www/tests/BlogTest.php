@@ -152,4 +152,33 @@ return [
             $teardown($root);
         }
     },
+
+    'рубрики: зі статті в menu.json, стара без рубрики — оновлення, сторінка рубрики — мовами, де є її статті' => function () use ($setup, $teardown, $feed, $fetch) {
+        $root = $setup();
+        try {
+            $items = $feed();
+            $items[0]['category'] = 'guides'; // shift — порада (uk + en); uk-only — без рубрики
+            $items[1]['category'] = 'щось-невідоме';
+            (new BlogSync($fetch))->run($items);
+
+            same('guides', BlogStore::post('shift', 'uk')['category']);
+            same('updates', BlogStore::post('uk-only', 'uk')['category'], 'невідома рубрика → оновлення');
+            same(['shift'], array_column(BlogStore::postsIn('uk', 'guides'), 'slug'));
+            same(['uk-only'], array_column(BlogStore::postsIn('uk', 'updates'), 'slug'));
+            same(2, count(BlogStore::postsIn('uk', null)));
+
+            same(['uk', 'en'], BlogStore::localesOfPath('/blog/guides'));
+            same(['uk'], BlogStore::localesOfPath('/blog/updates'));
+            same([], BlogStore::localesOfPath('/blog/news'), 'порожня рубрика — жодною мовою');
+            same(['uk', 'en'], BlogStore::localesOfPath('/blog/shift'), 'стаття лишається статтею');
+
+            $controller = (new ReflectionClass(App\Controllers\SitemapController::class))->newInstanceWithoutConstructor();
+            $xml = (fn () => $this->buildXml())->call($controller);
+            check(str_contains($xml, '<loc>https://g24.com.ua/blog/guides</loc>'), 'рубрика в мапі');
+            check(str_contains($xml, '<loc>https://g24.com.ua/en/blog/guides</loc>'), 'рубрика англійською в мапі');
+            check(!str_contains($xml, '/blog/news</loc>'), 'порожньої рубрики в мапі немає');
+        } finally {
+            $teardown($root);
+        }
+    },
 ];

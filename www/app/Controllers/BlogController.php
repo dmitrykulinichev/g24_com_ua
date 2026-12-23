@@ -24,10 +24,19 @@ class BlogController
         return array_map(fn ($post) => ['date' => strtotime($post['date'])] + $post, BlogStore::posts($locale));
     }
 
-    public function index()
+    /** Список статей: усі (/blog) або рубрики (/blog/<рубрика>, App\Blog\BlogCategory). */
+    public function index(?string $category = null)
     {
         $perPage = 10;
-        $posts = $this->getList(BlogStore::contentLocale('/blog')); // новіші зверху (порядок menu.json)
+        $path = $category ? "/blog/{$category}" : '/blog';
+        $locale = BlogStore::contentLocale($path);
+        $posts = array_map(fn ($post) => ['date' => strtotime($post['date'])] + $post, BlogStore::postsIn($locale, $category)); // новіші зверху
+        if ($category && $posts === []) {
+            // Порожня рубрика — сторінки немає (і в мапі сайту її немає), щоб Google не бачив порожніх сторінок
+            http_response_code(404);
+            echo $this->blade->make('errors.404')->render();
+            return;
+        }
 
         $totalPosts = count($posts);
         $totalPages = max(1, (int) ceil($totalPosts / $perPage));
@@ -37,8 +46,16 @@ class BlogController
 
         $pagedPosts = array_slice($posts, ($page - 1) * $perPage, $perPage);
 
+        // Перемикач рубрик — лише ті, де цією мовою є статті
+        $categories = array_values(array_filter(\App\Blog\BlogCategory::ALL, fn ($c) => BlogStore::postsIn($locale, $c) !== []));
+
         echo $this->blade->make('blog.index', [
-            'meta' => ['title' => t('blog.index.meta_title'), 'description' => t('blog.index.meta_description')],
+            'meta' => $category
+                ? ['title' => t("blog.categories.{$category}.meta_title"), 'description' => t("blog.categories.{$category}.meta_description")]
+                : ['title' => t('blog.index.meta_title'), 'description' => t('blog.index.meta_description')],
+            'category' => $category,
+            'categories' => $categories,
+            'basePath' => $path,
             'posts' => $pagedPosts,
             'currentPage' => $page,
             'totalPages' => $totalPages,

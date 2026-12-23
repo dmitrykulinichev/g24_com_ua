@@ -34,6 +34,10 @@ $app->get('/docs2/{slug}', function($slug) { response()->redirect('/docs/' . $sl
 
 // Блог
 $app->get('/blog', 'App\Controllers\BlogController@index');
+// Рубрики блогу (App\Blog\BlogCategory) — до /blog/{slug}, бо адреси однакової форми
+foreach (\App\Blog\BlogCategory::ALL as $blogCategory) {
+    $app->get("/blog/{$blogCategory}", fn () => (new \App\Controllers\BlogController())->index($blogCategory));
+}
 $app->get('/blog/{slug}', 'App\Controllers\BlogController@show');
 $app->get('/api/blog/search', 'App\Controllers\SearchController@searchBlog');
 // Синхронізація статей з СААС у локальний файловий кеш (див. workspace/plans/landing-blog-cms.md).

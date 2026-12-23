@@ -90,6 +90,7 @@ final class BlogSync
                 'preview' => $version['excerpt'] ?? '',
                 'image' => $localCover ?? $cover ?? $this->defaultCover($locale, $slug),
                 'tags' => $post['tags'] ?? [],
+                'category' => BlogCategory::of($post),
             ];
         }
 

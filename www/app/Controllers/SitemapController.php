@@ -163,6 +163,25 @@ class SitemapController
             }
         }
 
+        // 1a. Рубрики блогу (/blog/<рубрика>) — мовами, де в рубриці є статті; lastmod — найновіша стаття рубрики
+        foreach (\App\Blog\BlogCategory::ALL as $category) {
+            $alternates = \App\I18n\LocalizedUrl::alternates("/blog/{$category}");
+            foreach ($alternates as $locale => $loc) {
+                $posts = \App\Blog\BlogStore::postsIn($locale, $category);
+                if ($posts === []) {
+                    continue;
+                }
+                $urls[] = [
+                    'loc'        => $loc,
+                    'lastmod'    => max(array_map(fn ($p) => substr((string) $p['date'], 0, 10), $posts)),
+                    'changefreq' => 'weekly',
+                    'priority'   => '0.7',
+                    'alternates' => count($alternates) > 1 ? $alternates : [],
+                    'images'     => [],
+                ];
+            }
+        }
+
         // 2. Блог — кожна стаття кожною мовою, якою вона є (app/Blog), з альтернативами й обкладинкою цієї мови
         foreach (\App\I18n\Locale::config()->available() as $locale) {
             foreach (\App\Blog\BlogStore::posts($locale) as $post) {

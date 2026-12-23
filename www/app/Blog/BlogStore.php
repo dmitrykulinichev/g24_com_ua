@@ -53,6 +53,14 @@ final class BlogStore
         return is_file($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
     }
 
+    /** Статті мовою в рубриці (null — усі). */
+    public static function postsIn(string $locale, ?string $category): array
+    {
+        $posts = self::posts($locale);
+
+        return $category === null ? $posts : array_values(array_filter($posts, fn ($p) => BlogCategory::of($p) === $category));
+    }
+
     public static function post(string $slug, string $locale): ?array
     {
         foreach (self::posts($locale) as $post) {
@@ -87,6 +95,10 @@ final class BlogStore
     {
         if ($path === '/blog') {
             return array_values(array_filter(Locale::config()->supported(), fn ($l) => self::posts($l) !== []));
+        }
+        // Сторінка рубрики — мови, де в рубриці є хоч одна стаття (перевіряється до статті: адреси однакової форми)
+        if (preg_match('#^/blog/([a-z]+)$#', $path, $m) && BlogCategory::exists($m[1])) {
+            return array_values(array_filter(Locale::config()->supported(), fn ($l) => self::postsIn($l, $m[1]) !== []));
         }
         if (preg_match('#^/blog/([a-z0-9]+(?:-[a-z0-9]+)*)$#i', $path, $m)) {
             return self::localesOf($m[1]);
