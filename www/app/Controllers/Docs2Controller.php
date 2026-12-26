@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Docs\DocsStore;
+use App\Screens\ScreenRegistry;
 use App\Services\MarkdownService;
 
 class Docs2Controller
@@ -158,8 +159,18 @@ HTML;
                 $ids = explode(',', $m[1]);
                 $captions = ($m[2] ?? '') === '' ? [] : array_map('trim', explode('|', $m[2]));
                 if (count($ids) === 1) {
-                    return '<figure class="docs-app-screen">'
-                        . $this->blade->make('partials.screen', ['id' => $ids[0], 'class' => 'mx-auto w-full max-w-[18rem]'])->render()
+                    // Кадр кабінету — у рамці, до ширини тексту, але не більший за знятий (файл / source.scale: 2 —
+                    // capture.mjs, 1 — знімок з браузера); телефон — вузький, по центру
+                    $registry = ScreenRegistry::instance();
+                    $source = $registry->get($ids[0])['source'] ?? [];
+                    $cabinet = ($source['kind'] ?? '') === 'cabinet';
+                    $width = $cabinet ? intdiv((int) ($registry->image($ids[0])['width'] ?? 0), max(1, (int) ($source['scale'] ?? 2))) : 0;
+                    return '<figure class="' . ($cabinet ? 'docs-cabinet-screen mx-auto' : 'docs-app-screen') . '"'
+                        . ($width ? ' style="max-width: ' . $width . 'px"' : '') . '>'
+                        . $this->blade->make('partials.screen', [
+                            'id' => $ids[0],
+                            'class' => $cabinet ? 'w-full rounded-lg border border-gray-200 shadow-sm' : 'mx-auto w-full max-w-[18rem]',
+                        ])->render()
                         . '</figure>';
                 }
 
@@ -253,7 +264,7 @@ HTML;
         // «/docs/» — та сама сторінка, що «/docs»: одна адреса для пошуковиків (Google вважав дублем)
         $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '';
         if (strlen($path) > 1 && str_ends_with($path, '/')) {
-            header('Location: ' . lurl('/docs'), true, 301); // мова зберігається: /en/docs/ → /en/docs
+            header('Location: ' . lurl($this->store->basePath()), true, 301); // мова зберігається: /en/docs-archive/ → /en/docs-archive
             return;
         }
 
@@ -261,8 +272,14 @@ HTML;
         echo $this->blade->make('docs2.index', [
             'menu'    => $menu,
             'section' => $this->section(),
-            'meta'    => $this->indexMeta(),
+            'meta'    => $this->indexMeta() + ($this->isArchive() ? ['noindex' => true] : []),
         ])->render();
+    }
+
+    /** Прихований архів старої документації (/docs-archive, App\Docs\LegacyDocs): закритий від пошуку. */
+    protected function isArchive(): bool
+    {
+        return $this->store->basePath() === \App\Docs\LegacyDocs::ARCHIVE;
     }
 
     protected function indexMeta(): array
@@ -319,9 +336,15 @@ HTML;
 
         if (!$found && ($moved = $this->movedTo($slug)) !== null) {
             // Мова зберігається: /en/docs/driver-records → /en/driver/records;
-            // САЙТ ВОДІЯ (app/DriverSite): на основному домені — одразу на driver.g24.com.ua, без другої переадресації
+            // САЙТ РОЗДІЛУ (app/SectionSite): на основному домені — одразу на домен розділу, без другої переадресації
             $target = lurl($moved);
-            header('Location: ' . (\App\DriverSite\DriverSite::redirectFromMain($target) ?? $target), true, 301);
+            foreach (\App\SectionSite\SectionSites::all() as $site) {
+                if ($url = $site->redirectFromMain($target)) {
+                    $target = $url;
+                    break;
+                }
+            }
+            header('Location: ' . $target, true, 301);
             return;
         }
 
@@ -349,8 +372,8 @@ HTML;
 
         $rendered    = MarkdownService::render($data['content']);
         $htmlContent = $this->rewriteImagePaths($this->processScreenshots($this->renderRegistryScreens($rendered)));
-        if (\App\DriverSite\DriverSite::active()) {  // САЙТ ВОДІЯ: «/driver/shift» у текстах → «/shift»
-            $htmlContent = \App\DriverSite\DriverSite::rewriteLinks($htmlContent);
+        if ($site = \App\SectionSite\SectionSites::current()) {  // САЙТ РОЗДІЛУ: «/help/schedule» у текстах → «/schedule»
+            $htmlContent = $site->rewriteLinks($htmlContent);
         }
 
         // OG image — конвертуємо відносний шлях скріншота в абсолютний web-шлях
@@ -399,7 +422,7 @@ HTML;
             'docTitle'      => $docTitle,
             'content'       => $htmlContent,
             'menu'          => $menu,
-            'meta'          => $data['meta'],
+            'meta'          => $data['meta'] + ($this->isArchive() ? ['noindex' => true] : []),
             'prev'          => $prev,
             'next'          => $next,
             'isTab'         => $isTab,
@@ -407,7 +430,7 @@ HTML;
             'parentItem'    => $parentItem,
             'currentTabs'   => $parentItem['tabs'] ?? [],
             'activeTabSlug' => $slug,
-            // Статті блогу на тему сторінки (App\Seo\RelatedLinks) — лише документація парку, не посібник водія
+            // Статті блогу на тему сторінки (App\Seo\RelatedLinks) — посібник персоналу; у водія й архіві їх немає
             'related'       => [['title' => t('docs.related_blog'), 'links' => array_map(
                 fn ($p) => ['href' => lurl('/blog/' . $p['slug']), 'title' => $p['title']],
                 \App\Seo\RelatedLinks::postsForDoc($section['base'] . '/' . $slug, \App\Blog\BlogStore::contentLocale('/blog'))

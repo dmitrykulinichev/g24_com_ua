@@ -7,7 +7,8 @@
         ['path' => '/target', 'title' => t('nav.target')],
         ['path' => '/pricing', 'title' => t('nav.pricing')],
         ['path' => '/blog', 'title' => t('nav.blog')],
-        ['path' => '/docs', 'title' => t('nav.docs')],
+        // Документація — посібник персоналу на своєму домені (app/SectionSite), мовою сторінки
+        ['path' => '/help', 'title' => t('nav.docs'), 'url' => \App\SectionSite\SectionSites::help()->sectionUrl(lurl('/help'))],
         ['path' => '/contacts', 'title' => t('nav.contacts')],
     ];
 @endphp
@@ -49,7 +50,7 @@
             <div class="hidden lg:flex items-center gap-8">
                 <div class="flex items-center gap-1">
                     @foreach($navItems as $item)
-                        <a href="{{ lurl($item['path']) }}"
+                        <a href="{{ $item['url'] ?? lurl($item['path']) }}"
                            class="relative px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200"
                            :class="{
                                'text-primary bg-blue-50': '{{ $currentUri }}'.startsWith('{{ $item['path'] }}') && (scrolled || !isDarkBg),
@@ -112,7 +113,7 @@
     >
         <div class="container mx-auto px-4 py-6 flex flex-col gap-2">
             @foreach($navItems as $item)
-                <a href="{{ lurl($item['path']) }}"
+                <a href="{{ $item['url'] ?? lurl($item['path']) }}"
                    class="block px-4 py-3 rounded-lg text-base font-medium transition-colors
                           {{ str_starts_with($currentUri, $item['path']) ? 'bg-blue-50 text-primary' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
                    @click="isOpen = false">

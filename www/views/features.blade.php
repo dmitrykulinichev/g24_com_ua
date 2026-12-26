@@ -1,5 +1,22 @@
 @extends('layout')
 
+{{-- Питання сторінки (features.faq.items): ті самі тексти — у FAQPage; у мові без перекладу — порожній масив, без блоку й розмітки --}}
+@php($faqItems = t_list('features.faq.items'))
+
+@if($faqItems)
+    @push('scripts')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_map(fn ($item) => [
+            '@type' => 'Question',
+            'name' => $item['q'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
+        ], $faqItems),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+    @endpush
+@endif
+
 @section('content')
     <!-- Hero Section -->
     <section class="relative bg-slate-900 text-white py-20 lg:py-28 overflow-hidden pt-32 lg:pt-40">
@@ -77,6 +94,27 @@
         </div>
     </div>
 
+    @if($faqItems)
+        <section class="bg-white py-16 border-t border-slate-200">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h2 class="text-3xl font-bold text-slate-900 text-center mb-10">{{ t('features.faq.title') }}</h2>
+                <div class="space-y-4" x-data="{ active: null }">
+                    @foreach($faqItems as $faqIndex => $faqItem)
+                        <div class="border border-slate-200 rounded-lg overflow-hidden">
+                            <button @click="active = (active === {{ $faqIndex }} ? null : {{ $faqIndex }})" class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center gap-4 font-semibold text-slate-900 transition duration-200">
+                                <span>{{ $faqItem['q'] }}</span>
+                                <span x-text="active === {{ $faqIndex }} ? '−' : '+'" class="text-xl"></span>
+                            </button>
+                            <div x-show="active === {{ $faqIndex }}" x-collapse class="px-6 py-4 text-slate-600 border-t border-slate-200 bg-white">
+                                {{ $faqItem['a'] }}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <!-- CTA Section -->
     <div class="bg-white border-t border-slate-200 py-16">
         <div class="container mx-auto px-4 text-center">
@@ -86,7 +124,7 @@
                 <a href="{{ lurl('/pricing') }}" class="inline-block bg-blue-600 text-white font-bold text-lg px-8 py-3 rounded-xl shadow-lg hover:bg-blue-700 transition duration-300">
                     {{ t('features.cta.start') }}
                 </a>
-                <a href="{{ lurl('/docs') }}" class="inline-block text-slate-700 font-semibold text-lg px-8 py-3 hover:text-blue-600 transition duration-300">
+                <a href="{{ \App\SectionSite\SectionSites::help()->sectionUrl(lurl('/help')) }}" class="inline-block text-slate-700 font-semibold text-lg px-8 py-3 hover:text-blue-600 transition duration-300">
                     {{ t('features.cta.docs') }}
                 </a>
             </div>

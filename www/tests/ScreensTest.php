@@ -22,7 +22,7 @@ $config = fn () => LocaleConfig::load([
 // id зі сторінок документації (/docs) і посібника водія (/driver) — menu.json → docFile: [id => [адреса сторінки]]
 $docsScreens = function () use ($root): array {
     $used = [];
-    foreach (['/docs' => '/content/docs2', '/driver' => '/content/driver'] as $base => $dir) {
+    foreach (['/docs' => '/content/docs2', '/driver' => '/content/driver', '/help' => '/content/help'] as $base => $dir) {
         $menu = json_decode(file_get_contents($root . $dir . '/menu.json'), true);
         foreach ($menu as $group) {
             foreach ($group['items'] as $item) {

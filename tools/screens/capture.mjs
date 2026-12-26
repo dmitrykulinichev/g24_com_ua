@@ -130,19 +130,27 @@ async function captureCabinet(ids, onlyLocale, show = false) {
     if (!targets.length) throw new Error('у реєстрі немає таких скрінів кабінету');
     const browser = await puppeteer.launch({ executablePath: CHROME, headless: !show, userDataDir: CHROME_PROFILE });
     try {
-        const page = await browser.newPage();
-        await page.setUserAgent(USER_AGENT);
+        const sessionPage = await browser.newPage();
+        await sessionPage.setUserAgent(USER_AGENT);
         if (fs.existsSync(SESSION_FILE)) {
-            await page.setCookie(...JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8')));
+            await sessionPage.setCookie(...JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8')));
         }
+        // Вкладка без входу (окремий контекст, без cookie) — для source.public
+        let guestPage;
         for (const id of targets) {
             const { source, viewport } = registry[id];
+            if (source.public && !guestPage) {
+                guestPage = await (await browser.createBrowserContext()).newPage();
+                await guestPage.setUserAgent(USER_AGENT);
+            }
+            const page = source.public ? guestPage : sessionPage;
             const [width, height] = viewport;
             await page.setViewport({ width, height, deviceScaleFactor: 2 });
             for (const locale of onlyLocale ? [onlyLocale] : LOCALES) {
                 await page.goto(CABINET_URL + '/', { waitUntil: 'networkidle2', timeout: 60000 });
-                // Без сесії кабінет показує форму входу на будь-якій адресі — тоді не знімати (інакше форма ляже в скрін)
-                if (await page.$('input[type="password"]')) throw new Error('профіль не увійшов у кабінет: node capture.mjs login');
+                // Без сесії кабінет показує форму входу на будь-якій адресі — тоді не знімати (інакше форма ляже в скрін).
+                // source.public — сторінка без входу (форма входу): знімається у вкладці без входу (guestPage)
+                if (!source.public && await page.$('input[type="password"]')) throw new Error('профіль не увійшов у кабінет: node capture.mjs login');
                 // Мова, парк і налаштування браузера з реєстру (local_storage) — лише в профілі знімання, не в акаунті
                 await page.evaluate((l, parkId, extra) => {
                     localStorage.setItem('i18nextLng', l);
@@ -171,7 +179,7 @@ async function captureCabinet(ids, onlyLocale, show = false) {
                     await page.addStyleTag({ content: `${source.hide.join(', ')} { display: none !important; }` });
                 }
                 await new Promise((r) => setTimeout(r, 300));
-                if (await page.$('input[type="password"]')) throw new Error(`${id} ${locale}: замість сторінки — форма входу`);
+                if (!source.public && await page.$('input[type="password"]')) throw new Error(`${id} ${locale}: замість сторінки — форма входу`);
                 await page.evaluate((texts) => {
                     const wanted = texts.map((t) => t.toLowerCase());
                     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

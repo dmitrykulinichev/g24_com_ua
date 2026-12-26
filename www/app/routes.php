@@ -18,15 +18,23 @@ $app->get('/pricing', 'App\Controllers\PricingController@index');
 $app->get('/contacts', 'App\Controllers\ContactsController@index');
 
 // Документація v2 → основний шлях /docs
-// (старі /docs/driver-* — 301 на посібник водія, Docs2Controller::movedTo)
-$app->get('/docs', 'App\Controllers\Docs2Controller@index');
-$app->get('/docs/{slug}', 'App\Controllers\Docs2Controller@show');
+// Стара документація парку: /docs, /docs/<slug> — 301 на посібник персоналу (help.g24.com.ua) чи водія
+// (App\Docs\LegacyDocs); сама вона — за прихованою адресою /docs-archive (noindex, не в мапі сайту), для власника
+$app->get('/docs', 'App\Controllers\LegacyDocsController@index');
+$app->get('/docs/{slug}', 'App\Controllers\LegacyDocsController@show');
+$app->get('/docs-archive', 'App\Controllers\Docs2Controller@index');
+$app->get('/docs-archive/{slug}', 'App\Controllers\Docs2Controller@show');
 $app->get('/api/docs/search', 'App\Controllers\SearchController@searchDocs2');
 
 // Посібник водія — окремий розділ (content/driver)
 $app->get('/driver', 'App\Controllers\DriverGuideController@index');
 $app->get('/driver/{slug}', 'App\Controllers\DriverGuideController@show');
 $app->get('/api/driver/search', 'App\Controllers\SearchController@searchDriver');
+
+// Посібник персоналу (кабінет) — окремий розділ (content/help); згодом — домен help.g24.com.ua
+$app->get('/help', 'App\Controllers\HelpGuideController@index');
+$app->get('/help/{slug}', 'App\Controllers\HelpGuideController@show');
+$app->get('/api/help/search', 'App\Controllers\SearchController@searchHelp');
 
 // Документація v2 → старий шлях (постійне 301 на /docs — пошуковики переносять адресу)
 $app->get('/docs2', function() { response()->redirect('/docs', 301); });
@@ -52,6 +60,7 @@ $app->get('/api/clear/{token}', 'App\Controllers\CacheClearController@clear');
 // Sitemap
 $app->get('/sitemap.xml', 'App\Controllers\SitemapController@index');
 $app->get('/sitemap-driver.xml', 'App\Controllers\SitemapController@driver');  // САЙТ ВОДІЯ (app/DriverSite)
+$app->get('/sitemap-help.xml', 'App\Controllers\SitemapController@help');  // САЙТ ПЕРСОНАЛУ (app/SectionSite)
 $app->get('/api/sitemap/generate', 'App\Controllers\SitemapController@generate');
 
 // API для статичних сторінок (модалки)

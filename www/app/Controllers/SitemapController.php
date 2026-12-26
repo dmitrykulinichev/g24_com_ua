@@ -8,15 +8,18 @@ use App\Services\TelegramService;
 class SitemapController
 {
     protected $sitemapPath;
-    /** САЙТ ВОДІЯ (app/DriverSite): окрема мапа driver.g24.com.ua — для своєї властивості в Google Search Console */
-    protected $driverSitemapPath;
     protected $telegram;
 
     public function __construct()
     {
         $this->sitemapPath = dirname(__DIR__, 2) . '/sitemap.xml';
-        $this->driverSitemapPath = dirname(__DIR__, 2) . '/' . \App\DriverSite\DriverSite::SITEMAP_FILE;
         $this->telegram = new TelegramService();
+    }
+
+    /** САЙТ РОЗДІЛУ (app/SectionSite): окрема мапа домену розділу — для своєї властивості в Google Search Console */
+    private function sectionSitemapPath(\App\SectionSite\SectionSite $site): string
+    {
+        return dirname(__DIR__, 2) . '/' . $site->sitemapFile;
     }
 
     public function index()
@@ -34,15 +37,26 @@ class SitemapController
         echo $this->buildXml();
     }
 
-    /** САЙТ ВОДІЯ: /sitemap-driver.xml — так само (статичний файл; цей метод — коли файлу ще немає). */
+    /** /sitemap-driver.xml, /sitemap-help.xml — так само (статичний файл; цей метод — коли файлу ще немає). */
     public function driver()
     {
+        $this->section(\App\SectionSite\SectionSites::driver());
+    }
+
+    public function help()
+    {
+        $this->section(\App\SectionSite\SectionSites::help());
+    }
+
+    private function section(\App\SectionSite\SectionSite $site): void
+    {
         header('Content-Type: application/xml; charset=UTF-8');
-        if (file_exists($this->driverSitemapPath)) {
-            readfile($this->driverSitemapPath);
+        $path = $this->sectionSitemapPath($site);
+        if (file_exists($path)) {
+            readfile($path);
             return;
         }
-        echo $this->buildXml('driver');
+        echo $this->buildXml($site->name);
     }
 
     /**
@@ -62,29 +76,37 @@ class SitemapController
 
         $xml = $this->buildXml();
         $urlsCount = substr_count($xml, '<url>');
-        // САЙТ ВОДІЯ: окрема мапа посібника (driver.g24.com.ua)
-        $driverXml = $this->buildXml('driver');
-        $driverUrlsCount = substr_count($driverXml, '<url>');
+        // САЙТИ РОЗДІЛІВ: окрема мапа кожного посібника на своєму домені (driver., help.)
+        $sections = [];
+        foreach (\App\SectionSite\SectionSites::all() as $site) {
+            $sectionXml = $this->buildXml($site->name);
+            $sections[$site->name] = ['site' => $site, 'xml' => $sectionXml, 'urls' => substr_count($sectionXml, '<url>')];
+        }
 
-        if (file_put_contents($this->sitemapPath, $xml) === false
-            || file_put_contents($this->driverSitemapPath, $driverXml) === false) {
+        $written = file_put_contents($this->sitemapPath, $xml) !== false;
+        foreach ($sections as $section) {
+            $written = $written && file_put_contents($this->sectionSitemapPath($section['site']), $section['xml']) !== false;
+        }
+        $counts = implode('; ', array_map(fn ($s) => $s['site']->sitemapFile . ': ' . $s['urls'], $sections));
+        if (!$written) {
             http_response_code(500);
             header('Content-Type: application/json');
             echo json_encode(['error' => 'Failed to write sitemap.xml']);
             $this->telegram->sendMessage(
-                "🔴 <b>Генерація карти сайту — помилка</b>\nНе вдалось записати sitemap.xml ({$urlsCount} URL) чи " . \App\DriverSite\DriverSite::SITEMAP_FILE . " ({$driverUrlsCount} URL)."
+                "🔴 <b>Генерація карти сайту — помилка</b>\nНе вдалось записати sitemap.xml ({$urlsCount} URL) чи мапи розділів ({$counts})."
             );
             return;
         }
 
         header('Content-Type: application/json');
         echo json_encode([
-            'success'     => true,
-            'urls'        => $urlsCount,
-            'saved'       => $this->sitemapPath,
-            'driver_urls' => $driverUrlsCount,
-            'driver_saved' => $this->driverSitemapPath,
-        ]);
+            'success' => true,
+            'urls'    => $urlsCount,
+            'saved'   => $this->sitemapPath,
+        ] + array_merge(...array_map(fn ($name, $s) => [
+            "{$name}_urls" => $s['urls'],
+            "{$name}_saved" => $this->sectionSitemapPath($s['site']),
+        ], array_keys($sections), $sections)));
 
         // Не змушуємо клієнта чекати ще й на Telegram (до 5с) — завершуємо
         // відповідь тут, якщо середовище дозволяє (PHP-FPM).
@@ -93,7 +115,7 @@ class SitemapController
         }
 
         $this->telegram->sendMessage(
-            "🟢 <b>Карта сайту згенерована</b>\nURL у файлі: {$urlsCount}; посібник водія: {$driverUrlsCount}"
+            "🟢 <b>Карта сайту згенерована</b>\nURL у файлі: {$urlsCount}; {$counts}"
         );
     }
 
@@ -139,7 +161,8 @@ class SitemapController
             ['loc' => '/pricing',   'lastmod' => '2026-12-03', 'changefreq' => 'weekly',  'priority' => '0.9'],
             ['loc' => '/contacts',  'lastmod' => '2025-10-01', 'changefreq' => 'yearly',  'priority' => '0.7'],
             ['loc' => '/blog',      'lastmod' => $this->latestPostDate(), 'changefreq' => 'daily',  'priority' => '0.8'],
-            ['loc' => '/docs',      'lastmod' => '2025-10-01', 'changefreq' => 'monthly', 'priority' => '0.8'],
+            // Посібник персоналу (help.g24.com.ua) замість старої документації /docs (App\Docs\LegacyDocs)
+            ['loc' => '/help',      'lastmod' => '2026-12-26', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => '/driver',    'lastmod' => '2026-11-11', 'changefreq' => 'monthly', 'priority' => '0.8'],
         ];
 
@@ -206,7 +229,8 @@ class SitemapController
         //    сторінка кожною мовою, якою вона є (app/Docs), з альтернативами й скрінами з реєстру мовою цієї адреси
         //    (документація без перекладу — лише українською). Головні розділів — серед статичних сторінок вище.
         $docPages = [];
-        foreach ([\App\Docs\DocsStore::docs(), \App\Docs\DocsStore::driver()] as $store) {
+        // Стара документація (/docs-archive) — прихована, у мапах її немає (App\Docs\LegacyDocs)
+        foreach ([\App\Docs\DocsStore::help(), \App\Docs\DocsStore::driver()] as $store) {
             foreach ($store->slugs() as $docSlug) {
                 if ($store->pageLocales($docSlug) !== null) {
                     $docPages[] = [$store, $docSlug];
@@ -238,15 +262,16 @@ class SitemapController
         // Закриті від пошуку адреси (суперпарк → «SEO: закриті від пошуку», app/Seo/NoindexList) — не в карті сайту
         $urls = array_values(array_filter($urls, fn ($url) => !\App\Seo\NoindexList::has($url['loc'])));
 
-        // САЙТ ВОДІЯ (app/DriverSite): мапи окремі — посібник лише в мапі driver.g24.com.ua і його адресами
+        // САЙТИ РОЗДІЛІВ (app/SectionSite): мапи окремі — посібник лише в мапі свого домену і його адресами
         $urls = array_values(array_filter(
             $urls,
-            fn ($url) => \App\DriverSite\DriverSite::isSectionUrl($url['loc']) === ($site === 'driver')
+            fn ($url) => (\App\SectionSite\SectionSites::forUrl($url['loc'])?->name ?? 'main') === $site
         ));
-        if ($site === 'driver') {
+        if ($site !== 'main') {
+            $section = \App\SectionSite\SectionSites::all()[$site];
             foreach ($urls as &$url) {
-                $url['loc'] = \App\DriverSite\DriverSite::sitemapUrl($url['loc']);
-                $url['alternates'] = array_map([\App\DriverSite\DriverSite::class, 'sitemapUrl'], $url['alternates']);
+                $url['loc'] = $section->sitemapUrl($url['loc']);
+                $url['alternates'] = array_map([$section, 'sitemapUrl'], $url['alternates']);
             }
             unset($url);
         }

@@ -18,6 +18,11 @@ class SearchController
         $this->searchSection(\App\Docs\DocsStore::driver());
     }
 
+    public function searchHelp()
+    {
+        $this->searchSection(\App\Docs\DocsStore::help());
+    }
+
     // Пошук у межах одного розділу (DocsStore): сторінки мовою запиту (X-Locale), якщо є переклад, інакше українські
     private function searchSection(\App\Docs\DocsStore $store)
     {

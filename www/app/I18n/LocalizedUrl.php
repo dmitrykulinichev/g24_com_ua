@@ -2,7 +2,7 @@
 
 namespace App\I18n;
 
-use App\DriverSite\DriverSite;
+use App\SectionSite\SectionSites;
 
 /** Адреси з мовою: внутрішні посилання, canonical, перемикач і hreflang. */
 final class LocalizedUrl
@@ -49,9 +49,9 @@ final class LocalizedUrl
         $locale ??= Locale::current();
         $path = '/' . ltrim($path, '/');
 
-        // САЙТ ВОДІЯ (app/DriverSite): свої адреси посібника, решта сторінок — на основному домені
-        if (DriverSite::active()) {
-            return DriverSite::link($path, $locale === Locale::config()->default() ? '' : "/{$locale}");
+        // САЙТ РОЗДІЛУ (app/SectionSite): свої адреси розділу, решта сторінок — на основному домені
+        if ($site = SectionSites::current()) {
+            return $site->link($path, $locale === Locale::config()->default() ? '' : "/{$locale}");
         }
 
         if ($locale === Locale::config()->default()) {
@@ -94,8 +94,8 @@ final class LocalizedUrl
 
     public static function base(): string
     {
-        if (DriverSite::active()) {  // САЙТ ВОДІЯ — свій домен
-            return DriverSite::url();
+        if ($site = SectionSites::current()) {  // САЙТ РОЗДІЛУ — свій домен
+            return $site->url();
         }
 
         return rtrim($_ENV['APP_URL'] ?? ('https://' . ($_SERVER['HTTP_HOST'] ?? 'localhost')), '/');

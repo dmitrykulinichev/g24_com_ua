@@ -10,11 +10,11 @@
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 {{-- Домен водія (app/DriverSite): головна — посібник водія, сайт для парків водієві не показуємо --}}
-                @php($driverSite = \App\DriverSite\DriverSite::active())
-                <a href="{{ lurl($driverSite ? '/driver' : '/') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary hover:bg-blue-700 transition duration-300 shadow-lg">
+                @php($sectionSite = \App\SectionSite\SectionSites::current())
+                <a href="{{ lurl($sectionSite ? $sectionSite->section : '/') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary hover:bg-blue-700 transition duration-300 shadow-lg">
                     {{ t('errors.404.home') }}
                 </a>
-                @unless ($driverSite)
+                @unless ($sectionSite)
                 <a href="{{ lurl('/contacts') }}" class="inline-flex items-center justify-center px-6 py-3 border border-slate-300 text-base font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 transition duration-300 shadow-sm">
                     {{ t('errors.404.contact') }}
                 </a>

@@ -17,7 +17,9 @@
       ],
       "pages": [
         "/",
-        "/features"
+        "/features",
+        "/help/start",
+        "/help/overview"
       ]
     },
     "uklon-reports": {
@@ -742,6 +744,276 @@
       },
       "pages": [
         "/driver/service-visit"
+      ]
+    },
+    "help-login": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/login",
+        "public": true,
+        "scenario": "Форма входу в кабінет, без сесії"
+      },
+      "viewport": [
+        1100,
+        720
+      ],
+      "pages": [
+        "/help/start"
+      ]
+    },
+    "help-schedule": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/driver-schedule",
+        "scale": 1,
+        "scenario": "Графік 21–27.12.2026, 7 днів. Парк «Київ» (id 15), графік із посіву «Демо-парк» (app/DemoPark) з поїздок Демо-Уклону; фільтр — лише «Київ»; рецензенти, «Лендінг Тест», «Менеджер Дмитро» і назви інших парків розмиті в сторінці. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/schedule"
+      ]
+    },
+    "help-schedule-add": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/driver-schedule",
+        "scale": 1,
+        "scenario": "«+» у вільній клітинці Rio KA1004AA 27.12 → «Створити слот», обрано Мельник Оксану, не збережено; кадр обрізано до форми. Парк «Київ» (id 15), графік із посіву «Демо-парк» (app/DemoPark) з поїздок Демо-Уклону; фільтр — лише «Київ»; рецензенти, «Лендінг Тест», «Менеджер Дмитро» і назви інших парків розмиті в сторінці. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/schedule"
+      ]
+    },
+    "help-schedule-copy": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/driver-schedule",
+        "scale": 1,
+        "scenario": "Наведення на зміну Tucson 27.12 → «Копіювати на:», не скопійовано; кадр обрізано. Парк «Київ» (id 15), графік із посіву «Демо-парк» (app/DemoPark) з поїздок Демо-Уклону; фільтр — лише «Київ»; рецензенти, «Лендінг Тест», «Менеджер Дмитро» і назви інших парків розмиті в сторінці. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/schedule"
+      ]
+    },
+    "help-maintenance-list": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/vehicle-maintenance",
+        "scale": 1,
+        "scenario": "Журнал ТО: свіжі грудневі заїзди (додано формою кабінету 26.12). Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/maintenance"
+      ]
+    },
+    "help-maintenance-add": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/vehicle-maintenance",
+        "scale": 1,
+        "scenario": "«Додати запис ТО»: Renault Logan, СТО «Київ-Сервіс», «Заміна гальмівних колодок» 1600 грн, не збережено; кадр обрізано до форми. Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/maintenance"
+      ]
+    },
+    "help-maintenance-rules": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/fleet-settings",
+        "scale": 1,
+        "scenario": "«Налаштування» → «Регламенти ТО»; кадр обрізано. Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/maintenance"
+      ]
+    },
+    "help-maintenance-report": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/reports?tab=maintenance",
+        "scale": 1,
+        "scenario": "«Звіти» → «Технічне обслуговування», пошук 1004, Kia Rio розгорнуто (для Rio додано заїзди квітень/серпень, щоб статуси були реальні); кадр обрізано. Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/maintenance"
+      ]
+    },
+    "help-earnings": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/driver-earnings-new",
+        "scale": 1,
+        "scenario": "«Зароб. водіїв», тиждень 21–27.12.2026 (поїздки Демо-Уклону); рецензенти розмиті; кадр обрізано. Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/earnings"
+      ]
+    },
+    "help-earnings-details": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/driver-earnings-new",
+        "scale": 1,
+        "scenario": "Петренко → «Детальний розрахунок», прокручено до фінального; кадр обрізано до вікна. Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/earnings"
+      ]
+    },
+    "help-drivers": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/drivers",
+        "scale": 1,
+        "scenario": "«Список водіїв», прокручено до рядків тестових водіїв (рецензенти, «Лендінг Тест», «Менеджер Дмитро» розмиті); кадр обрізано до рядків. Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/drivers"
+      ]
+    },
+    "help-drivers-invite": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/drivers",
+        "scale": 1,
+        "scenario": "«Запросити водія» → «Мобільний застосунок»; код парку підмінено в сторінці (KYV4TX-2DRV8), щоб справжній код «Києва» не був публічним; кадр обрізано до вікна. Парк «Київ» (id 15); знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/drivers"
+      ]
+    },
+    "help-vehicles": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/vehicles",
+        "scale": 1,
+        "scenario": "«Автомобілі» → «Активні»; кадр обрізано до вмісту. Парк «Київ» (id 15); рецензент розмитий у сторінці. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/vehicles"
+      ]
+    },
+    "help-vehicles-menu": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/vehicles",
+        "scale": 1,
+        "scenario": "«⋮» у рядку авто → меню дій; кадр обрізано до меню. Парк «Київ» (id 15); рецензент розмитий у сторінці. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/vehicles"
+      ]
+    },
+    "help-records-expenses": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/driver-expenses",
+        "scale": 1,
+        "scenario": "«Витрати водія»: дві непогоджені, дві погоджені; кадр обрізано до вмісту. Парк «Київ» (id 15); свіжі записи 23–26.12 додано формами кабінету (витрати 25–28, звернення 1053–1055, ручні поїздки 1867–1868); рецензенти розмиті. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/records"
+      ]
+    },
+    "help-records-issues": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/issue-reports",
+        "scale": 1,
+        "scenario": "«Звернення»; кадр обрізано до вмісту. Парк «Київ» (id 15); свіжі записи 23–26.12 додано формами кабінету (витрати 25–28, звернення 1053–1055, ручні поїздки 1867–1868); рецензенти розмиті. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/records"
+      ]
+    },
+    "help-records-issue": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/issue-reports",
+        "scale": 1,
+        "scenario": "«✓» → «Обробка звіту про проблему» → «Створити задачу», не надіслано; кадр обрізано до вікна. Парк «Київ» (id 15); свіжі записи 23–26.12 додано формами кабінету (витрати 25–28, звернення 1053–1055, ручні поїздки 1867–1868); рецензенти розмиті. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/records"
+      ]
+    },
+    "help-uklon-settings": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/uklon-settings",
+        "scale": 1,
+        "scenario": "«Інтеграція Uklon» → «Налаштування» → «Доступ до API» у «Київ» (Демо-Уклон); назву й Client ID підмінено в сторінці (Uklon Київ, вигаданий UUID); поле Client Secret розширення закриває сірим — кадр обрізано над ним. Знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/uklon"
       ]
     }
   },

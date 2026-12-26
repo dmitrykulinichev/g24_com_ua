@@ -1,0 +1,70 @@
+[
+  {
+    "title": "Робота в кабінеті",
+    "items": [
+      {
+        "title": "Кабінет за 5 хвилин",
+        "slug": "overview",
+        "description": "Робочий день диспетчера в чотирьох кроках: Головна, графік, ТО, гроші.",
+        "docFile": "_data/overview.md",
+        "screen": "cabinet-dashboard"
+      },
+      {
+        "title": "Як почати",
+        "slug": "start",
+        "description": "Запрошення від парку, перший вхід у кабінет, кілька парків і де що в меню.",
+        "docFile": "_data/start.md",
+        "screen": "help-login"
+      },
+      {
+        "title": "Графік роботи",
+        "slug": "schedule",
+        "description": "Скласти графік змін: додати, скопіювати, перенести зміну, ТО й ремонт, хто насправді взяв авто.",
+        "docFile": "_data/schedule.md",
+        "screen": "help-schedule"
+      },
+      {
+        "title": "Обслуговування авто",
+        "slug": "maintenance",
+        "description": "Що прострочено, як записати заїзд на сервіс, журнал, чернетки механіків і регламенти ТО.",
+        "docFile": "_data/maintenance.md",
+        "screen": "help-maintenance-list"
+      },
+      {
+        "title": "Звіти по заробітку",
+        "slug": "earnings",
+        "description": "Заробіток водіїв за день, тиждень чи місяць: з чого складається сума до виплати, премії й штрафи, експорт в Excel.",
+        "docFile": "_data/earnings.md",
+        "screen": "help-earnings"
+      },
+      {
+        "title": "Водії",
+        "slug": "drivers",
+        "description": "Запросити водія кодом парку чи посиланням, додати вручну чи з Excel, статуси водіїв.",
+        "docFile": "_data/drivers.md",
+        "screen": "help-drivers"
+      },
+      {
+        "title": "Автомобілі",
+        "slug": "vehicles",
+        "description": "Додати авто, призначити водія, оновити пробіг, QR-наліпка в салон, простій і ремонт.",
+        "docFile": "_data/vehicles.md",
+        "screen": "help-vehicles"
+      },
+      {
+        "title": "Записи водіїв",
+        "slug": "records",
+        "description": "Погодити витрати, розібрати звернення, перевірити ручні поїздки, які водії вносять самі.",
+        "docFile": "_data/records.md",
+        "screen": "help-records-expenses"
+      },
+      {
+        "title": "Підключити Uklon",
+        "slug": "uklon",
+        "description": "Ключі від менеджера Uklon, налаштування в кабінеті, зв'язати водіїв і авто, щоб поїздки й заробіток рахувалися самі.",
+        "docFile": "_data/uklon.md",
+        "screen": "help-uklon-settings"
+      }
+    ]
+  }
+]

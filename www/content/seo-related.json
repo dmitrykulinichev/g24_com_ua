@@ -8,7 +8,9 @@
       ],
       "posts": [
         "uklon-archive",
-        "uklon-find-and-invite"
+        "uklon-find-and-invite",
+        "uklon-branding-2026",
+        "uklon-car-classes"
       ]
     },
     {
@@ -427,6 +429,7 @@
       "trips-list-and-stability"
     ],
     "/docs/uklon-vehicles": [
+      "uklon-car-classes",
       "uklon-find-and-invite",
       "uklon-integration"
     ],
@@ -452,6 +455,7 @@
       "unit-economics"
     ],
     "/docs/uklon-branding": [
+      "uklon-branding-2026",
       "uklon-integration"
     ],
     "/docs/uklon-logs": [

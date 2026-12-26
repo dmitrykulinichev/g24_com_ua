@@ -126,18 +126,18 @@
     @stack('styles')
 </head>
 <body class="text-slate-800 antialiased bg-white" x-data="{ yearly: false }">
-    {{-- САЙТ ВОДІЯ (app/DriverSite): на driver.g24.com.ua — своя шапка й підвал, без форми заявки --}}
-    @php($driverSite = \App\DriverSite\DriverSite::active())
-    @include($driverSite ? 'driver-site.header' : 'partials.header')
+    {{-- САЙТ РОЗДІЛУ (app/SectionSite): на driver./help. — своя шапка й підвал (views/{driver,help}-site), без форми заявки --}}
+    @php($sectionSite = \App\SectionSite\SectionSites::current())
+    @include($sectionSite ? $sectionSite->name . '-site.header' : 'partials.header')
 
     <main>
         @yield('content')
     </main>
 
-    @include($driverSite ? 'driver-site.footer' : 'partials.footer')
+    @include($sectionSite ? $sectionSite->name . '-site.footer' : 'partials.footer')
 
     <!-- Модальні вікна (підключаються глобально ОДИН РАЗ) -->
-    @unless($driverSite)
+    @unless($sectionSite)
     @include('partials.modal-form')
     @endunless
     @include('partials.cookie-consent')

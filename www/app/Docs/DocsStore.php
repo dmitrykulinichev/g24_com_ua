@@ -23,16 +23,25 @@ final class DocsStore
      */
     public function __construct(private string $root, private string $basePath) {}
 
-    /** Документація для парку (кабінет). */
+    /**
+     * Стара документація для парку (кабінет) — прихований архів /docs-archive (App\Docs\LegacyDocs): публічно її
+     * замінив посібник персоналу (help()).
+     */
     public static function docs(): self
     {
-        return self::$sections['docs'] ??= new self(dirname(__DIR__, 2) . '/content/docs2', '/docs');
+        return self::$sections['docs'] ??= new self(dirname(__DIR__, 2) . '/content/docs2', LegacyDocs::ARCHIVE);
     }
 
     /** Посібник водія (застосунок) — окремий розділ сайту. */
     public static function driver(): self
     {
         return self::$sections['driver'] ??= new self(dirname(__DIR__, 2) . '/content/driver', '/driver');
+    }
+
+    /** Посібник персоналу парку (кабінет) — окремий розділ сайту; згодом — домен help.g24.com.ua. */
+    public static function help(): self
+    {
+        return self::$sections['help'] ??= new self(dirname(__DIR__, 2) . '/content/help', '/help');
     }
 
     public function root(): string

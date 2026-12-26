@@ -47,7 +47,7 @@ final class RelatedLinks
                 $paths[] = $path;
             }
         }
-        $store = DocsStore::docs();
+        $store = DocsStore::help();
         $locale = \App\I18n\Locale::current();
         $default = \App\I18n\Locale::config()->default();
         $titles = self::docTitles();
@@ -59,7 +59,8 @@ final class RelatedLinks
             }
             // Меню документації без перекладів назв: іншою мовою — заголовок H1 перекладеного файлу
             $title = $locale === $default ? $titles[$path] : (self::h1($store->pageFile($slug, $locale)) ?? $titles[$path]);
-            $docs[] = ['path' => $path, 'title' => $title];
+            // Посібник персоналу — на своєму домені: посилання одразу туди, без переадресації з основного сайту
+            $docs[] = ['path' => $path, 'url' => \App\SectionSite\SectionSites::help()->sectionUrl(lurl($path)) ?? lurl($path), 'title' => $title];
         }
 
         return array_slice($docs, 0, $limit);
@@ -127,7 +128,7 @@ final class RelatedLinks
      */
     private static function docTitles(): array
     {
-        $store = DocsStore::docs();
+        $store = DocsStore::help();
         $titles = [];
         foreach ($store->rawMenu() as $g => $group) {
             $groupTitle = $g === 0 ? null : (DocsStore::localize($group)['title'] ?? null);
@@ -155,11 +156,20 @@ final class RelatedLinks
     }
 
     /** @return array<string, list<string>> адреса документації → slug статей */
+    /**
+     * Сторінка посібника персоналу → статті. Ключі файлу — адреси старої документації («/docs/…»): переносяться на
+     * сторінку посібника, що її замінила (App\Docs\LegacyDocs), статті кількох старих сторінок зливаються.
+     */
     private static function docsMap(): array
     {
         $docs = self::data()['docs'] ?? [];
+        $map = [];
+        foreach (is_array($docs) ? array_filter($docs, 'is_array') : [] as $path => $slugs) {
+            $help = str_starts_with($path, '/docs') ? \App\Docs\LegacyDocs::helpPath($path) : $path;
+            $map[$help] = array_values(array_unique([...($map[$help] ?? []), ...$slugs]));
+        }
 
-        return is_array($docs) ? array_filter($docs, 'is_array') : [];
+        return $map;
     }
 
     /** @return list<array{main: list<string>, posts: list<string>}> */

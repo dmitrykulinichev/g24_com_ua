@@ -131,9 +131,10 @@ return [
             // Перелінковка під статтею (App\Seo\RelatedLinks)
             'related' => 'Read also',
             'docs' => 'How it works in the dashboard',
+            'features' => 'Garage24 fleet management system: all features',
         ],
         'search' => [
-            'placeholder' => 'Search news...',
+            'placeholder' => 'Search articles...',
         ],
     ],
 
@@ -478,8 +479,26 @@ return [
             'title' => 'Fleet management system',
             'subtitle' => 'Fleet and taxi fleet records in one program: cars, drivers, schedules, finances, maintenance and Uklon integration.',
         ],
-        // Вступ (uk/ru): переклад англійською після погодження власником; порожній масив ховає блок, а не показує українську
-        'intro' => ['paragraphs' => []],
+        // Вступ під першим екраном: пошук «fleet management system / software»
+        'intro' => [
+            'title' => 'What is a fleet management system',
+            'paragraphs' => [
+                'Garage24 is fleet management software for taxi fleets and rental cars. It brings together cars, drivers, shifts, money and maintenance, so a manager sees the whole fleet on one screen and doesn\'t have to merge spreadsheets by hand.',
+                'Fleet digitalization usually starts with Excel, notes on a phone and Telegram chats. Garage24 moves all of that into one system: you can upload your car list from a file in a few minutes, trips and cash come in from Uklon, and drivers log mileage, refueling and breakdowns through the bot or the app.',
+                'The system suits both a small fleet of a few cars and a large taxi fleet. You pay only for active cars at the end of the month, so you can start with just a couple of vehicles.',
+            ],
+        ],
+        // Questions below the feature list: the same texts go into FAQPage (features.blade.php)
+        'faq' => [
+            'title' => 'Questions about fleet management software',
+            'items' => [
+                ['q' => 'Why is fleet management software better than Excel?', 'a' => 'In a spreadsheet someone enters every shift, payout and repair by hand, and the data quickly drifts apart. In Garage24 trips and cash come in from Uklon automatically, drivers log mileage and refueling from their phones, and the system calculates payouts, debts and the profit of each car by itself. You can stop keeping spreadsheets altogether.'],
+                ['q' => 'Is the software suitable for a small fleet?', 'a' => 'Yes. You can start with a few cars: the start is free and no card is required, and after that you pay a subscription fee and only for cars that actually worked during the billing month. A car under repair or without a driver is not charged.'],
+                ['q' => 'How does the system work with Uklon?', 'a' => 'Garage24 connects to your fleet account in Uklon. Drivers and cars are synced, trips, earnings and branding bonuses are pulled in automatically, and driver payouts are calculated from this data with no manual copying.'],
+                ['q' => 'Can I track maintenance, repairs and fuel?', 'a' => 'Yes. Each car has mileage, a maintenance schedule, repairs, spare parts, refueling and expenses. The system reminds you about servicing, and expenses go into the car\'s profit and the fleet reports.'],
+                ['q' => 'Does the system work for renting cars to drivers?', 'a' => 'Yes. You can track rentals and deposits, driver debts, deductions from payouts and the shift schedule. Drivers see their schedule and earnings in the app or the Telegram bot.'],
+            ],
+        ],
         'sections' => [
             'dashboard' => [
                 'title' => 'Dashboard',

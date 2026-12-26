@@ -7,3 +7,4 @@ Disallow: /api/
 
 Sitemap: https://g24.com.ua/sitemap.xml
 Sitemap: https://driver.g24.com.ua/sitemap-driver.xml
+Sitemap: https://help.g24.com.ua/sitemap-help.xml
