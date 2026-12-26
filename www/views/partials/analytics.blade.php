@@ -4,7 +4,8 @@
       Google Tag Manager, gtag.js його не надсилає.
 --}}
 @php
-    $googleAnalyticsId = $_ENV['GOOGLE_ANALYTICS_ID'] ?? null;
+    // САЙТ РОЗДІЛУ (app/SectionSite): на driver./help. — свій ідентифікатор, якщо задано; інакше — основного сайту
+    $googleAnalyticsId = \App\SectionSite\SectionSites::current()?->analyticsId() ?? ($_ENV['GOOGLE_ANALYTICS_ID'] ?? null);
 @endphp
 
 @if($googleAnalyticsId)

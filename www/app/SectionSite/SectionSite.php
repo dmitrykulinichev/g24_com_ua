@@ -90,6 +90,12 @@ final class SectionSite
         return 'https://' . $this->host();
     }
 
+    /** Свій потік Google Analytics розділу (GOOGLE_ANALYTICS_ID_<NAME>) — сайт розділу аналізуємо окремо від основного. */
+    public function analyticsId(): ?string
+    {
+        return ($_ENV['GOOGLE_ANALYTICS_ID_' . strtoupper($this->name)] ?? '') ?: null;
+    }
+
     /** Основні домени, з яких `/driver…` переадресовується (з APP_URL; www. — теж). */
     public function mainHosts(): array
     {

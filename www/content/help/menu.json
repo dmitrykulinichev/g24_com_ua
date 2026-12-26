@@ -7,64 +7,162 @@
         "slug": "overview",
         "description": "Робочий день диспетчера в чотирьох кроках: Головна, графік, ТО, гроші.",
         "docFile": "_data/overview.md",
-        "screen": "cabinet-dashboard"
+        "screen": "cabinet-dashboard",
+        "i18n": {
+          "en": {
+            "title": "The dashboard in 5 minutes",
+            "description": "A dispatcher's working day in four steps: Home, schedule, maintenance, money."
+          },
+          "ru": {
+            "title": "Кабинет за 5 минут",
+            "description": "Рабочий день диспетчера в четырёх шагах: Главная, график, ТО, деньги."
+          }
+        }
       },
       {
         "title": "Як почати",
         "slug": "start",
         "description": "Запрошення від парку, перший вхід у кабінет, кілька парків і де що в меню.",
         "docFile": "_data/start.md",
-        "screen": "help-login"
+        "screen": "help-login",
+        "i18n": {
+          "en": {
+            "title": "Getting started",
+            "description": "The invitation from the fleet, the first sign-in to the dashboard, several fleets and where things are in the menu."
+          },
+          "ru": {
+            "title": "Как начать",
+            "description": "Приглашение от парка, первый вход в кабинет, несколько парков и где что в меню."
+          }
+        }
       },
       {
         "title": "Графік роботи",
         "slug": "schedule",
         "description": "Скласти графік змін: додати, скопіювати, перенести зміну, ТО й ремонт, хто насправді взяв авто.",
         "docFile": "_data/schedule.md",
-        "screen": "help-schedule"
+        "screen": "help-schedule",
+        "i18n": {
+          "en": {
+            "title": "Work schedule",
+            "description": "Build a shift schedule: add, copy and move a shift, maintenance and repairs, who actually took the vehicle."
+          },
+          "ru": {
+            "title": "График работы",
+            "description": "Составить график смен: добавить, скопировать, перенести смену, ТО и ремонт, кто на самом деле взял авто."
+          }
+        }
       },
       {
         "title": "Обслуговування авто",
         "slug": "maintenance",
         "description": "Що прострочено, як записати заїзд на сервіс, журнал, чернетки механіків і регламенти ТО.",
         "docFile": "_data/maintenance.md",
-        "screen": "help-maintenance-list"
+        "screen": "help-maintenance-list",
+        "i18n": {
+          "en": {
+            "title": "Vehicle maintenance",
+            "description": "What is overdue, how to record a service visit, the log, mechanics' drafts and maintenance rules."
+          },
+          "ru": {
+            "title": "Обслуживание авто",
+            "description": "Что просрочено, как записать заезд на сервис, журнал, черновики механиков и регламенты ТО."
+          }
+        }
       },
       {
         "title": "Звіти по заробітку",
         "slug": "earnings",
         "description": "Заробіток водіїв за день, тиждень чи місяць: з чого складається сума до виплати, премії й штрафи, експорт в Excel.",
         "docFile": "_data/earnings.md",
-        "screen": "help-earnings"
+        "screen": "help-earnings",
+        "i18n": {
+          "en": {
+            "title": "Earnings reports",
+            "description": "Driver earnings for a day, week or month: what the amount to pay is made of, bonuses and fines, export to Excel."
+          },
+          "ru": {
+            "title": "Отчёты по заработку",
+            "description": "Заработок водителей за день, неделю или месяц: из чего складывается сумма к выплате, премии и штрафы, экспорт в Excel."
+          }
+        }
       },
       {
         "title": "Водії",
         "slug": "drivers",
         "description": "Запросити водія кодом парку чи посиланням, додати вручну чи з Excel, статуси водіїв.",
         "docFile": "_data/drivers.md",
-        "screen": "help-drivers"
+        "screen": "help-drivers",
+        "i18n": {
+          "en": {
+            "title": "Drivers",
+            "description": "Invite a driver with the fleet code or a link, add one manually or from Excel, driver statuses."
+          },
+          "ru": {
+            "title": "Водители",
+            "description": "Пригласить водителя кодом парка или ссылкой, добавить вручную или из Excel, статусы водителей."
+          }
+        }
       },
       {
         "title": "Автомобілі",
         "slug": "vehicles",
         "description": "Додати авто, призначити водія, оновити пробіг, QR-наліпка в салон, простій і ремонт.",
         "docFile": "_data/vehicles.md",
-        "screen": "help-vehicles"
+        "screen": "help-vehicles",
+        "i18n": {
+          "en": {
+            "title": "Vehicles",
+            "description": "Add a vehicle, assign a driver, update mileage, a QR sticker for the cabin, downtime and repairs."
+          },
+          "ru": {
+            "title": "Автомобили",
+            "description": "Добавить авто, назначить водителя, обновить пробег, QR-наклейка в салон, простой и ремонт."
+          }
+        }
       },
       {
         "title": "Записи водіїв",
         "slug": "records",
         "description": "Погодити витрати, розібрати звернення, перевірити ручні поїздки, які водії вносять самі.",
         "docFile": "_data/records.md",
-        "screen": "help-records-expenses"
+        "screen": "help-records-expenses",
+        "i18n": {
+          "en": {
+            "title": "Driver records",
+            "description": "Approve expenses, deal with issues, check the manual trips drivers enter themselves."
+          },
+          "ru": {
+            "title": "Записи водителей",
+            "description": "Согласовать расходы, разобрать обращения, проверить ручные поездки, которые водители вносят сами."
+          }
+        }
       },
       {
         "title": "Підключити Uklon",
         "slug": "uklon",
         "description": "Ключі від менеджера Uklon, налаштування в кабінеті, зв'язати водіїв і авто, щоб поїздки й заробіток рахувалися самі.",
         "docFile": "_data/uklon.md",
-        "screen": "help-uklon-settings"
+        "screen": "help-uklon-settings",
+        "i18n": {
+          "en": {
+            "title": "Connect Uklon",
+            "description": "Keys from your Uklon manager, settings in the dashboard, linking drivers and vehicles so trips and earnings are calculated by themselves."
+          },
+          "ru": {
+            "title": "Подключить Uklon",
+            "description": "Ключи от менеджера Uklon, настройки в кабинете, связать водителей и авто, чтобы поездки и заработок считались сами."
+          }
+        }
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Working in the dashboard"
+      },
+      "ru": {
+        "title": "Работа в кабинете"
+      }
+    }
   }
 ]

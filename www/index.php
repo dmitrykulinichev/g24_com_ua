@@ -24,6 +24,8 @@ App\I18n\LocalizedUrl::registerContent('blog', [App\Blog\BlogStore::class, 'loca
 App\I18n\LocalizedUrl::registerContent('docs', [App\Docs\DocsStore::docs(), 'localesOfPath']);
 // Посібник водія (/driver) — окремий розділ з тим самим кодом
 App\I18n\LocalizedUrl::registerContent('driver', [App\Docs\DocsStore::driver(), 'localesOfPath']);
+// Посібник персоналу (/help) — так само
+App\I18n\LocalizedUrl::registerContent('help', [App\Docs\DocsStore::help(), 'localesOfPath']);
 // САЙТИ РОЗДІЛІВ (app/SectionSite): driver.g24.com.ua і help.g24.com.ua — лише свій посібник;
 // g24.com.ua/driver… і /help… → 301 туди
 App\SectionSite\SectionSites::handleRequest();

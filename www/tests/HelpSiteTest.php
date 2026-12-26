@@ -64,6 +64,19 @@ return [
         same('https://help.g24.com.ua/en/schedule', SectionSites::help()->sitemapUrl('https://g24.com.ua/en/help/schedule'));
     },
 
+    'кожна сторінка посібника персоналу є всіма мовами, і в меню теж' => function () use ($setup) {
+        $setup();
+        $store = \App\Docs\DocsStore::help();
+        foreach ($store->slugs() as $slug) {
+            same(['uk', 'en', 'ru'], $store->pageLocales($slug), "сторінка {$slug}");
+        }
+        foreach ($store->rawMenu() as $group) {
+            foreach ($group['items'] as $item) {
+                check(!empty($item['i18n']['en']['title']) && !empty($item['i18n']['ru']['title']), "меню: {$item['slug']} без назви en/ru");
+            }
+        }
+    },
+
     'стара документація → найближча сторінка посібника' => function () use ($setup) {
         $setup();
         same('schedule', LegacyDocs::helpSlug('driver-schedule'));

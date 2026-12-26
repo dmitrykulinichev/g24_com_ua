@@ -198,6 +198,28 @@ return [
         ],
     ],
 
+    // Посібник персоналу — окремий розділ (/help, content/help; HelpGuideController, шаблони документації)
+    'help' => [
+        'meta' => [
+            'title' => 'Staff guide',
+            'description' => 'How taxi fleet staff work in the Garage24 dashboard: sign-in, work schedule, vehicle maintenance, earnings reports.',
+        ],
+        'index' => [
+            'title' => 'Staff guide',
+            'subtitle' => 'How to work in the Garage24 dashboard: schedule, vehicle maintenance, earnings.',
+        ],
+        'page' => [
+            'nav' => 'Staff guide',
+            'breadcrumb' => 'Staff guide',
+        ],
+        // Шапка й підвал домену help.g24.com.ua (views/help-site): ведуть на основний сайт — ліди
+        'site' => [
+            'try' => 'Try for free',
+            'about' => 'What is Garage24',
+            'footer_pitch' => 'Not using Garage24 in your fleet yet? The start is free.',
+        ],
+    ],
+
     'search' => [
         'nothing_found' => 'Nothing found',
     ],
@@ -823,6 +845,24 @@ return [
 
     'screens' => [
         'cabinet-dashboard' => 'Garage24 web dashboard: fleet overview',
+        'help-login' => 'Signing in to the Garage24 dashboard: email and password',
+        'help-schedule' => 'Work schedule in the Garage24 dashboard: vehicles, days, planned and actual shifts',
+        'help-schedule-add' => 'A new shift in the schedule: vehicle, driver, date and shift number',
+        'help-schedule-copy' => 'Copying a shift in the schedule several days ahead',
+        'help-maintenance-list' => 'Maintenance log in the Garage24 dashboard',
+        'help-maintenance-add' => 'Recording a service visit: vehicle, mileage, service station and work done',
+        'help-maintenance-rules' => 'Maintenance rules: jobs and intervals in kilometres and years',
+        'help-maintenance-report' => 'Scheduled maintenance report: status, remaining and next service for each job',
+        'help-earnings' => 'Weekly driver earnings: to pay, Uklon and manual trips, percentage',
+        'help-earnings-details' => "A driver's detailed calculation: earnings from trips, salary, to pay",
+        'help-drivers' => 'Driver list in the Garage24 dashboard: status, Telegram, app, vehicle, deposits',
+        'help-drivers-invite' => 'Invite a driver: the fleet code for the app or a sign-up link',
+        'help-vehicles' => 'Vehicle list in the Garage24 dashboard: status, driver, mileage, vehicles at the service station',
+        'help-vehicles-menu' => 'Vehicle actions: mileage, maintenance, downtime, QR code, assign a driver',
+        'help-records-expenses' => 'Driver expenses: approved and waiting for approval',
+        'help-records-issues' => 'Driver reports about vehicle faults',
+        'help-records-issue' => 'Deciding on an issue: create a task, reject, request info, resolve',
+        'help-uklon-settings' => 'Connecting Uklon in the Garage24 dashboard: Fleet ID and Client ID',
         'uklon-reports' => 'Uklon reports in Garage24: revenue and driver ranking',
         'app-home' => 'Garage24 app: driver home screen',
         'app-driver-trio' => 'The app: driver schedule, the “+” button and issue reports',
