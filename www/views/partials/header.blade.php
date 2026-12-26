@@ -7,8 +7,11 @@
         ['path' => '/target', 'title' => t('nav.target')],
         ['path' => '/pricing', 'title' => t('nav.pricing')],
         ['path' => '/blog', 'title' => t('nav.blog')],
-        // Документація — посібник персоналу на своєму домені (app/SectionSite), мовою сторінки
-        ['path' => '/help', 'title' => t('nav.docs'), 'url' => \App\SectionSite\SectionSites::help()->sectionUrl(lurl('/help'))],
+        // Документація — два посібники на своїх доменах (app/SectionSite), мовою сторінки: розкривний список
+        ['path' => '/help', 'title' => t('nav.docs'), 'children' => [
+            ['title' => t('nav.docs_staff'), 'url' => \App\SectionSite\SectionSites::help()->sectionUrl(lurl('/help'))],
+            ['title' => t('nav.docs_driver'), 'url' => \App\SectionSite\SectionSites::driver()->sectionUrl(lurl('/driver'))],
+        ]],
         ['path' => '/contacts', 'title' => t('nav.contacts')],
     ];
 @endphp
@@ -50,6 +53,26 @@
             <div class="hidden lg:flex items-center gap-8">
                 <div class="flex items-center gap-1">
                     @foreach($navItems as $item)
+                        @if(!empty($item['children']))
+                        <div class="relative" x-data="{ open: false }" @click.away="open = false" @keydown.escape="open = false">
+                            <button type="button" @click="open = !open" :aria-expanded="open"
+                                class="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200"
+                                :class="{
+                                    'text-slate-600 hover:text-slate-900 hover:bg-slate-50': scrolled || !isDarkBg,
+                                    'text-white/80 hover:text-white hover:bg-white/10': !scrolled && isDarkBg
+                                }">
+                                {{ $item['title'] }}
+                                <svg class="w-4 h-4 transition-transform" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <div x-show="open" x-transition style="display: none;"
+                                 class="absolute left-0 mt-2 w-60 rounded-xl bg-white shadow-lg ring-1 ring-slate-100 py-2 z-[1001]">
+                                @foreach($item['children'] as $child)
+                                    <a href="{{ $child['url'] }}" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-primary">{{ $child['title'] }}</a>
+                                @endforeach
+                            </div>
+                        </div>
+                        @continue
+                        @endif
                         <a href="{{ $item['url'] ?? lurl($item['path']) }}"
                            class="relative px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200"
                            :class="{
@@ -113,6 +136,13 @@
     >
         <div class="container mx-auto px-4 py-6 flex flex-col gap-2">
             @foreach($navItems as $item)
+                @if(!empty($item['children']))
+                    <div class="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ $item['title'] }}</div>
+                    @foreach($item['children'] as $child)
+                        <a href="{{ $child['url'] }}" class="block pl-8 pr-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900" @click="isOpen = false">{{ $child['title'] }}</a>
+                    @endforeach
+                    @continue
+                @endif
                 <a href="{{ $item['url'] ?? lurl($item['path']) }}"
                    class="block px-4 py-3 rounded-lg text-base font-medium transition-colors
                           {{ str_starts_with($currentUri, $item['path']) ? 'bg-blue-50 text-primary' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"

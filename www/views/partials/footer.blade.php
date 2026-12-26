@@ -14,7 +14,8 @@
                     <li><a href="{{ lurl('/target') }}" class="hover:text-white transition-colors">{{ t('footer.target') }}</a></li>
                     <li><a href="{{ lurl('/pricing') }}" class="hover:text-white transition-colors">{{ t('nav.pricing') }}</a></li>
                     <li><a href="{{ lurl('/blog') }}" class="hover:text-white transition-colors">{{ t('nav.blog') }}</a></li>
-                    <li><a href="{{ \App\SectionSite\SectionSites::help()->sectionUrl(lurl('/help')) }}" class="hover:text-white transition-colors">{{ t('nav.docs') }}</a></li>
+                    <li><a href="{{ \App\SectionSite\SectionSites::help()->sectionUrl(lurl('/help')) }}" class="hover:text-white transition-colors">{{ t('nav.docs_staff') }}</a></li>
+                    <li><a href="{{ \App\SectionSite\SectionSites::driver()->sectionUrl(lurl('/driver')) }}" class="hover:text-white transition-colors">{{ t('nav.docs_driver') }}</a></li>
                 </ul>
             </div>
             <div>

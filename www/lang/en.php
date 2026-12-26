@@ -14,6 +14,8 @@ return [
         'pricing' => 'Pricing',
         'blog' => 'Blog',
         'docs' => 'Documentation',
+        'docs_staff' => 'Staff guide',
+        'docs_driver' => 'Driver guide',
         'driver' => 'For drivers',
         'contacts' => 'Contacts',
         'login' => 'Log in',
