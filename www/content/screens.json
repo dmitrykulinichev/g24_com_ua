@@ -1015,6 +1015,51 @@
       "pages": [
         "/help/uklon"
       ]
+    },
+    "help-taxi-garage-settings": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/taxi-garage",
+        "scale": 1,
+        "scenario": "«Taxi Garage» → «Налаштування»: стан парку в таксі, «Парк приймає замовлення», торг, тариф. Номер парку в таксі розмито. Парк «Київ» (id 15), сесія власника; знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/taxi-garage"
+      ]
+    },
+    "help-taxi-garage-drivers": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/taxi-garage-drivers",
+        "scale": 1,
+        "scenario": "«Taxi Garage» → «Водії»: пошук і фільтри, перемикач «У таксі». Рецензентів (Reviewer …), «Лендінг Тест», «Менеджер Дмитро» розмито. Парк «Київ» (id 15), сесія власника; знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/taxi-garage"
+      ]
+    },
+    "help-taxi-garage-orders": {
+      "source": {
+        "kind": "cabinet",
+        "url": "/taxi-garage-orders",
+        "scale": 1,
+        "scenario": "«Taxi Garage» → «Замовлення», місяць листопад 2026: підсумок (5 прийшло, 3 взяли наші, 2 клієнт скасував) і список; Петренко Олександр, Camry KA9001AR. Парк «Київ» (id 15), сесія власника; знято розширенням Claude in Chrome, 1x"
+      },
+      "viewport": [
+        1512,
+        755
+      ],
+      "pages": [
+        "/help/taxi-garage"
+      ]
     }
   },
   "cabinet_blur_text": [

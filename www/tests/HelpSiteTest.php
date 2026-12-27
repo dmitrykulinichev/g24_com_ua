@@ -64,15 +64,21 @@ return [
         same('https://help.g24.com.ua/en/schedule', SectionSites::help()->sitemapUrl('https://g24.com.ua/en/help/schedule'));
     },
 
-    'кожна сторінка посібника персоналу є всіма мовами, і в меню теж' => function () use ($setup) {
+    'сторінка посібника персоналу — або лише українською (нова, до погодження), або всіма мовами разом; меню теж' => function () use ($setup) {
         $setup();
         $store = \App\Docs\DocsStore::help();
+        $translated = 0;
         foreach ($store->slugs() as $slug) {
-            same(['uk', 'en', 'ru'], $store->pageLocales($slug), "сторінка {$slug}");
+            $locales = $store->pageLocales($slug);
+            check(in_array($locales, [['uk'], ['uk', 'en', 'ru']], true), "сторінка {$slug}: " . implode(',', $locales));
+            $translated += $locales === ['uk', 'en', 'ru'] ? 1 : 0;
         }
+        check($translated >= 9, 'перекладені сторінки зникли');
         foreach ($store->rawMenu() as $group) {
             foreach ($group['items'] as $item) {
-                check(!empty($item['i18n']['en']['title']) && !empty($item['i18n']['ru']['title']), "меню: {$item['slug']} без назви en/ru");
+                if ($store->pageLocales($item['slug']) === ['uk', 'en', 'ru']) {
+                    check(!empty($item['i18n']['en']['title']) && !empty($item['i18n']['ru']['title']), "меню: {$item['slug']} без назви en/ru");
+                }
             }
         }
     },
