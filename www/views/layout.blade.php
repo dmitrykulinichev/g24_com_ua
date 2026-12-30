@@ -4,9 +4,17 @@
     @include('partials.analytics')
 
     <meta charset="UTF-8">
-    @hasSection('themeable')
-    {{-- Темна тема (поки лише блог): вибір відвідувача (localStorage g24-theme) або тема системи; ставимо клас до
-         першого малювання, щоб сторінка не блимала світлою. Перемикач — у шапці (partials/header). --}}
+    @php
+        // Темна тема — на всіх сторінках основного сайту; посібники на своїх доменах (app/SectionSite) і стара
+        // документація (@section('no-theme')) поки лише світлі. Перемикач — у шапці (partials/theme-toggle).
+        $themeable = !\App\SectionSite\SectionSites::current() && !$__env->hasSection('no-theme');
+        // Сторінки зі своїми dark:-класами (блог) — @section('theme-manual'); решта темніє автоматично
+        // (обгортка .theme-auto: app.css, розділ «Темна тема: автоматичні відповідники»)
+        $themeAuto = $themeable && !$__env->hasSection('theme-manual');
+    @endphp
+    @if ($themeable)
+    {{-- Вибір відвідувача (localStorage g24-theme) або тема системи; клас ставимо до першого малювання, щоб сторінка
+         не блимала світлою --}}
     <meta name="color-scheme" content="light dark">
     <script>
         (function () {
@@ -143,7 +151,7 @@
     @php($sectionSite = \App\SectionSite\SectionSites::current())
     @include($sectionSite ? $sectionSite->name . '-site.header' : 'partials.header')
 
-    <main>
+    <main @if ($themeAuto) class="theme-auto" @endif>
         @yield('content')
     </main>
 

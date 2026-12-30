@@ -1,5 +1,8 @@
 @extends('layout')
 
+{{-- Стара документація — без темної теми (views/layout) --}}
+@section('no-theme', '1')
+
 @section('content')
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 lg:pt-40 pb-20 flex flex-col lg:flex-row gap-12 relative">
         <!-- Сайдбар з Alpine.js -->

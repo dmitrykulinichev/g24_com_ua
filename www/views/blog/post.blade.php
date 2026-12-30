@@ -1,7 +1,7 @@
 @extends('layout')
 
-{{-- Блог підтримує темну тему (views/layout, partials/theme-toggle) --}}
-@section('themeable', '1')
+{{-- Темна тема блогу — власні dark:-класи, без автоматичних відповідників (views/layout) --}}
+@section('theme-manual', '1')
 
 @section('content')
     @php

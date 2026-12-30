@@ -34,8 +34,8 @@
                         <div class="flex items-center justify-center gap-4 mb-8">
                             <span class="text-sm font-medium" :class="!yearly ? 'text-slate-900' : 'text-slate-500'">{{ t('pricing.formula.monthly') }}</span>
                             <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
-                                <input type="checkbox" name="toggle" id="toggle" aria-label="{{ t('pricing.formula.yearly') }}" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300" :class="yearly ? 'right-0 border-primary' : 'left-0 border-slate-300'" @click="yearly = !yearly"/>
-                                <label for="toggle" class="toggle-label block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-300" :class="yearly ? 'bg-primary' : 'bg-slate-300'"></label>
+                                <input type="checkbox" name="toggle" id="toggle" aria-label="{{ t('pricing.formula.yearly') }}" class="toggle-checkbox theme-keep absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300" :class="yearly ? 'right-0 border-primary' : 'left-0 border-slate-300'" @click="yearly = !yearly"/>
+                                <label for="toggle" class="toggle-label block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-300" :class="yearly ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-600'"></label>
                             </div>
                             <span class="text-sm font-medium" :class="yearly ? 'text-slate-900' : 'text-slate-500'">
                                 {{ t('pricing.formula.yearly') }}

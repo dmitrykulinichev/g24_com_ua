@@ -867,5 +867,20 @@
 
     /* Приховуємо бейдж рекапчі */
     .grecaptcha-badge { visibility: hidden; }
+
+    /* Темна тема (views/layout ставить .dark на <html>) */
+    .dark .modal-content { background: #0f172a; color: #cbd5e1; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6); }
+    .dark .modal-title { color: #fff; }
+    .dark .modal-close:hover { color: #fff; }
+    .dark .radio-label { border-color: #334155; }
+    .dark .radio-label:hover { background-color: #1e293b; }
+    .dark .radio-label.checked { background-color: rgba(37, 99, 235, 0.12); }
+    .dark .radio-title, .dark .form-group label { color: #e2e8f0; }
+    .dark .radio-desc, .dark .checkbox-label { color: #94a3b8; }
+    .dark .badge-green { color: #34d399; }
+    .dark .form-group input { background: #020617; border-color: #334155; color: #fff; }
+    .dark .success-message { color: #6ee7b7; }
+    .dark .error-message { background: rgba(239, 68, 68, 0.12); color: #fca5a5; }
+    .dark .checkbox-label a { color: #60a5fa; }
     [x-cloak] { display: none !important; }
 </style>

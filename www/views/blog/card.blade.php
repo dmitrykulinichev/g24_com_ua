@@ -14,6 +14,12 @@
         @if(!empty($post['image']))
             <img src="{{ $post['image'] }}" alt="{{ $post['title'] }}" @if($isFeatured) fetchpriority="high" @else loading="lazy" @endif
                  class="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.04]">
+        @else
+            {{-- Немає обкладинки — градієнт кольору рубрики з її іконкою, а не порожня сіра плашка --}}
+            <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br {{ $cardStyle['cover'] }} transition-transform duration-700 group-hover:scale-[1.04]" aria-hidden="true">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_60%)]"></div>
+                @include('partials.icon', ['name' => $cardStyle['icon'], 'class' => ($isFeatured ? 'h-24 w-24' : 'h-12 w-12') . ' relative text-white/80'])
+            </div>
         @endif
     </div>
     <div class="blog-card-body flex flex-col {{ $isFeatured ? 'p-6 sm:p-8' : 'p-5 sm:p-6' }}">

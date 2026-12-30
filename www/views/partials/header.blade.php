@@ -91,7 +91,7 @@
                 <div class="h-6 w-px transition-colors duration-300 dark:!bg-slate-700"
                      :class="{ 'bg-slate-200': scrolled || !isDarkBg, 'bg-white/20': !scrolled && isDarkBg }"></div>
 
-                @hasSection('themeable')
+                @if (!empty($themeable))
                     @include('partials.theme-toggle')
                 @endif
                 @include('partials.language-switcher', ['variant' => 'desktop'])
@@ -155,7 +155,7 @@
             @endforeach
 
             @include('partials.language-switcher', ['variant' => 'mobile'])
-            @hasSection('themeable')
+            @if (!empty($themeable))
                 @include('partials.theme-toggle', ['variant' => 'mobile'])
             @endif
 

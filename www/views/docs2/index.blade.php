@@ -1,5 +1,8 @@
 @extends('layout')
 
+{{-- Стара документація — без темної теми (views/layout) --}}
+@section('no-theme', '1')
+
 {{-- Головна розділу: документація (/docs) чи посібник водія (/driver) — $section з контролера (Docs2Controller::section) --}}
 @section('content')
     <div class="pt-32 lg:pt-40 pb-20">

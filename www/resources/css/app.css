@@ -847,3 +847,46 @@ button:disabled {
         display: none;
     }
 }
+
+/* --- Темна тема: автоматичні відповідники (views/layout → <main class="theme-auto">) ---
+   Сторінки без власних dark:-класів (головна, можливості, тарифи, контакти…) темніють тут, в одному місці:
+   світлі фони → темні, темний текст → світлий, рамки → темніші. Блоки, які вже темні (bg-slate-900 тощо), кольорові
+   мітки й кнопки не змінюються. Елемент, який має лишитися як у світлій темі, — клас .theme-keep (з усім усередині). */
+.dark .theme-auto :is(.bg-white):not(.theme-keep *, .theme-keep) { @apply bg-slate-900; }
+.dark .theme-auto :is(.bg-slate-50):not(.theme-keep *, .theme-keep) { @apply bg-slate-950; }
+.dark .theme-auto :is(.bg-slate-100):not(.theme-keep *, .theme-keep) { @apply bg-slate-800; }
+.dark .theme-auto :is(.bg-blue-50, .bg-blue-50\/70, .bg-blue-50\/50):not(.theme-keep *, .theme-keep) { @apply bg-blue-500/10; }
+.dark .theme-auto :is(.bg-slate-50\/50):not(.theme-keep *, .theme-keep) { @apply bg-slate-800/40; }
+.dark .theme-auto :is(.bg-green-50, .bg-green-100):not(.theme-keep *, .theme-keep) { @apply bg-green-500/10; }
+.dark .theme-auto :is(.bg-red-50):not(.theme-keep *, .theme-keep) { @apply bg-red-500/10; }
+.dark .theme-auto :is(.bg-yellow-50):not(.theme-keep *, .theme-keep) { @apply bg-yellow-500/10; }
+.dark .theme-auto :is(.bg-yellow-100):not(.theme-keep *, .theme-keep) { @apply bg-yellow-500/20; }
+.dark .theme-auto :is(.border-yellow-100):not(.theme-keep *, .theme-keep) { @apply border-yellow-500/20; }
+.dark .theme-auto :is(.text-yellow-900):not(.theme-keep *, .theme-keep) { @apply text-yellow-200; }
+.dark .theme-auto :is(.text-yellow-800):not(.theme-keep *, .theme-keep) { @apply text-yellow-100/80; }
+.dark .theme-auto :is(.hover\:bg-slate-50, .hover\:bg-slate-100):hover:not(.theme-keep *, .theme-keep) { @apply bg-slate-800; }
+.dark .theme-auto :is(.hover\:bg-blue-50):hover:not(.theme-keep *, .theme-keep) { @apply bg-blue-500/10; }
+
+/* Темний текст на яскравій кнопці чи мітці (жовта, зелена) лишається темним */
+.dark .theme-auto :is(.text-slate-900, .text-slate-800, .text-gray-900):not(.theme-keep *, .theme-keep, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-green-4"], [class*="bg-green-5"]) { @apply text-white; }
+.dark .theme-auto :is(.text-slate-700, .text-slate-600, .text-gray-700, .text-gray-600):not(.theme-keep *, .theme-keep) { @apply text-slate-300; }
+.dark .theme-auto :is(.text-slate-500, .text-gray-500):not(.theme-keep *, .theme-keep) { @apply text-slate-400; }
+.dark .theme-auto :is(.text-blue-600, .text-blue-700, .text-primary):not(.theme-keep *, .theme-keep) { @apply text-blue-400; }
+.dark .theme-auto :is(.text-green-800, .text-green-700):not(.theme-keep *, .theme-keep) { @apply text-green-300; }
+
+.dark .theme-auto :is(.border-slate-100, .border-slate-200, .border-gray-100, .border-gray-200):not(.theme-keep *, .theme-keep) { @apply border-slate-800; }
+.dark .theme-auto :is(.border-slate-300, .border-gray-300):not(.theme-keep *, .theme-keep) { @apply border-slate-700; }
+.dark .theme-auto :is(.divide-slate-100, .divide-slate-200) > :not(:first-child) { @apply border-slate-800; }
+.dark .theme-auto :is(.ring-slate-100, .ring-slate-200, .ring-blue-100):not(.theme-keep *, .theme-keep) { @apply ring-slate-800; }
+.dark .theme-auto :is(.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl):not(.theme-keep *, .theme-keep) { --tw-shadow-color: rgb(0 0 0 / 0.4); --tw-shadow: var(--tw-shadow-colored); }
+
+/* Поля форм на сторінках (контакти) */
+.dark .theme-auto :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not(.theme-keep *) {
+    @apply bg-slate-900 text-white border-slate-700 placeholder:text-slate-500;
+}
+/* Скріни кабінету й застосунку — трохи приглушуємо білий, щоб не «світили» в темряві */
+.dark .theme-auto img:not(.theme-keep *) { filter: brightness(0.92); }
+.dark .theme-auto .content :is(h1, h2, h3) { @apply text-white border-slate-800; }
+.dark .theme-auto .content :is(p, li, td) { @apply text-slate-300; }
+.dark .theme-auto .content th { @apply bg-slate-800 text-slate-200 border-slate-700; }
+.dark .theme-auto .content td { @apply border-slate-700; }

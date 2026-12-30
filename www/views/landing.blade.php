@@ -370,7 +370,7 @@
             <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
                 {{ t('landing.cta.text') }}
             </p>
-            <a href="{{ lurl('/pricing') }}" class="inline-block bg-white text-blue-600 font-bold text-lg px-10 py-4 rounded-lg shadow-xl hover:bg-blue-50 transition duration-300">
+            <a href="{{ lurl('/pricing') }}" class="theme-keep inline-block bg-white text-blue-600 font-bold text-lg px-10 py-4 rounded-lg shadow-xl hover:bg-blue-50 transition duration-300">
                 {{ t('landing.cta.start') }}
             </a>
             <p class="mt-6 text-sm text-blue-100">

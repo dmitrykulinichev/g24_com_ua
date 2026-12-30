@@ -15,13 +15,13 @@ class BlogController
 
     /**
      * Вигляд рубрик (App\Blog\BlogCategory) у списку й статті: іконка (partials/icon), мітка (badge), колір іконки
-     * у вкладці (dot) і лінія активної вкладки (bar). Класи повністю тут — Tailwind сканує контролери. 'all' — «Усі».
+     * у вкладці (dot) лінія активної вкладки (bar) і градієнт заглушки, коли в статті немає обкладинки (cover). Класи повністю тут — Tailwind сканує контролери. 'all' — «Усі».
      */
     public const CATEGORY_STYLES = [
-        'all' => ['icon' => 'squares', 'badge' => 'bg-slate-100 text-slate-700 ring-slate-600/20 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700', 'dot' => 'text-slate-500 dark:text-slate-400', 'bar' => 'bg-slate-900 dark:bg-white'],
-        'guides' => ['icon' => 'light-bulb', 'badge' => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20', 'dot' => 'text-emerald-500', 'bar' => 'bg-emerald-500'],
-        'news' => ['icon' => 'newspaper', 'badge' => 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20', 'dot' => 'text-amber-500', 'bar' => 'bg-amber-500'],
-        'updates' => ['icon' => 'sparkles', 'badge' => 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-400/20', 'dot' => 'text-blue-500', 'bar' => 'bg-primary'],
+        'all' => ['icon' => 'squares', 'cover' => 'from-slate-700 to-slate-900', 'badge' => 'bg-slate-100 text-slate-700 ring-slate-600/20 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700', 'dot' => 'text-slate-500 dark:text-slate-400', 'bar' => 'bg-slate-900 dark:bg-white'],
+        'guides' => ['icon' => 'light-bulb', 'cover' => 'from-emerald-400 to-teal-600', 'badge' => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20', 'dot' => 'text-emerald-500', 'bar' => 'bg-emerald-500'],
+        'news' => ['icon' => 'newspaper', 'cover' => 'from-amber-400 to-orange-500', 'badge' => 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20', 'dot' => 'text-amber-500', 'bar' => 'bg-amber-500'],
+        'updates' => ['icon' => 'sparkles', 'cover' => 'from-blue-500 to-indigo-600', 'badge' => 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-400/20', 'dot' => 'text-blue-500', 'bar' => 'bg-primary'],
     ];
 
     public function __construct()
