@@ -82,6 +82,11 @@ class="cookie-banner">
         white-space: nowrap;
     }
 
+    /* Темна тема (сторінки з @section('themeable'), views/layout) */
+    .dark .cookie-banner { background-color: #0f172a; border-top-color: #1e293b; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.4); }
+    .dark .cookie-text p { color: #cbd5e1; }
+    .dark .cookie-text a { color: #60a5fa; }
+
     @media (max-width: 768px) {
         .cookie-content {
             flex-direction: column;

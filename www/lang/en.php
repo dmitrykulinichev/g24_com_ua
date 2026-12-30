@@ -88,6 +88,11 @@ return [
         ],
     ],
 
+    // Перемикач теми в шапці (partials/theme-toggle), поки лише на сторінках блогу
+    'theme' => [
+        'toggle' => 'Light / dark theme',
+    ],
+
     'blog' => [
         'index' => [
             'title' => 'Taxi fleet management blog',
@@ -102,6 +107,9 @@ return [
             'empty' => 'No articles yet.',
             'all' => 'All',
             'categories' => 'Blog sections',
+            'view' => 'List view',
+            'view_grid' => 'Grid',
+            'view_list' => 'List',
         ],
         // Sections (App\Blog\BlogCategory): switcher label, page /blog/<section>
         'categories' => [
@@ -128,6 +136,8 @@ return [
             ],
         ],
         'post' => [
+            'reading_time' => ':min min read',
+            'contents' => 'Contents',
             'all' => 'All articles',
             'published' => 'Published:',
             // Перелінковка під статтею (App\Seo\RelatedLinks)
@@ -136,6 +146,8 @@ return [
             'features' => 'Garage24 fleet management system: all features',
         ],
         'search' => [
+            'hint' => 'Start typing — at least 2 letters',
+            'close' => 'Close',
             'placeholder' => 'Search articles...',
         ],
     ],

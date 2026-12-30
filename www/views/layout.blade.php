@@ -4,6 +4,19 @@
     @include('partials.analytics')
 
     <meta charset="UTF-8">
+    @hasSection('themeable')
+    {{-- Темна тема (поки лише блог): вибір відвідувача (localStorage g24-theme) або тема системи; ставимо клас до
+         першого малювання, щоб сторінка не блимала світлою. Перемикач — у шапці (partials/header). --}}
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('g24-theme'); } catch (e) {}
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (dark) document.documentElement.classList.add('dark');
+        })();
+    </script>
+    @endif
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
@@ -125,7 +138,7 @@
 
     @stack('styles')
 </head>
-<body class="text-slate-800 antialiased bg-white" x-data="{ yearly: false }">
+<body class="text-slate-800 antialiased bg-white dark:bg-slate-950 dark:text-slate-300" x-data="{ yearly: false }">
     {{-- САЙТ РОЗДІЛУ (app/SectionSite): на driver./help. — своя шапка й підвал (views/{driver,help}-site), без форми заявки --}}
     @php($sectionSite = \App\SectionSite\SectionSites::current())
     @include($sectionSite ? $sectionSite->name . '-site.header' : 'partials.header')

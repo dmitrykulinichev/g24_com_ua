@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Темна тема — клас .dark на <html>; ставиться лише на сторінках з @section('themeable') (поки блог), views/layout
+  darkMode: 'class',
   content: [
     "./views/**/*.blade.php",
     "./app/Services/MarkdownService.php", // Там є HTML для скріншотів

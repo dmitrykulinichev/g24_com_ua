@@ -202,6 +202,155 @@ mark {
     }
 }
 
+/* --- Блог: перемикач «плитка / список» (views/blog/index.blade.php, blog/card.blade.php) --- */
+.blog-view-btn.is-active {
+    @apply bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white;
+}
+@media (min-width: 640px) {
+    .blog-posts[data-view="list"] .blog-bento,
+    .blog-posts[data-view="list"] .blog-grid {
+        @apply grid-cols-1 grid-rows-none gap-4;
+    }
+    .blog-posts[data-view="list"] .blog-grid {
+        @apply mt-4;
+    }
+    .blog-posts[data-view="list"] .blog-bento-main {
+        @apply col-span-1 row-span-1;
+    }
+    .blog-posts[data-view="list"] .blog-card {
+        @apply flex-row;
+    }
+    .blog-posts[data-view="list"] .blog-card-image {
+        @apply aspect-[16/10] w-56 flex-none min-h-0 self-start m-4 mr-0 rounded-xl lg:w-72;
+    }
+    .blog-posts[data-view="list"] .blog-card-body {
+        @apply justify-center py-5 lg:px-8;
+    }
+    .blog-posts[data-view="list"] .blog-card-body {
+        @apply flex-1 sm:p-6;
+    }
+    .blog-posts[data-view="list"] .blog-card-body h2 {
+        @apply text-xl leading-snug;
+    }
+    .blog-posts[data-view="list"] .blog-card-body p {
+        @apply line-clamp-2 text-sm sm:text-sm;
+    }
+}
+
+/* Телефон: без «карток» і «списку» — стрічка. Рамки й фони карток прибрано; головна — картинка на всю ширину й текст
+   під нею, решта — рядки «мініатюра + заголовок» з тонкою лінією між ними. Вкладки рубрик гортаються вбік — затухання
+   справа підказує, що там є ще */
+@media (max-width: 639px) {
+    .blog-card {
+        @apply rounded-none border-0 bg-transparent shadow-none hover:shadow-none dark:bg-transparent;
+    }
+    .blog-card-featured .blog-card-image {
+        @apply rounded-2xl;
+    }
+    .blog-card-featured .blog-card-body {
+        @apply px-0 pb-5 pt-4;
+    }
+    .blog-card:not(.blog-card-featured) {
+        @apply flex-row items-start border-t border-slate-200 py-4 dark:border-slate-800;
+    }
+    .blog-card:not(.blog-card-featured) .blog-card-image {
+        @apply aspect-square w-20 flex-none rounded-xl;
+    }
+    .blog-card:not(.blog-card-featured) .blog-card-body {
+        @apply min-w-0 flex-1 p-0 pl-4;
+    }
+    .blog-card:not(.blog-card-featured) .blog-card-body > div:first-child {
+        @apply mb-1 text-xs;
+    }
+    .blog-card:not(.blog-card-featured) .blog-card-body > div:first-child > a {
+        @apply bg-transparent px-0 ring-0 dark:bg-transparent;
+    }
+    .blog-card:not(.blog-card-featured) .blog-card-body h2 {
+        @apply text-base leading-snug;
+    }
+    .blog-card:not(.blog-card-featured) .blog-card-body p {
+        @apply hidden;
+    }
+    .blog-bento,
+    .blog-grid {
+        @apply gap-0;
+    }
+    .blog-grid {
+        @apply mt-0;
+    }
+    .blog-tabs {
+        -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+        mask-image: linear-gradient(to right, #000 80%, transparent);
+    }
+}
+
+/* --- Блог: текст статті (лише блог; документація має свій .content) --- */
+.blog-content > :first-child {
+    @apply mt-0;
+}
+.blog-content h2 {
+    @apply mt-12 border-b-0 pb-0 text-2xl sm:text-3xl text-slate-900 tracking-tight dark:text-white;
+    scroll-margin-top: 7rem;
+}
+.blog-content h3 {
+    @apply mt-8 text-slate-900 dark:text-white;
+}
+.blog-content p,
+.blog-content li {
+    @apply text-[1.0625rem] leading-8 text-slate-700 dark:text-slate-300;
+}
+.blog-content ul,
+.blog-content ol {
+    @apply dark:text-slate-300;
+}
+.blog-content strong {
+    @apply dark:text-white;
+}
+.blog-content ul li::marker,
+.blog-content ol li::marker {
+    @apply text-primary;
+}
+.blog-content a:not([class]) {
+    @apply dark:text-blue-400;
+}
+.blog-content blockquote {
+    @apply not-italic border-l-4 border-primary bg-blue-50/60 text-slate-700 rounded-r-xl px-5 py-4 dark:bg-blue-500/10 dark:text-slate-300;
+}
+.blog-content blockquote p {
+    @apply mb-0;
+}
+.blog-content img {
+    @apply rounded-2xl shadow-md dark:border-slate-800 dark:shadow-black/30;
+}
+.blog-content code {
+    @apply dark:bg-slate-800 dark:text-slate-200;
+}
+.blog-content table {
+    @apply block overflow-x-auto text-sm;
+}
+.blog-content th {
+    @apply dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200;
+}
+.blog-content td {
+    @apply dark:border-slate-700 dark:text-slate-300;
+}
+.dark mark {
+    @apply bg-yellow-400/30 text-inherit;
+}
+.blog-edge-arrow {
+    @apply pointer-events-none opacity-0 transition-all duration-300;
+}
+.blog-edge-arrow[data-edge="prev"] { transform: translate(-1rem, -50%); }
+.blog-edge-arrow[data-edge="next"] { transform: translate(1rem, -50%); }
+.blog-edge-arrow.is-visible,
+.blog-edge-arrow:focus-visible {
+    @apply pointer-events-auto opacity-100;
+    transform: translate(0, -50%);
+}
+.blog-toc a.is-active {
+    @apply border-primary font-medium text-primary dark:text-blue-400;
+}
+
 /* --- Pricing Toggle --- */
 .toggle-checkbox:checked {
     right: 0;
