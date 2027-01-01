@@ -105,10 +105,11 @@ return [
         }
     },
 
-    'у теках мов лише скріни з реєстру, з тією самою назвою' => function () use ($root) {
+    'у теках мов лише скріни з реєстру (і їхні темні версії), з тією самою назвою' => function () use ($root) {
         $ids = ScreenRegistry::load()->ids();
         foreach (glob($root . '/assets/img/screens/*/*') as $file) {
-            $id = basename($file, '.webp');
+            // Темна версія скріна ({id}.dark.webp, app/Theme/DarkImage) — того ж скріна з реєстру
+            $id = basename($file, (App\Theme\DarkImage::isDark($file) ? App\Theme\DarkImage::SUFFIX : '') . '.webp');
             check(str_ends_with($file, '.webp') && in_array($id, $ids, true), 'зайвий файл ' . substr($file, strlen($root)));
         }
     },
@@ -161,13 +162,29 @@ return [
         Locale::useConfig(null);
     },
 
+    'темна версія скріна: тієї ж мови, що й світла; немає — null (світла в обох темах)' => function () use ($config, $root) {
+        Locale::useConfig($config());
+        $registry = ScreenRegistry::load($root . '/tests/fixtures/screens/screens.json', $root . '/tests/fixtures/screens');
+
+        same('/assets/img/screens/uk/both.dark.webp', $registry->image('both', 'uk')['dark']['path']);
+        check(str_starts_with($registry->image('both', 'uk')['dark']['src'], '/assets/img/screens/uk/both.dark.webp?v='), 'версія в src');
+        same([4, 2], [$registry->image('both', 'uk')['dark']['width'], $registry->image('both', 'uk')['dark']['height']]);
+        same(null, $registry->image('both', 'en')['dark'], 'є англійська світла, темної немає — англійська світла, не українська темна');
+        same('/assets/img/screens/uk/only-uk.dark.webp', $registry->image('only-uk', 'en')['dark']['path'], 'англійською не знято — українська темна');
+        same(['uk', 'en'], $registry->locales('both'), 'темні файли не рахуються окремою мовою');
+
+        same('/a/b.dark.webp', App\Theme\DarkImage::path('/a/b.webp'));
+        check(App\Theme\DarkImage::isDark('/a/b.dark.webp') && !App\Theme\DarkImage::isDark('/a/b.webp'), 'isDark');
+
+        Locale::useConfig(null);
+    },
+
     'мапа сайту: скріни сторінки кожною мовою — файл, який вона показує' => function () use ($config, $root) {
         Locale::useConfig($config());
         ScreenRegistry::use(ScreenRegistry::load($root . '/tests/fixtures/screens/screens.json', $root . '/tests/fixtures/screens'));
         $_ENV['APP_URL'] = 'https://g24.com.ua';
 
-        $controller = (new ReflectionClass(App\Controllers\SitemapController::class))->newInstanceWithoutConstructor();
-        $xml = (fn () => $this->buildXml())->call($controller);
+        $xml = (new App\Seo\SitemapBuilder(new App\Seo\ContentDates(sys_get_temp_dir() . '/sitemap-test-dates.json', '/dev/null')))->build();
 
         $block = function (string $loc) use ($xml): string {
             preg_match('#<url>\s*<loc>' . preg_quote($loc, '#') . '</loc>.*?</url>#s', $xml, $m);

@@ -6,6 +6,7 @@ module.exports = {
     "./views/**/*.blade.php",
     "./app/Services/MarkdownService.php", // Там є HTML для скріншотів
     "./app/Controllers/**/*.php", // Іконки розділів «Можливостей» (FeaturesController::ICONS)
+    "./app/Blog/**/*.php", // Кольори рубрик блогу (BlogCategory::style)
     "./content/**/*.md" // Якщо в маркдауні є класи
   ],
   theme: {

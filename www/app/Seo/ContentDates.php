@@ -17,8 +17,10 @@ final class ContentDates
     private ?array $seed = null;
     private bool $dirty = false;
 
-    public function __construct(private ?string $file = null, private ?string $seedFile = null)
+    /** @param ?string $today «сьогодні» (Y-m-d) — для тестів */
+    public function __construct(private ?string $file = null, private ?string $seedFile = null, private ?string $today = null)
     {
+        $this->today ??= date('Y-m-d');
         $root = dirname(__DIR__, 2);
         $this->file ??= $root . '/storage/seo/content-dates.json';
         $this->seedFile ??= $root . '/content/seo-dates-seed.json';
@@ -34,23 +36,25 @@ final class ContentDates
             return $known['date'];
         }
         $this->seed ??= self::read($this->seedFile);
-        $date = $known === null && !empty($this->seed[$key]) ? $this->seed[$key] : date('Y-m-d');
+        $date = $known === null && !empty($this->seed[$key]) ? $this->seed[$key] : $this->today;
         $this->dates[$key] = ['hash' => $hash, 'date' => $date];
         $this->dirty = true;
 
         return $date;
     }
 
-    /** Зберегти нові відбитки (після побудови карти сайту). */
-    public function save(): void
+    /** Зберегти нові відбитки (після побудови карти сайту, синхронізації). false — файл не записався. */
+    public function save(): bool
     {
         if (!$this->dirty) {
-            return;
+            return true;
         }
         @mkdir(dirname($this->file), 0775, true);
         ksort($this->dates);
-        @file_put_contents($this->file, json_encode($this->dates, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
-        $this->dirty = false;
+        $saved = AtomicFile::put($this->file, json_encode($this->dates, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+        $this->dirty = !$saved;
+
+        return $saved;
     }
 
     private static function read(string $file): array

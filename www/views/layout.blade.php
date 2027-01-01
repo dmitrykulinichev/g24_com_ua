@@ -54,6 +54,9 @@
     {{-- Закрита від пошуку сторінка: суперпарк → «SEO: закриті від пошуку» (app/Seo/NoindexList) або $meta['noindex'] --}}
     @if ($isErrorPage || !empty($meta['noindex']) || \App\Seo\NoindexList::has($_SERVER['REQUEST_URI'] ?? '/'))
     <meta name="robots" content="noindex, follow">
+    @else
+    {{-- Дозвіл показувати в Google велике прев'ю картинки (видача, Discover, Зображення) --}}
+    <meta name="robots" content="max-image-preview:large">
     @endif
     @unless ($isErrorPage)
     <link rel="canonical" href="{{ $canonicalUrl }}">

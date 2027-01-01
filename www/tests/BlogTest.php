@@ -139,8 +139,7 @@ return [
         $root = $setup();
         try {
             (new BlogSync($fetch))->run($feed());
-            $controller = (new ReflectionClass(App\Controllers\SitemapController::class))->newInstanceWithoutConstructor();
-            $xml = (fn () => $this->buildXml())->call($controller);
+            $xml = (new App\Seo\SitemapBuilder(new App\Seo\ContentDates(sys_get_temp_dir() . '/sitemap-test-dates.json', '/dev/null')))->build();
 
             preg_match('#<url>\s*<loc>https://g24.com.ua/en/blog/shift</loc>.*?</url>#s', $xml, $m);
             check(isset($m[0]), 'у мапі немає /en/blog/shift');
@@ -172,13 +171,33 @@ return [
             same([], BlogStore::localesOfPath('/blog/news'), 'порожня рубрика — жодною мовою');
             same(['uk', 'en'], BlogStore::localesOfPath('/blog/shift'), 'стаття лишається статтею');
 
-            $controller = (new ReflectionClass(App\Controllers\SitemapController::class))->newInstanceWithoutConstructor();
-            $xml = (fn () => $this->buildXml())->call($controller);
+            $xml = (new App\Seo\SitemapBuilder(new App\Seo\ContentDates(sys_get_temp_dir() . '/sitemap-test-dates.json', '/dev/null')))->build();
             check(str_contains($xml, '<loc>https://g24.com.ua/blog/guides</loc>'), 'рубрика в мапі');
             check(str_contains($xml, '<loc>https://g24.com.ua/en/blog/guides</loc>'), 'рубрика англійською в мапі');
             check(!str_contains($xml, '/blog/news</loc>'), 'порожньої рубрики в мапі немає');
         } finally {
             $teardown($root);
         }
+    },
+    'стаття: h1 — у заголовок сторінки, розділи h2 — у зміст з якорями' => function () {
+        $article = App\Blog\BlogArticle::outline('<h1>Зміна &amp; авто</h1><p>Вступ</p><h2>Ранок</h2><p>…</p><h2><em>Вечір</em></h2>', 'Запасний');
+        same('Зміна & авто', $article['title']);
+        check(!str_contains($article['html'], '<h1'), 'h1 прибрано з тексту');
+        same([['id' => 'section-1', 'title' => 'Ранок'], ['id' => 'section-2', 'title' => 'Вечір']], $article['toc']);
+        check(str_contains($article['html'], '<h2 id="section-2"><em>Вечір</em></h2>'), 'якір на розділі, розмітка заголовка лишилась');
+        same('Запасний', App\Blog\BlogArticle::outline('<p>Без заголовка</p>', 'Запасний')['title'], 'немає h1 — заголовок з meta');
+    },
+    'стаття: час читання — слова тексту без розмітки markdown, щонайменше хвилина' => function () {
+        same(1, App\Blog\BlogArticle::readingMinutes(''));
+        same(1, App\Blog\BlogArticle::readingMinutes("# Заголовок\n\n![скрін](/assets/a.webp) [посилання](https://g24.com.ua)"));
+        same(2, App\Blog\BlogArticle::readingMinutes(str_repeat('слово ', 201)));
+        same(1, App\Blog\BlogArticle::readingMinutes(str_repeat('слово ', 150) . str_repeat('![a](/x.png) ', 100)), 'картинки не рахуються');
+    },
+    'рубрики: у кожної свій вигляд, невідома — як рубрика за замовчуванням' => function () {
+        foreach ([...App\Blog\BlogCategory::ALL, App\Blog\BlogCategory::ALL_ITEM] as $category) {
+            $style = App\Blog\BlogCategory::style($category);
+            same(['icon', 'cover', 'dot', 'bar', 'badge'], array_keys($style), $category);
+        }
+        same(App\Blog\BlogCategory::style(App\Blog\BlogCategory::DEFAULT), App\Blog\BlogCategory::style('unknown'));
     },
 ];

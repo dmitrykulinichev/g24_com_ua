@@ -6,7 +6,7 @@
             <a href="{{ $link['href'] }}" data-edge="{{ $side }}" rel="{{ $side }}" aria-label="{{ $link['label'] }}"
                class="blog-edge-arrow group fixed top-1/2 z-40 hidden -translate-y-1/2 items-center gap-3 lg:flex {{ $side === 'prev' ? 'left-4 flex-row' : 'right-4 flex-row-reverse' }}">
                 <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow-xl ring-1 ring-slate-200 backdrop-blur dark:bg-slate-800/95 dark:text-white dark:ring-slate-700 transition group-hover:bg-primary group-hover:text-white group-hover:ring-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $side === 'prev' ? 'M15.75 19.5L8.25 12l7.5-7.5' : 'M8.25 4.5l7.5 7.5-7.5 7.5' }}" /></svg>
+                    @include('partials.icon', ['name' => $side === 'prev' ? 'chevron-left' : 'chevron-right', 'class' => 'h-6 w-6', 'stroke' => 2])
                 </span>
                 <span class="max-w-[14rem] rounded-xl bg-slate-900/90 px-3 py-2 text-sm font-medium leading-snug text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100">{{ $link['label'] }}</span>
             </a>

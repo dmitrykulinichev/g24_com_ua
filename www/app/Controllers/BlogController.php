@@ -2,6 +2,8 @@
 
 namespace App\Controllers;
 
+use App\Blog\BlogArticle;
+use App\Blog\BlogCategory;
 use App\Blog\BlogStore;
 use App\Services\MarkdownService;
 
@@ -12,17 +14,6 @@ use App\Services\MarkdownService;
 class BlogController
 {
     protected $blade;
-
-    /**
-     * Вигляд рубрик (App\Blog\BlogCategory) у списку й статті: іконка (partials/icon), мітка (badge), колір іконки
-     * у вкладці (dot) лінія активної вкладки (bar) і градієнт заглушки, коли в статті немає обкладинки (cover). Класи повністю тут — Tailwind сканує контролери. 'all' — «Усі».
-     */
-    public const CATEGORY_STYLES = [
-        'all' => ['icon' => 'squares', 'cover' => 'from-slate-700 to-slate-900', 'badge' => 'bg-slate-100 text-slate-700 ring-slate-600/20 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700', 'dot' => 'text-slate-500 dark:text-slate-400', 'bar' => 'bg-slate-900 dark:bg-white'],
-        'guides' => ['icon' => 'light-bulb', 'cover' => 'from-emerald-400 to-teal-600', 'badge' => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20', 'dot' => 'text-emerald-500', 'bar' => 'bg-emerald-500'],
-        'news' => ['icon' => 'newspaper', 'cover' => 'from-amber-400 to-orange-500', 'badge' => 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20', 'dot' => 'text-amber-500', 'bar' => 'bg-amber-500'],
-        'updates' => ['icon' => 'sparkles', 'cover' => 'from-blue-500 to-indigo-600', 'badge' => 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-400/20', 'dot' => 'text-blue-500', 'bar' => 'bg-primary'],
-    ];
 
     public function __construct()
     {
@@ -55,21 +46,20 @@ class BlogController
         $page = (int) ($_GET['page'] ?? 1);
         $page = max(1, min($page, $totalPages));
 
-        $pagedPosts = array_slice($posts, ($page - 1) * $perPage, $perPage);
         // Час читання на картках — з тексту статті цією мовою
-        foreach ($pagedPosts as &$pagedPost) {
-            $file = BlogStore::file($pagedPost['slug'], $locale);
-            $pagedPost['reading_minutes'] = $file ? self::readingMinutes(MarkdownService::parseFile($file)['content'] ?? '') : 1;
-        }
-        unset($pagedPost);
+        $pagedPosts = array_map(function (array $post) use ($locale) {
+            $file = BlogStore::file($post['slug'], $locale);
+            $post['reading_minutes'] = BlogArticle::readingMinutes($file ? MarkdownService::parseFile($file)['content'] ?? '' : '');
+            return $post;
+        }, array_slice($posts, ($page - 1) * $perPage, $perPage));
 
-        // Перемикач рубрик — лише ті, де цією мовою є статті
-        $categories = array_values(array_filter(\App\Blog\BlogCategory::ALL, fn ($c) => BlogStore::postsIn($locale, $c) !== []));
-        // Скільки статей у кожній рубриці (і всього) — числа на плитках рубрик
-        $categoryCounts = ['all' => count(BlogStore::posts($locale))];
-        foreach ($categories as $c) {
-            $categoryCounts[$c] = count(BlogStore::postsIn($locale, $c));
-        }
+        // Вкладки рубрик — лише ті, де цією мовою є статті, з кількістю; «Усі» — усі статті мови
+        $categoryCounts = array_filter(array_combine(
+            BlogCategory::ALL,
+            array_map(fn ($c) => count(BlogStore::postsIn($locale, $c)), BlogCategory::ALL)
+        ));
+        $categories = array_keys($categoryCounts);
+        $categoryCounts[BlogCategory::ALL_ITEM] = count(BlogStore::posts($locale));
 
         echo $this->blade->make('blog.index', [
             'meta' => $category
@@ -78,7 +68,6 @@ class BlogController
             'category' => $category,
             'categories' => $categories,
             'categoryCounts' => $categoryCounts,
-            'categoryStyles' => self::CATEGORY_STYLES,
             'basePath' => $path,
             'posts' => $pagedPosts,
             'currentPage' => $page,
@@ -103,10 +92,10 @@ class BlogController
             return;
         }
 
-        $data['meta']['updated'] = filemtime($path);
-
         // Анонс і обкладинка з menu.json — написані окремо, краще для SEO й прев'ю
         $item = BlogStore::post($slug, $locale);
+        // dateModified — справжня зміна цієї мови (BlogDates), а не час файлу: синхронізація перезаписує всі файли
+        $data['meta']['updated'] = strtotime($item['updated'] ?? $item['date']);
         if (!empty($item['preview'])) {
             $data['meta']['description'] = $item['preview'];
         }
@@ -120,22 +109,8 @@ class BlogController
         // Картинки тексту: розміри, пріоритет першої, webp якщо є (app/Blog/BlogImages)
         $htmlContent = \App\Blog\BlogImages::enhance($htmlContent);
 
-        // Заголовок статті (перший h1 тексту) — у шапку сторінки, а не в потік тексту
-        $title = $data['meta']['title'] ?? '';
-        $htmlContent = preg_replace_callback('/<h1\b[^>]*>(.*?)<\/h1>/is', function (array $m) use (&$title) {
-            $title = html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-            return '';
-        }, $htmlContent, 1);
-
-        // Зміст статті: якорі на розділи (h2), список — у бічну колонку
-        $toc = [];
-        $htmlContent = preg_replace_callback('/<h2>(.*?)<\/h2>/is', function (array $m) use (&$toc) {
-            $id = 'section-' . (count($toc) + 1);
-            $toc[] = ['id' => $id, 'title' => html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8')];
-            return '<h2 id="' . $id . '">' . $m[1] . '</h2>';
-        }, $htmlContent);
-
-        $readingMinutes = self::readingMinutes($data['content']);
+        // Заголовок (h1) — у шапку сторінки, розділи (h2) — у зміст збоку (app/Blog/BlogArticle)
+        $article = BlogArticle::outline($htmlContent, $data['meta']['title'] ?? '');
 
         // Навігація — серед статей тієї ж мови
         $posts = $this->getList($locale);
@@ -163,26 +138,16 @@ class BlogController
 
         echo $this->blade->make('blog.post', [
             'slug' => $slug,
-            'content' => $htmlContent,
-            'title' => $title,
-            'toc' => $toc,
-            'readingMinutes' => $readingMinutes,
-            'category' => \App\Blog\BlogCategory::of($item ?? []),
-            'categoryStyles' => self::CATEGORY_STYLES,
-            'image' => $item['image'] ?? null,
+            'content' => $article['html'],
+            'title' => $article['title'],
+            'toc' => $article['toc'],
+            'cover' => BlogArticle::cover($item['image'] ?? null, $htmlContent),
+            'readingMinutes' => BlogArticle::readingMinutes($data['content']),
+            'category' => BlogCategory::of($item ?? []),
             'meta' => $data['meta'],
             'newer' => $newer,
             'older' => $older,
             'related' => $related,
         ])->render();
-    }
-
-    /** Час читання, хв: ~200 слів за хвилину; розмітку markdown (посилання, картинки) не рахуємо. */
-    private static function readingMinutes(string $markdown): int
-    {
-        $text = preg_replace(['/!\[[^\]]*\]\([^)]*\)/u', '/\]\([^)]*\)/u', '/[#*_>`|\[\]-]+/u'], ' ', $markdown);
-        $words = preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY);
-
-        return max(1, (int) ceil(count($words) / 200));
     }
 }

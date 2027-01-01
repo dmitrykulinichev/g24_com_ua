@@ -162,53 +162,15 @@ mark {
     margin-right: 1rem;
 }
 
-/* --- Blog Card Image --- */
-.post-image {
-    display: block;
-    width: 280px;
-    flex-shrink: 0;
-    border-right: 1px solid #e5e7eb;
-    border-bottom: none;
-    background-color: #f3f4f6;
-    position: relative;
-}
-.post-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform 0.5s ease;
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-.post-card:hover .post-image img {
-    transform: scale(1.05);
-}
-
-@media (max-width: 768px) {
-    .post-card {
-        flex-direction: column;
-    }
-    .post-image {
-        width: 100%;
-        height: 200px;
-        border-right: none;
-        border-bottom: 1px solid #e5e7eb;
-    }
-    .post-image img {
-        position: static;
-        height: 100%;
-    }
-}
-
-/* --- Блог: перемикач «плитка / список» (views/blog/index.blade.php, blog/card.blade.php) --- */
+/* --- Блог: список статей (views/blog/index, blog/card) ---
+   Картки мають три режими: плитка (типово), «список» (перемикач, sm+) і стрічка на телефоні. Гачки — класи blog-card-*. */
 .blog-view-btn.is-active {
     @apply bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white;
 }
+
+/* «Список» (sm+): усі картки, включно з мозаїкою, — рядки «картинка ліворуч, текст праворуч» */
 @media (min-width: 640px) {
-    .blog-posts[data-view="list"] .blog-bento,
-    .blog-posts[data-view="list"] .blog-grid {
+    .blog-posts[data-view="list"] :is(.blog-bento, .blog-grid) {
         @apply grid-cols-1 grid-rows-none gap-4;
     }
     .blog-posts[data-view="list"] .blog-grid {
@@ -221,25 +183,21 @@ mark {
         @apply flex-row;
     }
     .blog-posts[data-view="list"] .blog-card-image {
-        @apply aspect-[16/10] w-56 flex-none min-h-0 self-start m-4 mr-0 rounded-xl lg:w-72;
+        @apply m-4 mr-0 aspect-[16/10] min-h-0 w-56 flex-none self-start rounded-xl lg:w-72;
     }
     .blog-posts[data-view="list"] .blog-card-body {
-        @apply justify-center py-5 lg:px-8;
+        @apply flex-1 justify-center p-6 lg:px-8;
     }
-    .blog-posts[data-view="list"] .blog-card-body {
-        @apply flex-1 sm:p-6;
-    }
-    .blog-posts[data-view="list"] .blog-card-body h2 {
+    .blog-posts[data-view="list"] .blog-card-title {
         @apply text-xl leading-snug;
     }
-    .blog-posts[data-view="list"] .blog-card-body p {
-        @apply line-clamp-2 text-sm sm:text-sm;
+    .blog-posts[data-view="list"] .blog-card-preview {
+        @apply line-clamp-2 text-sm;
     }
 }
 
-/* Телефон: без «карток» і «списку» — стрічка. Рамки й фони карток прибрано; головна — картинка на всю ширину й текст
-   під нею, решта — рядки «мініатюра + заголовок» з тонкою лінією між ними. Вкладки рубрик гортаються вбік — затухання
-   справа підказує, що там є ще */
+/* Телефон: стрічка без рамок і фонів — головна стаття великою, решта рядками «мініатюра + заголовок» з лінією між
+   ними; вкладки рубрик гортаються вбік, затухання справа підказує, що там є ще */
 @media (max-width: 639px) {
     .blog-card {
         @apply rounded-none border-0 bg-transparent shadow-none hover:shadow-none dark:bg-transparent;
@@ -259,20 +217,19 @@ mark {
     .blog-card:not(.blog-card-featured) .blog-card-body {
         @apply min-w-0 flex-1 p-0 pl-4;
     }
-    .blog-card:not(.blog-card-featured) .blog-card-body > div:first-child {
+    .blog-card:not(.blog-card-featured) .blog-card-meta {
         @apply mb-1 text-xs;
     }
-    .blog-card:not(.blog-card-featured) .blog-card-body > div:first-child > a {
+    .blog-card:not(.blog-card-featured) .blog-badge {
         @apply bg-transparent px-0 ring-0 dark:bg-transparent;
     }
-    .blog-card:not(.blog-card-featured) .blog-card-body h2 {
+    .blog-card:not(.blog-card-featured) .blog-card-title {
         @apply text-base leading-snug;
     }
-    .blog-card:not(.blog-card-featured) .blog-card-body p {
+    .blog-card:not(.blog-card-featured) .blog-card-preview {
         @apply hidden;
     }
-    .blog-bento,
-    .blog-grid {
+    :is(.blog-bento, .blog-grid) {
         @apply gap-0;
     }
     .blog-grid {
@@ -852,41 +809,51 @@ button:disabled {
    Сторінки без власних dark:-класів (головна, можливості, тарифи, контакти…) темніють тут, в одному місці:
    світлі фони → темні, темний текст → світлий, рамки → темніші. Блоки, які вже темні (bg-slate-900 тощо), кольорові
    мітки й кнопки не змінюються. Елемент, який має лишитися як у світлій темі, — клас .theme-keep (з усім усередині). */
-.dark .theme-auto :is(.bg-white):not(.theme-keep *, .theme-keep) { @apply bg-slate-900; }
-.dark .theme-auto :is(.bg-slate-50):not(.theme-keep *, .theme-keep) { @apply bg-slate-950; }
-.dark .theme-auto :is(.bg-slate-100):not(.theme-keep *, .theme-keep) { @apply bg-slate-800; }
-.dark .theme-auto :is(.bg-blue-50, .bg-blue-50\/70, .bg-blue-50\/50):not(.theme-keep *, .theme-keep) { @apply bg-blue-500/10; }
-.dark .theme-auto :is(.bg-slate-50\/50):not(.theme-keep *, .theme-keep) { @apply bg-slate-800/40; }
-.dark .theme-auto :is(.bg-green-50, .bg-green-100):not(.theme-keep *, .theme-keep) { @apply bg-green-500/10; }
-.dark .theme-auto :is(.bg-red-50):not(.theme-keep *, .theme-keep) { @apply bg-red-500/10; }
-.dark .theme-auto :is(.bg-yellow-50):not(.theme-keep *, .theme-keep) { @apply bg-yellow-500/10; }
-.dark .theme-auto :is(.bg-yellow-100):not(.theme-keep *, .theme-keep) { @apply bg-yellow-500/20; }
-.dark .theme-auto :is(.border-yellow-100):not(.theme-keep *, .theme-keep) { @apply border-yellow-500/20; }
-.dark .theme-auto :is(.text-yellow-900):not(.theme-keep *, .theme-keep) { @apply text-yellow-200; }
-.dark .theme-auto :is(.text-yellow-800):not(.theme-keep *, .theme-keep) { @apply text-yellow-100/80; }
-.dark .theme-auto :is(.hover\:bg-slate-50, .hover\:bg-slate-100):hover:not(.theme-keep *, .theme-keep) { @apply bg-slate-800; }
-.dark .theme-auto :is(.hover\:bg-blue-50):hover:not(.theme-keep *, .theme-keep) { @apply bg-blue-500/10; }
+.dark .theme-auto .bg-white:not(.theme-keep, .theme-keep *) { @apply bg-slate-900; }
+.dark .theme-auto .bg-slate-50:not(.theme-keep, .theme-keep *) { @apply bg-slate-950; }
+.dark .theme-auto .bg-slate-100:not(.theme-keep, .theme-keep *) { @apply bg-slate-800; }
+.dark .theme-auto :is(.bg-blue-50, .bg-blue-50\/70, .bg-blue-50\/50):not(.theme-keep, .theme-keep *) { @apply bg-blue-500/10; }
+.dark .theme-auto .bg-slate-50\/50:not(.theme-keep, .theme-keep *) { @apply bg-slate-800/40; }
+.dark .theme-auto :is(.bg-green-50, .bg-green-100):not(.theme-keep, .theme-keep *) { @apply bg-green-500/10; }
+.dark .theme-auto .bg-red-50:not(.theme-keep, .theme-keep *) { @apply bg-red-500/10; }
+.dark .theme-auto .bg-yellow-50:not(.theme-keep, .theme-keep *) { @apply bg-yellow-500/10; }
+.dark .theme-auto .bg-yellow-100:not(.theme-keep, .theme-keep *) { @apply bg-yellow-500/20; }
+.dark .theme-auto .border-yellow-100:not(.theme-keep, .theme-keep *) { @apply border-yellow-500/20; }
+.dark .theme-auto .text-yellow-900:not(.theme-keep, .theme-keep *) { @apply text-yellow-200; }
+.dark .theme-auto .text-yellow-800:not(.theme-keep, .theme-keep *) { @apply text-yellow-100/80; }
+.dark .theme-auto :is(.hover\:bg-slate-50, .hover\:bg-slate-100):hover:not(.theme-keep, .theme-keep *) { @apply bg-slate-800; }
+.dark .theme-auto .hover\:bg-blue-50:hover:not(.theme-keep, .theme-keep *) { @apply bg-blue-500/10; }
 
 /* Темний текст на яскравій кнопці чи мітці (жовта, зелена) лишається темним */
-.dark .theme-auto :is(.text-slate-900, .text-slate-800, .text-gray-900):not(.theme-keep *, .theme-keep, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-green-4"], [class*="bg-green-5"]) { @apply text-white; }
-.dark .theme-auto :is(.text-slate-700, .text-slate-600, .text-gray-700, .text-gray-600):not(.theme-keep *, .theme-keep) { @apply text-slate-300; }
-.dark .theme-auto :is(.text-slate-500, .text-gray-500):not(.theme-keep *, .theme-keep) { @apply text-slate-400; }
-.dark .theme-auto :is(.text-blue-600, .text-blue-700, .text-primary):not(.theme-keep *, .theme-keep) { @apply text-blue-400; }
-.dark .theme-auto :is(.text-green-800, .text-green-700):not(.theme-keep *, .theme-keep) { @apply text-green-300; }
+.dark .theme-auto :is(.text-slate-900, .text-slate-800, .text-gray-900):not(.theme-keep, .theme-keep *, [class*="bg-yellow"], [class*="bg-amber"], [class*="bg-green-4"], [class*="bg-green-5"]) { @apply text-white; }
+.dark .theme-auto :is(.text-slate-700, .text-slate-600, .text-gray-700, .text-gray-600):not(.theme-keep, .theme-keep *) { @apply text-slate-300; }
+.dark .theme-auto :is(.text-slate-500, .text-gray-500):not(.theme-keep, .theme-keep *) { @apply text-slate-400; }
+.dark .theme-auto :is(.text-blue-600, .text-blue-700, .text-primary):not(.theme-keep, .theme-keep *) { @apply text-blue-400; }
+.dark .theme-auto :is(.text-green-800, .text-green-700):not(.theme-keep, .theme-keep *) { @apply text-green-300; }
 
-.dark .theme-auto :is(.border-slate-100, .border-slate-200, .border-gray-100, .border-gray-200):not(.theme-keep *, .theme-keep) { @apply border-slate-800; }
-.dark .theme-auto :is(.border-slate-300, .border-gray-300):not(.theme-keep *, .theme-keep) { @apply border-slate-700; }
+.dark .theme-auto :is(.border-slate-100, .border-slate-200, .border-gray-100, .border-gray-200):not(.theme-keep, .theme-keep *) { @apply border-slate-800; }
+.dark .theme-auto :is(.border-slate-300, .border-gray-300):not(.theme-keep, .theme-keep *) { @apply border-slate-700; }
 .dark .theme-auto :is(.divide-slate-100, .divide-slate-200) > :not(:first-child) { @apply border-slate-800; }
-.dark .theme-auto :is(.ring-slate-100, .ring-slate-200, .ring-blue-100):not(.theme-keep *, .theme-keep) { @apply ring-slate-800; }
-.dark .theme-auto :is(.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl):not(.theme-keep *, .theme-keep) { --tw-shadow-color: rgb(0 0 0 / 0.4); --tw-shadow: var(--tw-shadow-colored); }
+.dark .theme-auto :is(.ring-slate-100, .ring-slate-200, .ring-blue-100):not(.theme-keep, .theme-keep *) { @apply ring-slate-800; }
+.dark .theme-auto :is(.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl):not(.theme-keep, .theme-keep *) { --tw-shadow-color: rgb(0 0 0 / 0.4); --tw-shadow: var(--tw-shadow-colored); }
 
-/* Поля форм на сторінках (контакти) */
+/* Поля форм на сторінках (контакти); форма заявки — свої .dark-правила в partials/modal-form */
 .dark .theme-auto :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not(.theme-keep *) {
     @apply bg-slate-900 text-white border-slate-700 placeholder:text-slate-500;
 }
-/* Скріни кабінету й застосунку — трохи приглушуємо білий, щоб не «світили» в темряві */
-.dark .theme-auto img:not(.theme-keep *) { filter: brightness(0.92); }
+/* Картинки (скріни кабінету й застосунку) трохи приглушені, щоб білі екрани не «світили» в темряві; темні версії —
+   ні, вони вже темні */
+.dark .theme-auto img:not(.theme-keep *, .theme-img-dark) { filter: brightness(0.92); }
+/* Текстові сторінки (privacy, terms, offer) — markdown у .content */
 .dark .theme-auto .content :is(h1, h2, h3) { @apply text-white border-slate-800; }
 .dark .theme-auto .content :is(p, li, td) { @apply text-slate-300; }
 .dark .theme-auto .content th { @apply bg-slate-800 text-slate-200 border-slate-700; }
 .dark .theme-auto .content td { @apply border-slate-700; }
+
+/* --- Картинки з темною версією (views/partials/screen, app/Theme/DarkImage) ---
+   Дві <img> поруч: світла видна в світлій темі, темна — у темній; власний display кожної — з її класів.
+   Прихована з loading="lazy" браузер не вантажить. На сторінках без теми (.dark не ставиться) — завжди світла. */
+html:not(.dark) .theme-img-dark,
+.dark .theme-img-light {
+    display: none !important;
+}

@@ -26,11 +26,11 @@
                 @if(count($categories) > 1)
                     <!-- Рубрики (App\Blog\BlogCategory) вкладками: іконка кольору рубрики, назва, кількість; поточна — лінія знизу -->
                     <nav class="blog-tabs -mx-4 flex min-w-0 gap-1 overflow-x-auto px-4 sm:mx-0 sm:gap-2 sm:px-0 [scrollbar-width:none]" aria-label="{{ t('blog.index.categories') }}">
-                        @foreach(array_merge(['all'], $categories) as $c)
+                        @foreach([\App\Blog\BlogCategory::ALL_ITEM, ...$categories] as $c)
                             @php
-                                $isAll = $c === 'all';
+                                $isAll = $c === \App\Blog\BlogCategory::ALL_ITEM;
                                 $isActive = $isAll ? $category === null : $category === $c;
-                                $style = $categoryStyles[$c];
+                                $style = \App\Blog\BlogCategory::style($c);
                             @endphp
                             <a href="{{ lurl($isAll ? '/blog' : '/blog/' . $c) }}" @if($isActive) aria-current="page" @endif
                                class="group relative flex shrink-0 items-center gap-2 whitespace-nowrap px-3 pb-4 pt-1 text-sm font-medium transition-colors {{ $isActive ? 'text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white' }}">
@@ -51,7 +51,7 @@
                         @include('partials.icon', ['name' => 'squares', 'class' => 'h-4 w-4'])
                     </button>
                     <button type="button" data-blog-view="list" title="{{ t('blog.index.view_list') }}" aria-label="{{ t('blog.index.view_list') }}" class="blog-view-btn rounded-md p-1.5 text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                        @include('partials.icon', ['name' => 'list-bullet', 'class' => 'h-4 w-4', 'stroke' => 1.8])
                     </button>
                 </div>
             </div>

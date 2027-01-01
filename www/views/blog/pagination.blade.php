@@ -13,12 +13,12 @@
         <div class="inline-flex items-center gap-1 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
             @if($currentPage > 1)
                 <a href="{{ $pageUrl($currentPage - 1) }}" rel="prev" class="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                    @include('partials.icon', ['name' => 'chevron-left', 'class' => 'h-4 w-4', 'stroke' => 2])
                     <span class="hidden sm:inline">{{ t('blog.index.newer') }}</span>
                 </a>
             @else
                 <span class="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-slate-300 dark:text-slate-600" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                    @include('partials.icon', ['name' => 'chevron-left', 'class' => 'h-4 w-4', 'stroke' => 2])
                     <span class="hidden sm:inline">{{ t('blog.index.newer') }}</span>
                 </span>
             @endif
@@ -37,12 +37,12 @@
             @if($currentPage < $totalPages)
                 <a href="{{ $pageUrl($currentPage + 1) }}" rel="next" class="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
                     <span class="hidden sm:inline">{{ t('blog.index.older') }}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                    @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4', 'stroke' => 2])
                 </a>
             @else
                 <span class="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-slate-300 dark:text-slate-600" aria-hidden="true">
                     <span class="hidden sm:inline">{{ t('blog.index.older') }}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                    @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4', 'stroke' => 2])
                 </span>
             @endif
         </div>

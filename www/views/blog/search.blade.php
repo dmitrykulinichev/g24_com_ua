@@ -5,7 +5,7 @@
 <div x-data="blogSearch()" @keydown.window="onKey($event)" class="w-full sm:w-72">
     <button type="button" @click="show()"
             class="flex w-full items-center gap-3 rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-500 shadow-sm ring-1 ring-slate-200 transition hover:ring-slate-300 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-800 dark:hover:ring-slate-700">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+        @include('partials.icon', ['name' => 'magnifying-glass', 'class' => 'h-4 w-4 shrink-0', 'stroke' => 2])
         <span class="flex-1 text-left">{{ t('blog.search.placeholder') }}</span>
         <kbd class="hidden rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans text-xs text-slate-500 sm:inline dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400" x-text="isMac ? '⌘K' : 'Ctrl K'">⌘K</kbd>
     </button>
@@ -16,7 +16,7 @@
             <div x-show="open" x-transition.scale.95.origin.top
                  class="relative w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
                 <div class="flex items-center gap-3 border-b border-slate-100 px-4 dark:border-slate-800">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5 shrink-0 text-slate-400"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                    @include('partials.icon', ['name' => 'magnifying-glass', 'class' => 'h-5 w-5 shrink-0 text-slate-400', 'stroke' => 2])
                     <input x-ref="input" x-model="query" @input.debounce.250ms="search()" type="search" autocomplete="off"
                            placeholder="{{ t('blog.search.placeholder') }}"
                            class="h-14 flex-1 border-0 bg-transparent text-base [&::-webkit-search-cancel-button]:hidden text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0 dark:text-white">

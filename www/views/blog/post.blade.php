@@ -4,9 +4,6 @@
 @section('theme-manual', '1')
 
 @section('content')
-    @php
-        $categoryBadge = $categoryStyles[$category]['badge'];
-    @endphp
 
     <!-- Сторінка статті: ліворуч шапка (шлях, рубрика, заголовок, анонс, дата, час читання) і текст,
          праворуч від самого верху — зміст і заклик (бічна колонка липка) -->
@@ -23,44 +20,45 @@
                         <a href="{{ lurl('/blog/' . $category) }}" class="hover:text-primary dark:hover:text-blue-400">{{ t("blog.categories.{$category}.name") }}</a>
                     </nav>
                     <div class="max-w-4xl">
-                        <a href="{{ lurl('/blog/' . $category) }}" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset {{ $categoryBadge }}">@include('partials.icon', ['name' => $categoryStyles[$category]['icon'], 'class' => 'h-4 w-4']){{ t("blog.categories.{$category}.name") }}</a>
+                        @include('blog.category-badge', ['category' => $category, 'size' => 'md'])
                         <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">{{ $title }}</h1>
                         @if(!empty($meta['description']))
                             <p class="mt-5 text-lg leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400">{{ $meta['description'] }}</p>
                         @endif
                         <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
                             <span class="inline-flex items-center gap-1.5">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+                                @include('partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4', 'stroke' => 1.8])
                                 <time datetime="{{ date('Y-m-d', $meta['date']) }}">{{ date('d.m.Y', $meta['date']) }}</time>
                             </span>
                             <span class="inline-flex items-center gap-1.5">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                @include('partials.icon', ['name' => 'clock', 'class' => 'h-4 w-4', 'stroke' => 1.8])
                                 {{ t('blog.post.reading_time', ['min' => $readingMinutes]) }}
                             </span>
                         </div>
                     </div>
                 </header>
+                {{-- Обкладинка — лише коли в тексті немає своїх картинок: зазвичай вона й є першим скріном статті --}}
+                @if($cover)
+                    <img src="{{ $cover['src'] }}" alt="{{ $title }}" fetchpriority="high" decoding="async"
+                         @if($cover['width']) width="{{ $cover['width'] }}" height="{{ $cover['height'] }}" @endif
+                         class="mb-10 h-auto w-full max-w-3xl rounded-2xl">
+                @endif
                 <article class="content blog-content max-w-3xl" id="blogContent">
                     {!! $content !!}
                 </article>
 
-                <!-- Попередня й наступна статті -->
+                <!-- Попередня й наступна статті: ліворуч новіша, праворуч старіша (як стрілки з краю екрана) -->
                 @if($older || $newer)
                     <nav class="mt-12 grid max-w-3xl gap-4 sm:grid-cols-2" aria-label="{{ t('blog.index.pagination') }}">
-                        @if($newer)
-                            <a href="{{ lurl("/blog/{$newer['slug']}") }}" class="group rounded-2xl border border-slate-200 p-5 transition hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-400/40">
-                                <span class="text-sm text-slate-500 dark:text-slate-400">&larr; {{ t('blog.index.newer') }}</span>
-                                <span class="mt-1 block font-semibold leading-snug text-slate-900 group-hover:text-primary dark:text-white dark:group-hover:text-blue-400">{{ $newer['title'] }}</span>
-                            </a>
-                        @else
-                            <span class="hidden sm:block"></span>
-                        @endif
-                        @if($older)
-                            <a href="{{ lurl("/blog/{$older['slug']}") }}" class="group rounded-2xl border border-slate-200 p-5 text-right transition hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-400/40">
-                                <span class="text-sm text-slate-500 dark:text-slate-400">{{ t('blog.index.older') }} &rarr;</span>
-                                <span class="mt-1 block font-semibold leading-snug text-slate-900 group-hover:text-primary dark:text-white dark:group-hover:text-blue-400">{{ $older['title'] }}</span>
-                            </a>
-                        @endif
+                        @foreach(['newer' => $newer, 'older' => $older] as $side => $sibling)
+                            @if($sibling)
+                                <a href="{{ lurl("/blog/{$sibling['slug']}") }}" rel="{{ $side === 'newer' ? 'prev' : 'next' }}"
+                                   class="group rounded-2xl border border-slate-200 p-5 transition hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-400/40 {{ $side === 'older' ? 'text-right sm:col-start-2' : '' }}">
+                                    <span class="text-sm text-slate-500 dark:text-slate-400">{!! $side === 'newer' ? '&larr; ' . e(t('blog.index.newer')) : e(t('blog.index.older')) . ' &rarr;' !!}</span>
+                                    <span class="mt-1 block font-semibold leading-snug text-slate-900 group-hover:text-primary dark:text-white dark:group-hover:text-blue-400">{{ $sibling['title'] }}</span>
+                                </a>
+                            @endif
+                        @endforeach
                     </nav>
                 @endif
 

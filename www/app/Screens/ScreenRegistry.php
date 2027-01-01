@@ -7,6 +7,8 @@ use App\I18n\Locale;
 /**
  * Скріни лендінгу (content/screens.json): файл мовою сторінки, а якщо його ще не знято — українська.
  * Файли — assets/img/screens/{мова}/{id}.webp; alt — lang/*.php, ключ screens.{id}.
+ * Темна версія для темної теми (необов'язкова) — {id}.dark.webp поруч (app/Theme/DarkImage). Мова важливіша за тему:
+ * темна береться тієї ж мови, що й світла, яку побачить сторінка; немає — світла в обох темах.
  */
 final class ScreenRegistry
 {
@@ -76,7 +78,7 @@ final class ScreenRegistry
 
     /**
      * Що підставити в <img>: src з версією (той самий файл перезнято — браузер і CDN беруть новий),
-     * розміри з самого файлу, мова файлу.
+     * розміри з самого файлу, мова файлу; dark — темна версія тієї ж мови або null.
      */
     public function image(string $id, ?string $locale = null): array
     {
@@ -92,6 +94,7 @@ final class ScreenRegistry
             'width' => $width,
             'height' => $height,
             'locale' => $fileLocale,
+            'dark' => \App\Theme\DarkImage::find($path, $this->root),
         ];
     }
 

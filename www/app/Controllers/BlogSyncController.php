@@ -118,7 +118,10 @@ class BlogSyncController
             return;
         }
 
-        echo json_encode(['success' => true] + $report);
+        // Карта сайту — одразу: нова стаття, переклад, правка чи знята адреса не чекають нічного крону
+        $sitemap = $this->rebuildSitemap();
+
+        echo json_encode(['success' => true] + $report + ['sitemap_urls' => $sitemap]);
 
         // Клієнт (крон чи кнопка "Синхронізувати" в адмінці) не чекає ще й на Telegram (до 5с)
         if (function_exists('fastcgi_finish_request')) {
@@ -136,7 +139,24 @@ class BlogSyncController
         if ($report['write_errors'] > 0) {
             $summary .= "\nПомилок запису статей: {$report['write_errors']}";
         }
+        if ($sitemap === null) {
+            $summary .= "\n🟡 Карту сайту не оновлено — лишилась попередня, оновиться вночі";
+        }
         $this->telegram->sendMessage($summary);
+    }
+
+    /** Збій карти не псує синхронізацію статей. @return ?int адрес у sitemap.xml; null — не записалась */
+    private function rebuildSitemap(): ?int
+    {
+        try {
+            $result = (new \App\Seo\SitemapFiles())->write();
+
+            return $result['written'] ? $result['urls']['main'] : null;
+        } catch (\Throwable $e) {
+            error_log('sitemap: ' . $e->getMessage());
+
+            return null;
+        }
     }
 
     /**

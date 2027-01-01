@@ -3,6 +3,7 @@
 namespace App\Blog;
 
 use App\I18n\Locale;
+use App\Theme\DarkImage;
 
 /**
  * Запис фіду статей суперпарку у файловий кеш блогу (BlogStore) — кожною мовою окремо.
@@ -23,7 +24,7 @@ final class BlogSync
     private array $report = ['synced' => [], 'write_errors' => 0, 'deleted' => 0, 'images_downloaded' => 0, 'images_failed' => 0];
 
     /** @param callable(string): ?array{0: string, 1: string} $fetch завантаження картинки: url → [дані, content-type] або null */
-    public function __construct(private $fetch = null)
+    public function __construct(private $fetch = null, private ?BlogDates $dates = null)
     {
         $this->fetch ??= self::curlFetch(...);
     }
@@ -34,10 +35,12 @@ final class BlogSync
      */
     public function run(array $posts): array
     {
+        $this->dates ??= new BlogDates();
         foreach (Locale::config()->supported() as $locale) {
             $this->syncLocale($locale, $posts);
         }
         $this->removeLegacyLayout();
+        $this->dates->save() || $this->report['write_errors']++;
 
         return $this->report;
     }
@@ -73,7 +76,7 @@ final class BlogSync
             $content = $this->syncInlineImages($version['content'] ?? '', $locale, $slug, $kept);
             $this->removeStaleImages($locale, $slug, $kept);
 
-            $date = $post['published_at'] ?? date('Y-m-d');
+            $date = substr((string) ($post['published_at'] ?? date('Y-m-d')), 0, 10);
             $file = "{$date}-{$slug}.md";
             if (file_put_contents("{$dir}/{$file}", "# {$version['title']}\n\n" . rtrim($content) . "\n") === false) {
                 // Не записалось — у menu.json не додаємо, щоб не вести на статтю, якої немає
@@ -91,7 +94,7 @@ final class BlogSync
                 'image' => $localCover ?? $cover ?? $this->defaultCover($locale, $slug),
                 'tags' => $post['tags'] ?? [],
                 'category' => BlogCategory::of($post),
-            ];
+            ] + $this->dates->of($slug, $locale, $version, self::localesOfPost($post), $date);
         }
 
         // Статті, знятої з публікації чи без версії цією мовою, — більше немає в теці мови
@@ -109,6 +112,15 @@ final class BlogSync
 
         file_put_contents(BlogStore::menuPath($locale), json_encode($menu, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
         $this->report['synced'][$locale] = count($menu);
+    }
+
+    /** Мови, якими стаття є у фіді. @return list<string> */
+    private static function localesOfPost(array $post): array
+    {
+        return array_values(array_filter(
+            Locale::config()->supported(),
+            fn ($l) => $l === Locale::config()->default() || !empty($post['translations'][$l]['title'])
+        ));
     }
 
     /**
@@ -137,18 +149,52 @@ final class BlogSync
         }
     }
 
-    /** Картинки з тексту (![alt](https://...)) — у теку мови; локальні/відносні посилання лишаються як є. */
+    /**
+     * Картинки з тексту (![alt](https://...)) — у теку мови; локальні/відносні посилання лишаються як є.
+     * Темна пара — у підказці картинки: ![alt](https://світла "dark:https://темна"). Темна лягає поруч зі світлою як
+     * «….dark.<розширення>» (app/Theme/DarkImage), позначка з тексту зникає: вивід (BlogImages) знаходить пару сам.
+     */
     private function syncInlineImages(string $content, string $locale, string $slug, array &$kept): string
     {
         return preg_replace_callback(
-            '/!\[([^\]]*)\]\((https?:\/\/[^\)\s]+)\)/',
+            '/!\[([^\]]*)\]\((https?:\/\/[^\)\s]+)(?:\s+"dark:(https?:\/\/[^"\s]+)")?\)/',
             // Не стрілкова функція: вона захоплює $kept копією — картинки не потрапили б у «залишити» й одразу
             // видалились би як застарілі
             function ($m) use ($locale, $slug, &$kept) {
-                return '![' . $m[1] . '](' . ($this->syncImage($m[2], $locale, $slug, 'img', $kept) ?? $m[2]) . ')';
+                $local = $this->syncImage($m[2], $locale, $slug, 'img', $kept);
+                if ($local && !empty($m[3])) {
+                    $this->syncDarkImage($m[3], $local, $kept);
+                }
+                return '![' . $m[1] . '](' . ($local ?? $m[2]) . ')';
             },
             $content
         );
+    }
+
+    /** Темна версія картинки — файлом поруч зі світлою (DarkImage::path); уже є — не качаємо вдруге. */
+    private function syncDarkImage(string $url, string $lightLocal, array &$kept): void
+    {
+        $darkLocal = DarkImage::path($lightLocal);
+        $file = BlogStore::root() . $darkLocal;
+        // Ім'я темної — від світлої (DarkImage), тож адресу джерела пам'ятаємо поруч: змінилась темна в статті
+        // (перезняли, стиснули) — завантажуємо заново, а не лишаємо стару.
+        $source = $file . '.src';
+        if (is_file($file) && is_file($source) && trim((string) file_get_contents($source)) === sha1($url)) {
+            array_push($kept, basename($file), basename($source));
+            return;
+        }
+        if (!self::isSafeExternalUrl($url)) {
+            $this->report['images_failed']++;
+            return;
+        }
+        [$data, $type] = ($this->fetch)($url) ?? [null, null];
+        if (!$data || !isset(self::IMAGE_TYPES[$type]) || file_put_contents($file, $data) === false) {
+            $this->report['images_failed']++;
+            return;
+        }
+        file_put_contents($source, sha1($url));
+        array_push($kept, basename($file), basename($source));
+        $this->report['images_downloaded']++;
     }
 
     /**
